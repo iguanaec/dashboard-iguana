@@ -16,6 +16,6 @@ for (const [name, value] of Object.entries(tokens)) {
   const [group, ...rest] = name.split('-');
   (grouped[group] ??= {})[rest.join('-') || group] = { value: resolve(value), raw: value };
 }
-const out = { name: 'Iguana Design System', version: '0.1.0', tokens: grouped };
+const out = { name: 'Iguana Design System', version: '0.2.0', tokens: grouped };
 writeFileSync(join(dir, 'tokens.json'), JSON.stringify(out, null, 2) + '\n');
 console.log(`tokens.json: ${Object.keys(tokens).length} tokens en ${Object.keys(grouped).length} grupos`);

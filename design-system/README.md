@@ -56,3 +56,13 @@ Pendiente: modo oscuro (mismos tokens semánticos), componentes de formulario av
 ```bash
 node design-system/build-standalone.mjs
 ```
+
+## SVG para diseñadores
+
+| Archivo | Para qué sirve |
+| --- | --- |
+| `iguana-design-system.svg` | Hoja completa: iconos, color, tipografía, forma y componentes |
+| `iguana-iconos.svg` | Solo la iconografía, en grande, con tamaños y fondos |
+| `iguana-sprite.svg` | Los iconos como `<symbol id="i-nombre">` para reutilizar (`<use href="#i-home">`) |
+
+Se regeneran con `node design-system/build-svg.mjs` (leen `icons.js` y `tokens.json`).
