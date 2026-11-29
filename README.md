@@ -24,11 +24,12 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 | `index.html?demo=password` | Cambio de contraseña obligatorio |
 | `index.html?demo=tour` | Tour de "Primeros pasos" |
 
-## Secciones (las del panel en vivo)
+## Navegación
 
-Calendario (Mes, Semana y Día) · Clientes · Ingresos · Gastos · Dashboard financiero · Facturar (próximamente) ·
-Configuración de IA · Configuración con WhatsApp · Moderador (solo super administrador) · Configuración de la empresa
-(botón de la esquina) · Detalle de la cita con pago, reprogramar y cancelar.
+- **Inicio** es lo primero que se ve: accesos rápidos cuadrados (Registrar gasto, Cobros, Ver calendario, Días cerrados, Facturar) y el resumen financiero del mes.
+- **Barra inferior** en el celular (en el escritorio, el mismo menú a la izquierda): Inicio · Calendario · Clientes · Dinero · Ajustes. Dinero tiene las pestañas Ingresos y Gastos.
+- **Ajustes** es una lista de botones, cada uno con su página: Datos del negocio, Reservas, Horario de atención, Días cerrados, Servicios, Configuración de IA y Configuración con WhatsApp.
+- Cada pantalla tiene su dirección (`#/ajustes`...) y el botón "atrás" del teléfono funciona.
 
 ## Las 10 heurísticas de usabilidad
 

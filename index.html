@@ -65,13 +65,13 @@
 
 <header>
   <img class="brand-logo" src="images/logo-iguana.webp" alt="Iguana" width="86" height="30" /><img class="brand-mark" src="images/apple-touch-icon.png" alt="Iguana" width="36" height="36" />
-  <h1 id="pageTitle">Calendario</h1>
+  <h1 id="pageTitle">Inicio</h1>
   <div class="header-spacer"></div>
   <span class="header-status" id="refreshStatus" aria-live="polite"></span>
   <button class="text-button" id="refreshAppointments" type="button" title="Volver a cargar las citas">Actualizar</button>
   <button class="text-button" id="mobileLogout" type="button" title="Cerrar la sesión">Salir</button>
   <button class="text-button" id="adminSession" type="button" title="Cerrar la sesión">Sesión</button>
-  <button class="icon-button" id="settingsOpen" aria-label="Configuración de la empresa" title="Configuración de la empresa">
+  <button class="icon-button" id="settingsOpen" aria-label="Ajustes" title="Ajustes" hidden>
     <svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg>
   </button>
 </header>
@@ -79,42 +79,24 @@
 <div class="app-shell">
   <aside class="sidebar" aria-label="Menú principal">
     <div class="brand-name" id="brandName">Administración</div>
-    <nav class="side-nav">
-      <button class="nav-item active" type="button" data-view="calendar" aria-current="page">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-        Calendario
+    <nav class="side-nav" aria-label="Secciones">
+      <button class="nav-item active" type="button" data-view="dashboard" data-views="dashboard invoices" aria-current="page">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span>
       </button>
-      <button class="nav-item" type="button" data-view="customers">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg>
-        Clientes
+      <button class="nav-item" type="button" data-view="calendar" data-views="calendar">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Calendario</span>
       </button>
-      <button class="nav-item" type="button" data-view="income">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg>
-        Ingresos
+      <button class="nav-item" type="button" data-view="customers" data-views="customers">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg><span>Clientes</span>
       </button>
-      <button class="nav-item" type="button" data-view="expenses">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg>
-        Gastos
+      <button class="nav-item" type="button" data-view="income" data-views="income expenses">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg><span>Dinero</span>
       </button>
-      <button class="nav-item" type="button" data-view="dashboard">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-home"/></svg>
-        Dashboard
+      <button class="nav-item" type="button" data-view="settings" data-views="settings ai-settings whatsapp-settings">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg><span>Ajustes</span>
       </button>
-      <button class="nav-item" type="button" data-view="invoices" title="Facturación: próximamente">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-receipt"/></svg>
-        Facturar<span class="tag">Pronto</span>
-      </button>
-      <button class="nav-item" type="button" data-view="ai-settings">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-bot"/></svg>
-        Configuración de IA
-      </button>
-      <button class="nav-item" type="button" data-view="whatsapp-settings">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-        Configuración con WhatsApp
-      </button>
-      <button class="nav-item" id="moderatorNav" type="button" data-view="moderator" hidden>
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-building"/></svg>
-        Moderador
+      <button class="nav-item" id="moderatorNav" type="button" data-view="moderator" data-views="moderator" hidden>
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-building"/></svg><span>Moderador</span>
       </button>
     </nav>
   </aside>
@@ -135,7 +117,8 @@
       <div class="company-grid" id="companyGrid"></div>
     </section>
     <section class="app-view" id="invoicesView" data-view-panel="invoices" hidden>
-      <div class="content-card invoice-empty">
+      <button class="back-button" type="button" data-go="dashboard"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-back"/></svg>Inicio</button>
+            <div class="content-card invoice-empty">
         <div>
           <svg class="ig-icon ig-icon--xl" aria-hidden="true"><use href="#i-receipt"/></svg>
           <h3>Facturación</h3>
@@ -145,6 +128,10 @@
     </section>
 
     <section class="app-view" id="expensesView" data-view-panel="expenses" hidden>
+      <div class="segmented money-tabs" role="tablist" aria-label="Dinero">
+        <button class="segmented-btn" type="button" role="tab" data-go="income">Ingresos</button>
+        <button class="segmented-btn" type="button" role="tab" data-go="expenses">Gastos</button>
+      </div>
       <div class="view-header">
         <div>
           <h2>Gastos</h2>
@@ -243,6 +230,10 @@
     </section>
 
     <section class="app-view" id="incomeView" data-view-panel="income" hidden>
+      <div class="segmented money-tabs" role="tablist" aria-label="Dinero">
+        <button class="segmented-btn" type="button" role="tab" data-go="income">Ingresos</button>
+        <button class="segmented-btn" type="button" role="tab" data-go="expenses">Gastos</button>
+      </div>
       <div class="view-header"><div><h2>Ingresos</h2><p>Consulta el estado de pago de todas las citas.</p></div></div>
       <div class="content-card">
         <div class="income-summary">
@@ -265,15 +256,32 @@
       </div>
     </section>
 
-    <section class="app-view" id="calendarView" data-view-panel="calendar">
+    <section class="app-view" id="calendarView" data-view-panel="calendar" hidden>
       <div id="calendar-card">
         <div id="calendar"></div>
       </div>
     </section>
 
-    <section class="app-view" id="dashboardView" data-view-panel="dashboard" hidden>
-      <div class="view-header">
-        <div><h2>Dashboard financiero</h2><p>Ingresos, gastos, rentabilidad y pagos pendientes de los servicios.</p></div>
+    <section class="app-view" id="dashboardView" data-view-panel="dashboard">
+      <div class="quick-grid" role="group" aria-label="Acciones rápidas">
+        <button class="quick-tile quick-tile--main" type="button" data-go="expenses" data-focus="expenseDescription">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-wallet"/></svg><span>Registrar gasto</span>
+        </button>
+        <button class="quick-tile quick-tile--main" type="button" data-go="income">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-trend"/></svg><span>Cobros</span>
+        </button>
+        <button class="quick-tile quick-tile--main" type="button" data-go="calendar">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-calendar"/></svg><span>Ver calendario</span>
+        </button>
+        <button class="quick-tile" type="button" data-go="settings" data-settings-page="cerrados">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-clock"/></svg><span>Días cerrados</span>
+        </button>
+        <button class="quick-tile" type="button" data-go="invoices">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-receipt"/></svg><span>Facturar</span><em class="tag">Pronto</em>
+        </button>
+      </div>
+      <div class="view-header home-header">
+        <div><h2>Resumen del mes</h2><p>Ingresos, gastos, ganancia y pagos pendientes.</p></div>
         <form class="dashboard-filters" id="dashboardFilters">
           <div><label class="field-label" for="dashboardMonth">Período</label><input id="dashboardMonth" type="month" required /></div>
           <button class="text-button" type="submit">Consultar</button>
@@ -321,7 +329,8 @@
     </section>
 
     <section class="app-view" id="aiSettingsView" data-view-panel="ai-settings" hidden>
-      <div class="content-card ai-mode-card">
+      <button class="back-button" type="button" data-go="settings"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-back"/></svg>Ajustes</button>
+            <div class="content-card ai-mode-card">
         <div class="ai-hero">
           <div class="ai-hero-mark" aria-hidden="true"><svg class="ig-icon" aria-hidden="true"><use href="#i-bot"/></svg></div>
           <div><h2>Configuración de IA</h2><p>Personaliza la forma en que tu asistente conversa, representa tu negocio y responde a tus clientes.</p></div>
@@ -380,7 +389,8 @@
       </div>
     </section>
     <section class="app-view" id="whatsappSettingsView" data-view-panel="whatsapp-settings" hidden>
-      <div class="whatsapp-layout">
+      <button class="back-button" type="button" data-go="settings"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-back"/></svg>Ajustes</button>
+            <div class="whatsapp-layout">
         <div class="view-header"><div><h2>Configuración con WhatsApp</h2><p>Tu número, tu negocio y tu asistente trabajando juntos.</p></div></div>
         <div class="ai-settings-section">
           <h3>Conecta tu WhatsApp Business</h3>
@@ -412,6 +422,106 @@
           <div id="waConversations" aria-live="polite"></div>
         </div>
       </div>
+    </section>
+    <section class="app-view" id="settingsView" data-view-panel="settings" hidden>
+      <div id="settingsHub">
+        <div class="view-header"><div><h2>Ajustes</h2><p>Elige qué quieres configurar.</p></div></div>
+        <div class="hub-grid">
+        <button class="hub-tile" type="button" data-go="settings" data-settings-page="negocio">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-building"/></svg></span><strong>Datos del negocio</strong><span class="hub-desc">Nombre comercial</span>
+        </button>
+        <button class="hub-tile" type="button" data-go="settings" data-settings-page="reservas">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-sliders"/></svg></span><strong>Reservas</strong><span class="hub-desc">Duración, zona horaria, intervalo y anticipación</span>
+        </button>
+        <button class="hub-tile" type="button" data-go="settings" data-settings-page="horario">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg></span><strong>Horario de atención</strong><span class="hub-desc">Días y horas de apertura y cierre</span>
+        </button>
+        <button class="hub-tile" type="button" data-go="settings" data-settings-page="cerrados">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><strong>Días cerrados</strong><span class="hub-desc">Fechas en que no se agenda</span>
+        </button>
+        <button class="hub-tile" type="button" data-go="settings" data-settings-page="servicios">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg></span><strong>Servicios</strong><span class="hub-desc">Nombre, duración, precio y estado</span>
+        </button>
+        <button class="hub-tile" type="button" data-go="ai-settings">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-bot"/></svg></span><strong>Configuración de IA</strong><span class="hub-desc">Cómo conversa tu asistente</span>
+        </button>
+        <button class="hub-tile" type="button" data-go="whatsapp-settings">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><strong>Configuración con WhatsApp</strong><span class="hub-desc">Conecta tu número de WhatsApp Business</span>
+        </button>
+        </div>
+      </div>
+      <form class="content-card settings-form" id="settingsForm" hidden>
+        <div class="subpage-head">
+          <button class="back-button" type="button" id="settingsCancel"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-back"/></svg>Ajustes</button>
+          <h2 id="settingsPageTitle"></h2>
+        </div>
+        <div class="settings-page" data-settings-page="negocio" hidden><div class="settings-section">
+        <label class="field-label" for="businessName">Nombre comercial</label>
+        <input class="wide-input" id="businessName" type="text" maxlength="120" />
+      </div>
+
+      </div>
+        <div class="settings-page" data-settings-page="reservas" hidden><div class="settings-section">
+        <label class="field-label" for="appointmentDuration">Duración de cada cita (minutos)</label>
+        <input class="duration-input" id="appointmentDuration" name="appointmentDuration" type="number" min="15" max="480" step="15" required aria-describedby="durationHelp" />
+        <div class="field-help" id="durationHelp">Entre 15 y 480 minutos, de 15 en 15.</div>
+      </div>
+
+      <div class="settings-section settings-grid">
+        <div>
+          <label class="field-label" for="businessTimezone">Zona horaria</label>
+          <input class="wide-input" id="businessTimezone" type="text" maxlength="100" value="America/Guayaquil" required aria-describedby="tzHelp" />
+          <div class="field-help" id="tzHelp">Ciudad de tu negocio con este formato: América/Ciudad. Ejemplo: America/Guayaquil.</div>
+        </div>
+        <div>
+          <label class="field-label" for="slotInterval">Intervalo de espacios (minutos)</label>
+          <input class="wide-input" id="slotInterval" type="number" min="5" max="120" step="5" required aria-describedby="slotHelp" />
+          <div class="field-help" id="slotHelp">Cada cuántos minutos se ofrece un nuevo horario para agendar.</div>
+        </div>
+      </div>
+
+      <div class="settings-section settings-grid">
+        <div>
+          <label class="field-label" for="minimumBookingNotice">Anticipación mínima (minutos)</label>
+          <input class="wide-input" id="minimumBookingNotice" type="number" min="0" max="43200" step="15" required aria-describedby="noticeHelp" />
+          <div class="field-help" id="noticeHelp">Tiempo mínimo entre que alguien agenda y la hora de la cita.</div>
+        </div>
+        <div>
+          <label class="field-label" for="maximumAdvanceDays">Máximo de días futuros</label>
+          <input class="wide-input" id="maximumAdvanceDays" type="number" min="1" max="365" required aria-describedby="advanceHelp" />
+          <div class="field-help" id="advanceHelp">Hasta cuántos días adelante pueden agendar tus clientes.</div>
+        </div>
+      </div>
+
+      </div>
+        <div class="settings-page" data-settings-page="horario" hidden><div class="settings-section">
+        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>Horario de atención</h3><p>Activa los días laborables y define la apertura y el cierre.</p></div></div>
+        <div class="hours-list" id="businessHoursList"></div>
+      </div>
+
+      </div>
+        <div class="settings-page" data-settings-page="cerrados" hidden><div class="settings-section">
+        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Días cerrados</h3><p>Agrega fechas excepcionales separadas por coma.</p></div></div>
+        <input class="wide-input" id="closedDates" type="text" placeholder="2026-12-25, 2027-01-01" aria-describedby="closedHelp" />
+        <div class="field-help" id="closedHelp">Año-mes-día, separados por coma. Ese día no se podrá agendar.</div>
+      </div>
+
+      </div>
+        <div class="settings-page" data-settings-page="servicios" hidden><div class="settings-section" id="servicesSection">
+        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>Servicios</h3><p>Configura nombre, duración, precio y disponibilidad.</p></div></div>
+        <div class="services-columns" aria-hidden="true">
+          <span>Nombre</span><span>Descripción</span><span>Duración (min)</span><span>Precio ($)</span><span>Estado</span>
+        </div>
+        <div class="services-list" id="servicesList"></div>
+        <button class="text-button" type="button" id="addService">+ Agregar servicio</button>
+      </div>
+
+      </div>
+        <div class="settings-error" id="settingsError" role="alert"></div>
+        <div class="settings-actions">
+          <button class="primary-button" type="submit">Guardar cambios</button>
+        </div>
+      </form>
     </section>
   </main>
 </div>
@@ -536,89 +646,6 @@
   </div>
 </div>
 
-<!-- Settings -->
-<div class="modal-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-label="Configuración de la empresa">
-  <div class="modal-card settings-card">
-    <div class="modal-header">
-      <button class="modal-close" id="settingsClose" type="button" aria-label="Cerrar" title="Cerrar (Esc)">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-x"/></svg>
-      </button>
-    </div>
-    <form class="modal-body settings-body" id="settingsForm">
-      <div class="settings-hero">
-        <div class="settings-heading">
-          <span class="settings-heading-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg></span>
-          <div><h2 class="modal-title">Configuración</h2><p>Administra los horarios, las reservas y los servicios de tu negocio.</p></div>
-        </div>
-      </div>
-
-      <div class="settings-section">
-        <label class="field-label" for="businessName">Nombre comercial</label>
-        <input class="wide-input" id="businessName" type="text" maxlength="120" />
-      </div>
-
-      <div class="settings-section">
-        <label class="field-label" for="appointmentDuration">Duración de cada cita (minutos)</label>
-        <input class="duration-input" id="appointmentDuration" name="appointmentDuration" type="number" min="15" max="480" step="15" required aria-describedby="durationHelp" />
-        <div class="field-help" id="durationHelp">Entre 15 y 480 minutos, de 15 en 15.</div>
-      </div>
-
-      <div class="settings-section settings-grid">
-        <div>
-          <label class="field-label" for="businessTimezone">Zona horaria</label>
-          <input class="wide-input" id="businessTimezone" type="text" maxlength="100" value="America/Guayaquil" required aria-describedby="tzHelp" />
-          <div class="field-help" id="tzHelp">Ciudad de tu negocio con este formato: América/Ciudad. Ejemplo: America/Guayaquil.</div>
-        </div>
-        <div>
-          <label class="field-label" for="slotInterval">Intervalo de espacios (minutos)</label>
-          <input class="wide-input" id="slotInterval" type="number" min="5" max="120" step="5" required aria-describedby="slotHelp" />
-          <div class="field-help" id="slotHelp">Cada cuántos minutos se ofrece un nuevo horario para agendar.</div>
-        </div>
-      </div>
-
-      <div class="settings-section settings-grid">
-        <div>
-          <label class="field-label" for="minimumBookingNotice">Anticipación mínima (minutos)</label>
-          <input class="wide-input" id="minimumBookingNotice" type="number" min="0" max="43200" step="15" required aria-describedby="noticeHelp" />
-          <div class="field-help" id="noticeHelp">Tiempo mínimo entre que alguien agenda y la hora de la cita.</div>
-        </div>
-        <div>
-          <label class="field-label" for="maximumAdvanceDays">Máximo de días futuros</label>
-          <input class="wide-input" id="maximumAdvanceDays" type="number" min="1" max="365" required aria-describedby="advanceHelp" />
-          <div class="field-help" id="advanceHelp">Hasta cuántos días adelante pueden agendar tus clientes.</div>
-        </div>
-      </div>
-
-      <div class="settings-section">
-        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>Horario de atención</h3><p>Activa los días laborables y define la apertura y el cierre.</p></div></div>
-        <div class="hours-list" id="businessHoursList"></div>
-      </div>
-
-      <div class="settings-section">
-        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Días cerrados</h3><p>Agrega fechas excepcionales separadas por coma.</p></div></div>
-        <input class="wide-input" id="closedDates" type="text" placeholder="2026-12-25, 2027-01-01" aria-describedby="closedHelp" />
-        <div class="field-help" id="closedHelp">Año-mes-día, separados por coma. Ese día no se podrá agendar.</div>
-      </div>
-
-      <div class="settings-section" id="servicesSection">
-        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>Servicios</h3><p>Configura nombre, duración, precio y disponibilidad.</p></div></div>
-        <div class="services-columns" aria-hidden="true">
-          <span>Nombre</span><span>Descripción</span><span>Duración (min)</span><span>Precio ($)</span><span>Estado</span>
-        </div>
-        <div class="services-list" id="servicesList"></div>
-        <button class="text-button" type="button" id="addService">+ Agregar servicio</button>
-      </div>
-
-      <div class="settings-error" id="settingsError" role="alert"></div>
-
-      <div class="settings-actions">
-        <button class="text-button" type="button" id="settingsCancel">Cancelar</button>
-        <button class="primary-button" type="submit">Guardar</button>
-      </div>
-    </form>
-  </div>
-</div>
-
 <div class="tour-layer" id="firstStepsTour" hidden>
   <div class="tour-backdrop" aria-hidden="true"></div>
   <section class="tour-card" id="firstStepsCard" role="dialog" aria-modal="true" aria-labelledby="firstStepsTitle">
@@ -641,10 +668,8 @@
   let initialModeratorCompanies = null;
   const overlay = document.getElementById('modalOverlay');
   const modalClose = document.getElementById('modalClose');
-  const settingsOverlay = document.getElementById('settingsOverlay');
-  const settingsOpen = document.getElementById('settingsOpen');
-  const settingsClose = document.getElementById('settingsClose');
-  const settingsCancel = document.getElementById('settingsCancel');
+    const settingsOpen = document.getElementById('settingsOpen');
+    const settingsCancel = document.getElementById('settingsCancel');
   const settingsForm = document.getElementById('settingsForm');
   const settingsError = document.getElementById('settingsError');
   const businessHoursList = document.getElementById('businessHoursList');
@@ -743,7 +768,8 @@
   const customerFormTitle = document.getElementById('customerFormTitle');
 
   const dayLabels = ['Domingo', 'Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado'];
-  const viewTitles = { invoices: 'Facturar', expenses: 'Gastos', income: 'Ingresos', calendar: 'Calendario', dashboard: 'Dashboard', customers: 'Clientes', 'ai-settings': 'Configuración de IA', 'whatsapp-settings': 'Configuración con WhatsApp', moderator: 'Moderador' };
+  const viewTitles = { invoices: 'Facturar', expenses: 'Gastos', income: 'Ingresos', calendar: 'Calendario', dashboard: 'Inicio', customers: 'Clientes', settings: 'Ajustes', 'ai-settings': 'Configuración de IA', 'whatsapp-settings': 'Configuración con WhatsApp', moderator: 'Moderador' };
+  const settingsPageTitles = { negocio: 'Datos del negocio', reservas: 'Reservas', horario: 'Horario de atención', cerrados: 'Días cerrados', servicios: 'Servicios' };
   let currentSettings = null;
   let currentServices = [];
   let currentExpenses = [];
@@ -754,7 +780,10 @@
   let servicesApiAvailable = true;
   let calendar = null;
   let currentAppointment = null;
-  let activeView = 'calendar';
+  let activeView = 'dashboard';
+  let settingsPage = null;
+  let pendingSettingsPage = null;
+  let applyingHash = false;
   let firstStepsIndex = -1;
   let firstStepsTarget = null;
   let firstStepsTargetHandler = null;
@@ -891,16 +920,16 @@
 
   const mobileFirstSteps = window.matchMedia('(max-width: 640px)').matches;
   const firstSteps = [
-    { title: '¡Bienvenido!', text: 'Esta es la página principal. Aquí podrás ver todas las citas agendadas de tu negocio.', button: 'Comenzar' },
-    { title: 'Configuración de tu empresa', text: 'En este ícono puedes realizar cualquier cambio o configuración de tu empresa.', target: () => settingsOpen, mobilePosition: 'center', button: 'Siguiente' },
-    { title: 'Configuración de IA', text: 'Haz clic aquí para conocer cómo puedes configurar el comportamiento de tu asistente.', target: () => document.querySelector('[data-view="ai-settings"]'), clickView: 'ai-settings', button: 'Haz clic en Configuración de IA' },
+    { title: '¡Bienvenido!', text: 'Esta es la página principal. Aquí ves el resumen de tu negocio y accesos rápidos para registrar gastos, revisar cobros y abrir el calendario.', button: 'Comenzar' },
+    { title: 'Ajustes', text: 'Aquí configuras tu negocio, tus horarios, los servicios, tu asistente de IA y WhatsApp.', target: () => document.querySelector('.nav-item[data-view="settings"]'), clickView: 'settings', button: 'Haz clic en Ajustes' },
+    { title: 'Configuración de IA', text: 'Haz clic aquí para conocer cómo puedes configurar el comportamiento de tu asistente.', target: () => document.querySelector('.hub-tile[data-go="ai-settings"]'), clickView: 'ai-settings', button: 'Haz clic en Configuración de IA' },
     ...(mobileFirstSteps ? [
       { title: 'Rol del asistente', text: 'La IA tiene dos modos: en uno atenderá a tus clientes y en el otro funcionará como asistente del dueño con más funciones como registro de gastos e ingresos.', target: () => document.getElementById('aiRoleSection'), button: 'Siguiente' },
       { title: 'Personalidad del bot', text: 'Aquí puedes definir el tono de conversación y la información que compartirá tu asistente.', target: () => document.getElementById('aiPersonalityHeading'), button: 'Siguiente' },
     ] : [
       { title: 'Elige cómo trabaja tu IA', text: 'En modo cliente, la IA se comporta como la ve tu cliente al agendar citas por WhatsApp. En modo dueño también puede agendar citas, registrar gastos e ingresos.', target: () => aiModeForm, button: 'Siguiente' },
     ]),
-    { title: 'Gastos', text: 'Haz clic en Gastos para ver dónde puedes registrar y consultar los egresos de tu negocio.', target: () => document.querySelector('[data-view="expenses"]'), clickView: 'expenses', resetScroll: true, button: 'Haz clic en Gastos' },
+    { title: 'Dinero', text: 'Haz clic en Dinero para ver dónde puedes registrar y consultar los gastos y los cobros de tu negocio.', target: () => document.querySelector('.nav-item[data-view="income"]'), clickView: 'expenses', resetScroll: true, button: 'Haz clic en Dinero' },
     { title: 'Control de gastos', text: 'Aquí encontrarás todos los gastos registrados y podrás agregar nuevos egresos. ¡Terminaste tus primeros pasos!', button: 'Finalizar' },
   ];
 
@@ -1080,9 +1109,9 @@
     currentAppointment = null;
   }
 
-  async function openSettings() {
+  /** Ajustes ya no es una ventana: es una página con un botón por sección. */
+  async function loadSettingsPage() {
     settingsError.textContent = '';
-    settingsOverlay.classList.add('open');
     try {
       await loadSettings();
       await loadServices();
@@ -1092,8 +1121,26 @@
     }
   }
 
+  function showSettingsPage(page) {
+    settingsPage = settingsPageTitles[page] ? page : null;
+    document.getElementById('settingsHub').hidden = Boolean(settingsPage);
+    settingsForm.hidden = !settingsPage;
+    for (const section of settingsForm.querySelectorAll('.settings-page')) section.hidden = section.dataset.settingsPage !== settingsPage;
+    document.getElementById('settingsPageTitle').textContent = settingsPageTitles[settingsPage] || '';
+    pageTitle.textContent = settingsPageTitles[settingsPage] || viewTitles.settings;
+  }
+
+  async function openSettings(page) {
+    pendingSettingsPage = page || null;
+    await switchView('settings');
+  }
+
+  /** Cancelar: descarta lo escrito y vuelve a la lista de Ajustes. */
   function closeSettings() {
-    settingsOverlay.classList.remove('open');
+    renderSettingsForm(currentSettings);
+    settingsError.textContent = '';
+    showSettingsPage(null);
+    syncHash();
   }
 
   function renderSettingsForm(settings) {
@@ -1872,18 +1919,57 @@
 
   const whatsappSettings = window.createWhatsAppSettings({ apiFetch, parseApiResponse });
 
+  /* Navegación: cada pantalla tiene su dirección y el botón "atrás" del teléfono funciona */
+  function currentHash() {
+    return `#/${activeView === 'settings' && settingsPage ? `settings/${settingsPage}` : activeView}`;
+  }
+  function syncHash() {
+    if (applyingHash || location.hash === currentHash()) return;
+    try { history.pushState(null, '', currentHash()); } catch { /* sin historial */ }
+  }
+  async function applyHash() {
+    const [view, page] = location.hash.replace(/^#\//, '').split('/');
+    if (!viewTitles[view] || (view === 'moderator') !== (currentUser?.role === 'super_admin')) return;
+    applyingHash = true;
+    try {
+      if (view === 'settings') await openSettings(page); else await switchView(view);
+    } finally { applyingHash = false; }
+  }
+  window.addEventListener('popstate', () => { applyHash(); });
+
+  // Atajos: cualquier botón con data-go lleva a su pantalla (y puede enfocar un campo)
+  document.addEventListener('click', async (event) => {
+    const go = event.target.closest('[data-go]');
+    if (!go) return;
+    if (go.dataset.go === 'settings') await openSettings(go.dataset.settingsPage);
+    else await switchView(go.dataset.go);
+    if (go.dataset.focus) {
+      const field = document.getElementById(go.dataset.focus);
+      field?.scrollIntoView({ block: 'center' });
+      field?.focus({ preventScroll: true });
+    }
+  });
+
   async function switchView(view) {
     if (!viewTitles[view]) return;
     activeView = view;
     pageTitle.textContent = viewTitles[view];
     for (const item of navigationItems) {
-      const isActive = item.dataset.view === view;
+      const isActive = (item.dataset.views || item.dataset.view).split(' ').includes(view);
       item.classList.toggle('active', isActive);
       if (isActive) item.setAttribute('aria-current', 'page');
       else item.removeAttribute('aria-current');
     }
     for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
+    for (const tab of document.querySelectorAll('.money-tabs [data-go]')) tab.setAttribute('aria-selected', String(tab.dataset.go === view));
     refreshAppointments.hidden = view === 'invoices';
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    if (view === 'settings') {
+      await loadSettingsPage();
+      showSettingsPage(pendingSettingsPage);
+      pendingSettingsPage = null;
+    }
+    syncHash();
     if (view === 'calendar' && calendar) window.setTimeout(() => calendar.updateSize(), 0);
     if (view === 'expenses') {
       setExpenseMessage();
@@ -2112,8 +2198,7 @@
     saveAppointmentPayment().catch((error) => { paymentError.textContent = error.message; });
   });
   confirmReschedule.addEventListener('click', rescheduleSelectedAppointment);
-  settingsOpen.addEventListener('click', openSettings);
-  settingsClose.addEventListener('click', closeSettings);
+  settingsOpen.addEventListener('click', () => openSettings());
   settingsCancel.addEventListener('click', closeSettings);
   addService.addEventListener('click', () => {
     currentServices.push({ name: '', description: '', duration_minutes: 60, price: null, enabled: true });
@@ -2127,9 +2212,6 @@
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeModal();
   });
-  settingsOverlay.addEventListener('click', (e) => {
-    if (e.target === settingsOverlay) closeSettings();
-  });
   customerOverlay.addEventListener('click', (e) => {
     if (e.target === customerOverlay) customerOverlay.classList.remove('open');
   });
@@ -2138,7 +2220,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal();
-      closeSettings();
       customerOverlay.classList.remove('open');
     }
   });
@@ -2151,7 +2232,9 @@
       await saveSettings(readSettingsForm());
       await saveServices();
       await refreshDashboard();
-      closeSettings();
+      showSettingsPage(null);
+      syncHash();
+      refreshStatus.textContent = 'Cambios guardados';
     } catch (error) {
       settingsError.textContent = error.message;
     }
@@ -2394,6 +2477,8 @@
       }
     } catch {}
     refreshStatus.textContent = 'Conectado';
+    await switchView('dashboard');
+    if (/^#\/[\w-]+/.test(location.hash)) await applyHash();
     window.setInterval(() => {
       if (document.visibilityState === 'visible') {
         refreshDashboard().catch(() => { refreshStatus.textContent = 'No se pudo actualizar'; });

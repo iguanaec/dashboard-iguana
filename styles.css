@@ -192,6 +192,44 @@ main { flex: 1; min-width: 0; max-width: 1240px; margin: 0 auto; padding: 8px ma
 .invoice-empty h3 { margin-bottom: 8px; color: var(--ig-color-text); font-size: 24px; font-weight: var(--ig-weight-extrabold); letter-spacing: var(--ig-tracking-title); }
 .invoice-empty p { max-width: 420px; }
 
+/* ---------- Inicio: accesos rápidos cuadrados ---------- */
+.quick-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--ig-space-3); margin-bottom: var(--ig-space-6); }
+.quick-tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--ig-space-3);
+  aspect-ratio: 1 / 1; min-height: 120px; padding: var(--ig-space-4); border: 0; border-radius: var(--ig-radius-xl);
+  background: var(--ig-color-surface-tonal); color: var(--ig-color-text); text-align: left; font-weight: var(--ig-weight-bold); font-size: 15px; line-height: 1.2; cursor: pointer;
+  transition: transform var(--ig-dur-base) var(--ig-ease-spring), box-shadow var(--ig-dur-fast) var(--ease), background var(--ig-dur-fast) var(--ease);
+}
+.quick-tile .ig-icon { width: 40px; height: 40px; padding: 8px; box-sizing: content-box; border-radius: var(--ig-radius-md); background: #fff; }
+.quick-tile--main { background: var(--ig-color-action); box-shadow: 0 8px 20px rgba(78, 161, 26, .26); --ig-icon-tint: rgba(23, 51, 11, .2); }
+.quick-tile:hover { transform: translateY(-3px); box-shadow: var(--ig-shadow-2); }
+.quick-tile:active { transform: scale(.96); }
+.quick-tile .tag { position: absolute; top: 12px; right: 12px; margin: 0; padding: 2px 9px; border-radius: var(--ig-radius-pill); background: #fff; color: var(--ig-color-text-muted); font: var(--ig-weight-medium) 10px var(--ig-font-mono); text-transform: uppercase; font-style: normal; }
+.home-header { align-items: flex-end; }
+.home-header h2 { font-size: 26px; }
+
+/* ---------- Dinero: pestañas Ingresos / Gastos ---------- */
+.money-tabs { display: flex; width: 100%; max-width: 360px; margin-bottom: var(--ig-space-5); }
+.money-tabs .segmented-btn { flex: 1; }
+
+/* ---------- Ajustes: lista de secciones y páginas ---------- */
+.hub-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ig-space-4); }
+.hub-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 160px; padding: var(--ig-space-5); border: 0; border-radius: var(--ig-radius-xl);
+  background: var(--card); box-shadow: var(--ig-shadow-2); text-align: left; cursor: pointer;
+  transition: transform var(--ig-dur-base) var(--ig-ease-spring), box-shadow var(--ig-dur-fast) var(--ease), background var(--ig-dur-fast) var(--ease);
+}
+.hub-tile:hover { transform: translateY(-3px); background: var(--ig-color-surface-brand); box-shadow: var(--ig-shadow-3); }
+.hub-tile:active { transform: scale(.97); }
+.hub-icon { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: auto; border-radius: var(--ig-radius-lg); background: var(--ig-green-100); color: var(--ig-gray-900); }
+.hub-tile strong { font-size: 17px; font-weight: var(--ig-weight-extrabold); letter-spacing: var(--ig-tracking-title); line-height: 1.2; }
+.hub-desc { color: var(--ig-color-text-muted); font-size: 13px; line-height: 1.4; }
+.back-button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: var(--ig-space-3); padding: 0 18px 0 12px; border: 0; border-radius: var(--ig-radius-pill); background: var(--ig-color-surface-tonal); color: var(--ig-color-text); font-weight: var(--ig-weight-semibold); cursor: pointer; transition: background var(--ig-dur-fast) var(--ease), transform var(--ig-dur-fast) var(--ease); }
+.back-button:hover { background: var(--ig-gray-200); transform: translateX(-2px); }
+.subpage-head { margin-bottom: var(--ig-space-4); }
+.subpage-head h2 { font-size: 28px; font-weight: var(--ig-weight-extrabold); letter-spacing: var(--ig-tracking-display); line-height: 1.1; }
+.settings-form { max-width: 860px; }
+
 /* ---------- Calendario (FullCalendar): celdas redondeadas, sin rejilla recta ---------- */
 .fc {
   --fc-border-color: transparent; --fc-page-bg-color: transparent; --fc-neutral-bg-color: transparent; --fc-today-bg-color: transparent;
@@ -408,16 +446,8 @@ main { flex: 1; min-width: 0; max-width: 1240px; margin: 0 auto; padding: 8px ma
 .appointment-title-copy { min-width: 0; flex: 1; }
 .appointment-eyebrow { margin-bottom: 2px; color: var(--ig-color-text-subtle); font: var(--ig-weight-medium) 11px var(--ig-font-mono); letter-spacing: .06em; text-transform: uppercase; }
 
-/* Configuración de la empresa */
-.settings-card { width: min(1020px, calc(100vw - 24px)); max-width: 1020px; background: #fff; }
-#settingsOverlay .modal-header { position: absolute; z-index: 3; top: 12px; right: 12px; padding: 0; }
-.settings-body { padding: 0; max-height: calc(100vh - 34px); overflow-y: auto; }
-.settings-hero { padding: 32px 80px 8px var(--ig-space-8); }
-.settings-heading { display: flex; align-items: center; gap: var(--ig-space-4); }
-.settings-heading-icon { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--ig-green-100); color: var(--ig-gray-900); }
-.settings-hero .modal-title { margin: 0 0 2px; font-size: 30px; }
-.settings-hero p { color: var(--ig-color-text-muted); }
-.settings-section { margin: var(--ig-space-4) var(--ig-space-6); padding: var(--ig-space-5); border-radius: var(--ig-radius-xl); background: var(--tone); }
+/* Ajustes: lista de secciones y una página por sección */
+.settings-section { margin: 0 0 var(--ig-space-4); padding: var(--ig-space-5); border-radius: var(--ig-radius-xl); background: var(--tone); }
 .settings-section-title { display: flex; align-items: flex-start; gap: var(--ig-space-3); margin-bottom: var(--ig-space-4); }
 .settings-section-icon { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--ig-green-100); color: var(--ig-gray-900); }
 .settings-section-title h3 { margin-bottom: 2px; font-size: 17px; font-weight: var(--ig-weight-extrabold); letter-spacing: var(--ig-tracking-title); }
@@ -433,12 +463,10 @@ main { flex: 1; min-width: 0; max-width: 1240px; margin: 0 auto; padding: 8px ma
 .hours-row { display: grid; grid-template-columns: 120px 100px 1fr 1fr; align-items: center; gap: var(--ig-space-3); min-height: 56px; padding: 6px 16px; border-radius: var(--ig-radius-lg); background: #fff; }
 .day-name { font-weight: var(--ig-weight-bold); }
 .day-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ig-color-text-muted); font-size: 13px; cursor: pointer; }
-.settings-actions { display: flex; justify-content: flex-end; gap: var(--ig-space-3); position: sticky; bottom: 0; z-index: 2; margin-top: var(--ig-space-2); padding: var(--ig-space-4) var(--ig-space-6); background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); }
-.settings-actions .primary-button { min-width: 150px; }
-.settings-error:not(:empty) { margin: 0 var(--ig-space-6); }
+.settings-actions { display: flex; justify-content: flex-end; gap: var(--ig-space-3); margin-top: var(--ig-space-4); }
+.settings-actions .primary-button { min-width: 180px; }
 #servicesSection #addService { margin-top: var(--ig-space-3); background: #fff; }
-.customer-form .settings-actions { position: static; padding: 0; background: none; backdrop-filter: none; }
-.customer-form .settings-error:not(:empty) { margin: 0; }
+.customer-form .settings-actions { margin-top: var(--ig-space-2); }
 
 /* ---------- Configuración de IA ---------- */
 #aiSettingsView { max-width: 980px; margin: 0 auto; }
@@ -564,32 +592,30 @@ body:not(.logged-out) > .auth-page { display: none; }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1100px) {
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dashboard-charts { grid-template-columns: 1fr 1fr; }
   .dashboard-charts .chart-card:last-child { grid-column: 1 / -1; }
   .income-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .income-filters { grid-template-columns: repeat(3, minmax(130px, 1fr)); }
 }
 
-/* ---------- Móvil: el menú pasa arriba como pestañas deslizables ---------- */
+/* ---------- Móvil: barra de navegación inferior ---------- */
 @media (max-width: 800px) {
+  :root { --tabbar-h: 68px; }
   .app-shell { display: block; }
-  .sidebar { position: sticky; top: var(--header-h); z-index: 50; width: auto; height: auto; margin: 0; padding: 8px 12px; overflow: hidden; border-radius: 0; background: rgba(255, 255, 255, .94); backdrop-filter: blur(12px); box-shadow: 0 8px 20px rgba(23, 51, 11, .06); }
+  .sidebar {
+    position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; top: auto; width: auto; height: auto; margin: 0;
+    padding: var(--ig-space-2) max(8px, env(safe-area-inset-right)) calc(var(--ig-space-2) + var(--safe-bottom)) max(8px, env(safe-area-inset-left));
+    overflow: visible; border-radius: 28px 28px 0 0; background: #fff; box-shadow: 0 -10px 30px rgba(23, 51, 11, .10);
+  }
   .brand-name { display: none; }
-  .side-nav { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; }
-  .side-nav::-webkit-scrollbar { display: none; }
-  .nav-item { flex: 0 0 auto; width: auto; min-width: max-content; min-height: 44px; padding: 0 16px; border-radius: var(--ig-radius-pill); background: var(--tone); scroll-snap-align: start; }
-  .nav-item:hover { transform: none; }
-  .nav-item .tag { margin-left: 4px; }
-  .nav-item[data-view="calendar"] { order: 1; }
-  .nav-item[data-view="customers"] { order: 2; }
-  .nav-item[data-view="expenses"] { order: 3; }
-  .nav-item[data-view="income"] { order: 4; }
-  .nav-item[data-view="dashboard"] { order: 5; }
-  .nav-item[data-view="ai-settings"] { order: 6; }
-  .nav-item[data-view="whatsapp-settings"] { order: 7; }
-  .nav-item[data-view="invoices"] { order: 8; }
-  .nav-item[data-view="moderator"] { order: 9; }
-  main { width: 100%; padding: 16px max(16px, env(safe-area-inset-right)) 40px max(16px, env(safe-area-inset-left)); }
+  .side-nav { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; }
+  .nav-item { flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 60px; padding: 4px 0; border-radius: var(--ig-radius-md); background: transparent; font-size: 11px; font-weight: var(--ig-weight-semibold); }
+  .nav-item:hover { background: transparent; transform: none; }
+  .nav-item svg { box-sizing: border-box; width: 56px; height: 32px; padding: 5px 17px; border-radius: var(--ig-radius-md); transition: background var(--ig-dur-base) var(--ig-ease-spring); }
+  .nav-item.active { background: transparent; box-shadow: none; color: var(--ig-color-text); }
+  .nav-item.active svg { background: var(--ig-color-accent); }
+  main { width: 100%; padding: 16px max(16px, env(safe-area-inset-right)) calc(var(--tabbar-h) + var(--safe-bottom) + 24px) max(16px, env(safe-area-inset-left)); }
   .form-field, .form-field.wide { grid-column: span 8; }
   .customers-layout { grid-template-columns: 1fr; }
   .auth-shell { grid-template-columns: 1fr; border-radius: var(--ig-radius-xl); }
@@ -613,8 +639,17 @@ body:not(.logged-out) > .auth-page { display: none; }
   #calendar-card, .content-card { padding: var(--ig-space-4); border-radius: var(--ig-radius-lg); }
   .expense-summary, .income-summary { grid-template-columns: 1fr 1fr; }
   .income-filters { grid-template-columns: 1fr 1fr; }
-  .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ig-space-3); }
+  .dashboard-card { display: flex; flex-direction: column; justify-content: space-between; min-height: 116px; padding: var(--ig-space-4); border-radius: var(--ig-radius-lg); }
+  .dashboard-card.profit { grid-column: 1 / -1; order: -1; min-height: 104px; }
+  .dashboard-card:last-child { grid-column: 1 / -1; min-height: 88px; }
   .dashboard-charts { grid-template-columns: 1fr; }
+  .quick-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--ig-space-2); margin-bottom: var(--ig-space-5); }
+  .quick-tile { grid-column: span 2; min-height: 0; aspect-ratio: 1 / 1; padding: 12px; border-radius: var(--ig-radius-lg); font-size: 13px; }
+  .quick-tile .ig-icon { width: 28px; height: 28px; padding: 7px; }
+  .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ig-space-3); }
+  .hub-tile { min-height: 148px; padding: var(--ig-space-4); border-radius: var(--ig-radius-lg); }
+  .money-tabs { max-width: none; }
   .expense-form { padding: var(--ig-space-4); }
   .form-field, .form-field.wide { grid-column: 1 / -1; }
   #calendar-card { padding: 10px; }
@@ -641,13 +676,7 @@ body:not(.logged-out) > .auth-page { display: none; }
   .hours-row { grid-template-columns: 1fr auto; gap: 8px; padding: 10px 14px; }
   .settings-grid, .service-row { grid-template-columns: 1fr; }
   .services-columns { display: none; }
-  .settings-card { width: calc(100vw - 20px); max-height: calc(100vh - 20px); }
-  .settings-body { max-height: calc(100vh - 22px); }
-  .settings-hero { padding: 24px 64px 4px 18px; }
-  .settings-heading { align-items: flex-start; gap: var(--ig-space-3); }
-  .settings-hero .modal-title { font-size: 24px; }
   .settings-section { margin: var(--ig-space-3); padding: var(--ig-space-4); border-radius: var(--ig-radius-lg); }
-  .settings-actions { padding: var(--ig-space-3) var(--ig-space-4); }
   .style-options { grid-template-columns: 1fr; }
   .customers-hero { flex-direction: column; align-items: stretch; gap: var(--ig-space-4); }
   .customers-hero .primary-button { width: 100%; }
@@ -688,13 +717,13 @@ body:not(.logged-out) > .auth-page { display: none; }
 }
 
 @media (max-width: 520px) {
-  .expense-summary, .income-summary, .dashboard-grid, .income-filters { grid-template-columns: 1fr; }
+  .expense-summary, .income-summary, .income-filters { grid-template-columns: 1fr; }
   .summary-card, .dashboard-card { padding: var(--ig-space-4); }
   .summary-value, .dashboard-value { font-size: 24px; }
   .form-actions { align-items: stretch; flex-direction: column; }
   .form-actions .primary-button { width: 100%; }
-  .dashboard-filters { width: 100%; align-items: stretch; }
-  .dashboard-filters > div, .dashboard-filters input, .dashboard-filters button { width: 100%; }
+  .dashboard-filters { width: 100%; flex-wrap: nowrap; align-items: flex-end; }
+  .dashboard-filters > div { flex: 1; min-width: 0; }
   .chart-canvas { min-height: 210px; }
 
   /* Las tablas se convierten en fichas legibles, sin desplazamiento lateral (7) */
@@ -728,8 +757,8 @@ body:not(.logged-out) > .auth-page { display: none; }
   /* iOS hace zoom al enfocar campos menores a 16px */
   input:not([type="radio"]):not([type="checkbox"]), select, textarea { font-size: 16px; }
   .modal-overlay { align-items: flex-end; padding: 0; }
-  .modal-card, .settings-card { width: 100%; max-width: none; border-radius: var(--ig-radius-xl) var(--ig-radius-xl) 0 0; animation: sheet .3s var(--ig-ease-spring); }
-  #modalOverlay .modal-card, .settings-card { width: 100%; max-height: 94vh; }
+  .modal-card { width: 100%; max-width: none; border-radius: var(--ig-radius-xl) var(--ig-radius-xl) 0 0; animation: sheet .3s var(--ig-ease-spring); }
+  #modalOverlay .modal-card { width: 100%; max-height: 94vh; }
 }
 @keyframes sheet { from { transform: translateY(48px); opacity: 0; } to { transform: none; opacity: 1; } }
 
