@@ -1,10 +1,10 @@
-# Panel Iguana
+# Citas Agendadas · diseño Iguana
 
-Panel del CRM Iguana (citas, clientes, dinero, conversaciones y asistente de IA) en HTML, CSS y JavaScript puro.
+Diseño del panel de administración de https://cloudflare-worker.domenica-escobar-moyano.workers.dev/ con la identidad de
+Iguana (verde lima `#A8FF6C`, tarjetas redondeadas, iconos propios) sobre **fondo blanco**.
 
-**Cada negocio ve secciones distintas según su tipo (giro)**: una peluquería canina ve calendario, lista de espera y
-reactivación; una inmobiliaria, propiedades y prospectos; una tienda, catálogo y pedidos. El giro se elige en el
-onboarding y queda fijo; solo el super administrador de Iguana lo puede cambiar. El servidor está en el repositorio `iguana.ec`.
+Las funciones son **las mismas del panel en vivo**: la lógica de `index.html` es la del original y no se tocó. Cambian el
+aspecto, la navegación y los textos de ayuda. No hay secciones ni elementos extra.
 
 ## Verlo en tu computadora
 
@@ -19,58 +19,45 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 
 | Dirección | Qué muestra |
 | --- | --- |
-| `index.html?demo=acceso` | Pantalla de entrar / crear negocio |
-| `index.html?demo=moderador` | Vista del super administrador |
+| `index.html?demo=acceso` | Pantalla de entrar / registrar negocio |
+| `index.html?demo=moderador` | Vista del super administrador (Moderador) |
 | `index.html?demo=password` | Cambio de contraseña obligatorio |
-| `index.html?demo=onboarding` | Configuración inicial: elegir giro, servicios, horario y conectar canales |
-| `index.html?demo=canina` | Peluquería canina: datos de la mascota, lista de espera, reactivación |
-| `index.html?demo=inmobiliaria` | Inmobiliaria: propiedades y prospectos ordenados por "calor" |
-| `index.html?demo=tienda` | Tienda: catálogo, tablero de pedidos y comprobantes por aprobar |
+| `index.html?demo=tour` | Tour de "Primeros pasos" |
+
+## Secciones (las del panel en vivo)
+
+Calendario (Mes, Semana y Día) · Clientes · Ingresos · Gastos · Dashboard financiero · Facturar (próximamente) ·
+Configuración de IA · Configuración con WhatsApp · Moderador (solo super administrador) · Configuración de la empresa
+(botón de la esquina) · Detalle de la cita con pago, reprogramar y cancelar.
+
+## Las 10 heurísticas de usabilidad
+
+| # | Heurística | Cómo se aplica a lo que ya existe |
+| --- | --- | --- |
+| 1 | Visibilidad del estado | Ítem activo en lima, título de la sección en el encabezado, "Cargando…", mensajes de guardado con icono |
+| 2 | Lenguaje del usuario | Etiquetas con unidades, "Zona horaria" en lugar de "IANA", estados en español, iconos reconocibles |
+| 3 | Control y libertad | Cerrar y Cancelar siempre visibles; Esc y clic fuera cierran; el tour se puede omitir |
+| 4 | Consistencia | Un solo sistema de botones, campos, chips e iconos; lima = acción principal, rojo = destructivo |
+| 5 | Prevención de errores | Límites en los campos, confirmaciones, asterisco en lo obligatorio, campos inválidos en rojo antes de enviar |
+| 6 | Reconocimiento | Etiquetas siempre visibles, icono + texto en el menú, filtros a la vista, vista previa del estilo del asistente |
+| 7 | Flexibilidad y eficiencia | Menú fijo, vistas Mes/Semana/Día, foco visible, objetivos táctiles de 44 px, tablas que se vuelven fichas en el celular |
+| 8 | Diseño minimalista | Fondo blanco, sin degradados ni adornos, una acción principal por pantalla |
+| 9 | Recuperarse de errores | Mensajes en rojo con icono que dicen qué pasó y qué hacer |
+| 10 | Ayuda y documentación | Textos de ayuda bajo los campos delicados, tooltips en los botones, tour de primeros pasos |
 
 ## Archivos
 
 | Archivo | Qué contiene |
 | --- | --- |
-| `index.html` | Estructura: acceso, navegación, vistas y diálogos |
-| `styles.css` | Estilos propios del panel, construidos sobre el design system |
-| `design-system/` | Iguana Design System: tokens, componentes, iconos y documentación (ver su README) |
-| `panel-iguana.html` | El panel completo en un solo archivo (generado) |
-| `app.js` | Lógica de la interfaz |
-| `giro.js` / `giro.css` | Lo que cambia por giro: onboarding, secciones (catálogo, pedidos, propiedades, prospectos, lista de espera, reactivar), canales con un botón, probador y medidor del asistente, campos del cliente |
-| `merc.js` / `merc.css` | Mensajería: bandeja omnicanal (real con la API; de ejemplo en modo diseño), embudo, chatbots y campañas (estas tres solo en modo diseño) |
-| `merc.js`, `merc.css` | Mensajería: conversaciones, embudo, chatbots, campañas y catálogo (datos de ejemplo) |
+| `index.html` | Estructura y lógica del panel (la del original, sin cambios de lógica) |
+| `styles.css` | Estilos, construidos sobre el design system |
+| `design-system/` | Iguana Design System: tokens, iconos y documentación (ver su README) |
 | `demo-api.js` | Datos de ejemplo que reemplazan a la API (solo para diseño) |
-| `images/` | Logo y íconos de Iguana (tomados de iguana.ec) |
-
-## Botón flotante de WhatsApp
-
-El botón verde lima abajo a la derecha abre el chat del asistente en WhatsApp. El número está al inicio de `app.js`
-(`ASSISTANT_WHATSAPP`); también puedes definir `window.ASSISTANT_WHATSAPP_NUMBER` antes de cargar `app.js`.
-Ejemplo con código de país y sin signos: `593959420676`.
-
-## Navegación
-
-Cada sección tiene su propia dirección, así el botón "atrás" y los enlaces directos funcionan:
-
-- `#/inicio` — lo primero que ves: próxima cita, cobrado y gastado hoy, ganancia y citas del mes vs el mes pasado, días más fuertes, por cobrar y próximas citas
-- `#/calendario` — vista diaria (principal): franja de la semana y línea de tiempo del día; la vista de mes está en el botón "Mes". En celular también se cambia de día deslizando
-- `#/clientes` — directorio e historial
-- `#/dinero/resumen`, `#/dinero/ingresos`, `#/dinero/gastos`
-- `#/conversaciones` — bandeja única de WhatsApp, Instagram y Messenger, con el asistente IA por chat; avisa cuando el asistente se pausó porque respondiste desde tu celular
-- `#/embudo` — (solo modo diseño) oportunidades por etapa (arrastra o usa las flechas)
-- `#/chatbots` — (solo modo diseño) automatizaciones con su flujo paso a paso
-- `#/campanas` — (solo modo diseño) envíos con plantillas de WhatsApp y su embudo de lectura/respuesta
-- `#/asistente` — configuración del asistente de IA
-- `#/ajustes` — servicios, horario y reglas de reserva
-- `#/catalogo`, `#/pedidos` — giros de venta y delivery
-- `#/propiedades`, `#/prospectos` — inmobiliarias y servicios profesionales
-- `#/espera`, `#/reactivar` — giros de citas
-- `#/facturar` — próximamente
-
-Si un giro no tiene una sección, su enlace se oculta y la dirección lleva a Inicio.
+| `whatsapp-settings.js` | Lógica de "Configuración con WhatsApp" (la del original) |
+| `panel-iguana.html` | El panel completo en un solo archivo (generado) |
+| `images/` | Logo e íconos de Iguana (tomados de iguana.ec) |
 
 ## Más adelante: conectar la API real
 
-1. Quita la línea `<script src="demo-api.js">` de `index.html`.
-2. `app.js` ya llama a los endpoints `/api/...` del Worker; fuera de `*.workers.dev` apunta a `http://127.0.0.1:8787`
-   o a lo que definas en `window.APPOINTMENTS_API_BASE_URL`.
+Quita la línea `<script src="demo-api.js">` de `index.html`. El panel ya llama a los endpoints `/api/...` del Worker;
+fuera de `*.workers.dev` apunta a `http://127.0.0.1:8787` o a lo que definas en `window.APPOINTMENTS_API_BASE_URL`.

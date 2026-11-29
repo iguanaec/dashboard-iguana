@@ -2,791 +2,2409 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Panel · Iguana</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Citas Agendadas · Iguana</title>
 <meta name="description" content="Citas, clientes, dinero y asistente de IA de tu negocio en un solo lugar." />
-<meta name="theme-color" content="#f2f6ec" />
+<meta name="theme-color" content="#ffffff" />
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <link href="design-system/tokens.css" rel="stylesheet" />
-<link href="design-system/components.css" rel="stylesheet" />
 <link href="styles.css" rel="stylesheet" />
-<link href="merc.css" rel="stylesheet" />
-<link href="tone.css" rel="stylesheet" />
-<link href="giro.css" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/luxon3@6.1.11/index.global.min.js" defer></script>
-<!-- Modo diseño: datos de ejemplo sin API. Quita esta línea para usar la API real. -->
-<script src="demo-api.js" defer></script>
-<script src="design-system/ig.js" defer></script>
-<script src="merc.js" defer></script>
-<script src="giro.js" defer></script>
-<script src="app.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/luxon3@6.1.11/index.global.min.js"></script>
 </head>
-<body class="ig-root" data-state="loading">
+<body class="logged-out">
 <script src="design-system/icons.js"></script>
 
-<a class="skip-link" href="#main">Saltar al contenido</a>
-
-<!-- ============ ACCESO ============ -->
-<div class="auth" id="auth">
-  <div class="auth-card">
-    <img class="auth-logo" src="images/logo-iguana.webp" alt="Iguana Corp" width="140" height="48" />
-    <h1 class="auth-title">Tu negocio, en un solo lugar</h1>
-    <p class="auth-lead">Citas, clientes, pagos y gastos. Entra o crea la cuenta de tu negocio.</p>
-
-    <div class="segmented" role="tablist" aria-label="Acceso">
-      <button class="segmented-btn" role="tab" id="loginTab" type="button" aria-selected="true" aria-controls="loginForm">Entrar</button>
-      <button class="segmented-btn" role="tab" id="registerTab" type="button" aria-selected="false" aria-controls="registerForm">Crear negocio</button>
+<div class="auth-page" id="authPage">
+  <div class="auth-shell">
+    <div class="auth-intro">
+      <img class="brand-logo" src="images/logo-iguana.webp" alt="Iguana" width="140" height="40" />
+      <h1>Tu negocio, organizado en un solo lugar.</h1>
+      <p>Administra citas, clientes, servicios, pagos y gastos. Crea la cuenta de tu negocio para comenzar.</p>
     </div>
-
-    <form class="stack" id="loginForm" role="tabpanel" aria-labelledby="loginTab">
-      <label class="field"><span class="field-label">Usuario</span><input name="username" autocomplete="username" required /></label>
-      <label class="field"><span class="field-label">Contraseña</span><input name="password" type="password" autocomplete="current-password" required /></label>
-      <p class="form-error" data-auth-error role="alert"></p>
-      <button class="btn btn-primary btn-block" type="submit">Entrar</button>
-    </form>
-
-    <form class="stack" id="registerForm" role="tabpanel" aria-labelledby="registerTab" hidden>
-      <label class="field"><span class="field-label">Nombre del negocio</span><input name="businessName" minlength="2" maxlength="120" required /></label>
-      <label class="field"><span class="field-label">Usuario</span><input name="username" maxlength="120" autocomplete="username" required /></label>
-      <label class="field"><span class="field-label">Contraseña</span><input name="password" type="password" minlength="8" autocomplete="new-password" required /><span class="field-help">Mínimo 8 caracteres.</span></label>
-      <fieldset class="choice-group">
-        <legend class="field-label">¿Cómo quieres que hable tu asistente?</legend>
-        <label class="choice"><input type="radio" name="communicationStyle" value="formal" required /><span>Formal</span></label>
-        <label class="choice"><input type="radio" name="communicationStyle" value="semiformal" required /><span>Semiformal</span></label>
-        <label class="choice"><input type="radio" name="communicationStyle" value="friend" required /><span>Amigo</span></label>
-      </fieldset>
-      <details class="disclosure">
-        <summary>Datos opcionales <small>(puedes completarlos después)</small></summary>
-        <div class="stack">
-          <label class="field"><span class="field-label">Dirección</span><textarea name="address" maxlength="300" rows="2"></textarea></label>
-          <label class="field"><span class="field-label">Instrucciones para llegar</span><textarea name="arrivalInstructions" maxlength="1000" rows="2"></textarea></label>
-          <label class="field"><span class="field-label">Política de cancelación</span><textarea name="cancellationPolicy" maxlength="1000" rows="2"></textarea></label>
-          <label class="field"><span class="field-label">Notas generales</span><textarea name="generalNotes" maxlength="1000" rows="2"></textarea></label>
-          <label class="field"><span class="field-label">Métodos de pago</span><input name="paymentMethods" maxlength="1000" placeholder="Efectivo, transferencia" /><span class="field-help">Separados por coma.</span></label>
-          <label class="field"><span class="field-label">PDF con información del negocio</span><input name="knowledgePdf" type="file" accept=".pdf,application/pdf" /><span class="field-help">Máximo 2 MB.</span></label>
-        </div>
-      </details>
-      <p class="form-error" data-auth-error role="alert"></p>
-      <button class="btn btn-primary btn-block" type="submit">Crear negocio</button>
-    </form>
+    <div class="auth-panel">
+      <div class="auth-tabs"><button class="auth-tab active" id="loginTab" type="button">Iniciar sesión</button><button class="auth-tab" id="registerTab" type="button">Registrar negocio</button></div>
+      <form class="auth-form" id="loginForm">
+        <h2>Bienvenido</h2><p>Ingresa con tu cuenta administrativa.</p>
+        <label class="field-label">Usuario<input class="wide-input" name="username" autocomplete="username" required></label>
+        <label class="field-label">Contraseña<input class="wide-input" name="password" type="password" autocomplete="current-password" required></label>
+        <div class="auth-error" data-auth-error></div><button class="primary-button" type="submit">Ingresar</button>
+      </form>
+      <form class="auth-form" id="registerForm" hidden>
+        <h2>Conozcámonos</h2>
+        <div class="onboarding-intro"><span aria-hidden="true"><svg class="ig-icon" aria-hidden="true"><use href="#i-bot"/></svg></span><div><strong>Soy tu asistente de IA.</strong>Te haré unas preguntas breves para crear tu negocio. Los campos marcados como opcionales se pueden completar más adelante.</div></div>
+        <div class="onboarding-group"><div class="onboarding-group-title">Datos obligatorios</div>
+        <label class="field-label">Nombre del negocio<input class="wide-input" name="businessName" minlength="2" maxlength="120" required></label>
+        <label class="field-label">Usuario<input class="wide-input" name="username" minlength="1" maxlength="120" autocomplete="username" required></label>
+        <label class="field-label">Contraseña<input class="wide-input" name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <div class="field-label">¿Cómo quieres que hable el asistente?</div>
+        <div class="onboarding-style" role="radiogroup" aria-label="Estilo de comunicación obligatorio">
+          <label><input type="radio" name="communicationStyle" value="formal" required>Formal</label>
+          <label><input type="radio" name="communicationStyle" value="semiformal" required>Semiformal</label>
+          <label><input type="radio" name="communicationStyle" value="friend" required>Amigo</label>
+        </div></div>
+        <details class="optional-fields"><summary>Información opcional</summary>
+          <label class="field-label">Dirección<textarea class="wide-input" name="address" maxlength="300"></textarea></label>
+          <label class="field-label">Instrucciones para llegar<textarea class="wide-input" name="arrivalInstructions" maxlength="1000"></textarea></label>
+          <label class="field-label">Política de cancelación<textarea class="wide-input" name="cancellationPolicy" maxlength="1000"></textarea></label>
+          <label class="field-label">Notas generales<textarea class="wide-input" name="generalNotes" maxlength="1000"></textarea></label>
+          <label class="field-label">Métodos de pago (separados por coma)<input class="wide-input" name="paymentMethods" maxlength="1000"></label>
+          <label class="field-label">PDF con información relevante<input class="wide-input" name="knowledgePdf" type="file" accept=".pdf,application/pdf"></label>
+          <div class="field-help">Opcional. PDF de hasta 2 MB.</div>
+        </details>
+        <div class="auth-error" data-auth-error></div><button class="primary-button" type="submit">Registrar negocio</button>
+      </form>
+    </div>
   </div>
 </div>
 
-<!-- ============ APLICACIÓN ============ -->
-<div class="app" id="app">
+<header>
+  <img class="brand-logo" src="images/logo-iguana.webp" alt="Iguana" width="86" height="30" /><img class="brand-mark" src="images/apple-touch-icon.png" alt="Iguana" width="36" height="36" />
+  <h1 id="pageTitle">Calendario</h1>
+  <div class="header-spacer"></div>
+  <span class="header-status" id="refreshStatus" aria-live="polite"></span>
+  <button class="text-button" id="refreshAppointments" type="button" title="Volver a cargar las citas">Actualizar</button>
+  <button class="text-button" id="mobileLogout" type="button" title="Cerrar la sesión">Salir</button>
+  <button class="text-button" id="adminSession" type="button" title="Cerrar la sesión">Sesión</button>
+  <button class="icon-button" id="settingsOpen" aria-label="Configuración de la empresa" title="Configuración de la empresa">
+    <svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg>
+  </button>
+</header>
 
-  <header class="topbar">
-    <a class="topbar-brand" href="#/inicio" aria-label="Ir al inicio">
-      <img class="logo-full" src="images/logo-iguana.webp" alt="Iguana Corp" width="86" height="30" />
-      <img class="logo-mark" src="images/apple-touch-icon.png" alt="Iguana Corp" width="32" height="32" />
-      <span class="topbar-name" id="brandName">Mi negocio</span>
-    </a>
-    <div class="topbar-actions">
-      <span class="topbar-status" id="refreshStatus" aria-live="polite"></span>
-      <button class="icon-btn" id="refreshBtn" type="button" aria-label="Actualizar datos" title="Actualizar">
-        <svg class="ig-icon"><use href="#i-refresh"/></svg>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Menú principal">
+    <div class="brand-name" id="brandName">Administración</div>
+    <nav class="side-nav">
+      <button class="nav-item active" type="button" data-view="calendar" aria-current="page">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+        Calendario
       </button>
-      <span class="topbar-user" id="userName"></span>
-      <button class="btn btn-quiet btn-sm" id="logoutBtn" type="button">
-        <svg class="ig-icon"><use href="#i-logout"/></svg><span>Salir</span>
+      <button class="nav-item" type="button" data-view="customers">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg>
+        Clientes
       </button>
-    </div>
-  </header>
+      <button class="nav-item" type="button" data-view="income">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg>
+        Ingresos
+      </button>
+      <button class="nav-item" type="button" data-view="expenses">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg>
+        Gastos
+      </button>
+      <button class="nav-item" type="button" data-view="dashboard">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-home"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" type="button" data-view="invoices" title="Facturación: próximamente">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-receipt"/></svg>
+        Facturar<span class="tag">Pronto</span>
+      </button>
+      <button class="nav-item" type="button" data-view="ai-settings">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-bot"/></svg>
+        Configuración de IA
+      </button>
+      <button class="nav-item" type="button" data-view="whatsapp-settings">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        Configuración con WhatsApp
+      </button>
+      <button class="nav-item" id="moderatorNav" type="button" data-view="moderator" hidden>
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-building"/></svg>
+        Moderador
+      </button>
+    </nav>
+  </aside>
 
-  <nav class="nav" id="nav" aria-label="Principal">
-    <ul>
-      <li data-module="inicio"><a href="#/inicio" data-route="inicio"><svg class="ig-icon"><use href="#i-home"/></svg><span>Inicio</span></a></li>
-      <li data-module="mensajeria"><a href="#/conversaciones" data-route="conversaciones"><svg class="ig-icon"><use href="#i-chat"/></svg><span><span class="nav-long">Conversaciones</span><span class="nav-short">Chats</span></span></a></li>
-      <li data-module="calendario"><a href="#/calendario" data-route="calendario"><svg class="ig-icon"><use href="#i-calendar"/></svg><span>Calendario</span></a></li>
-      <li data-module="clientes"><a href="#/clientes" data-route="clientes"><svg class="ig-icon"><use href="#i-users"/></svg><span>Clientes</span></a></li>
-      <li data-module="dinero"><a href="#/dinero" data-route="dinero"><svg class="ig-icon"><use href="#i-wallet"/></svg><span>Dinero</span></a></li>
-      <li class="nav-secondary nav-sep" data-module="pedidos"><a href="#/pedidos" data-route="pedidos"><svg class="ig-icon"><use href="#i-box"/></svg><span>Pedidos</span></a></li>
-      <li class="nav-secondary" data-module="catalogo"><a href="#/catalogo" data-route="catalogo"><svg class="ig-icon"><use href="#i-receipt"/></svg><span>Catálogo</span></a></li>
-      <li class="nav-secondary nav-sep" data-module="propiedades"><a href="#/propiedades" data-route="propiedades"><svg class="ig-icon"><use href="#i-house"/></svg><span>Propiedades</span></a></li>
-      <li class="nav-secondary" data-module="leads"><a href="#/prospectos" data-route="prospectos"><svg class="ig-icon"><use href="#i-target"/></svg><span>Prospectos</span></a></li>
-      <li class="nav-secondary nav-sep" data-module="lista_espera"><a href="#/espera" data-route="espera"><svg class="ig-icon"><use href="#i-hourglass"/></svg><span>Lista de espera</span></a></li>
-      <li class="nav-secondary" data-module="reactivar"><a href="#/reactivar" data-route="reactivar"><svg class="ig-icon"><use href="#i-spark"/></svg><span>Reactivar clientes</span></a></li>
-      <li class="nav-secondary nav-sep" data-module="demo"><a href="#/embudo" data-route="embudo"><svg class="ig-icon"><use href="#i-trend"/></svg><span>Embudo de ventas</span></a></li>
-      <li class="nav-secondary" data-module="demo"><a href="#/chatbots" data-route="chatbots"><svg class="ig-icon"><use href="#i-sliders"/></svg><span>Chatbots</span></a></li>
-      <li class="nav-secondary" data-module="demo"><a href="#/campanas" data-route="campanas"><svg class="ig-icon"><use href="#i-whatsapp"/></svg><span>Campañas</span></a></li>
-      <li class="nav-secondary nav-sep" data-module="asistente"><a href="#/asistente" data-route="asistente"><svg class="ig-icon"><use href="#i-bot"/></svg><span>Asistente IA</span></a></li>
-      <li class="nav-secondary" data-module="ajustes"><a href="#/ajustes" data-route="ajustes"><svg class="ig-icon"><use href="#i-cog"/></svg><span>Ajustes</span></a></li>
-      <li class="nav-secondary nav-soon" data-module="dinero"><a href="#/facturar" data-route="facturar"><svg class="ig-icon"><use href="#i-receipt"/></svg><span>Facturar</span><em class="tag">Pronto</em></a></li>
-      <li class="nav-more"><button type="button" id="navMore" aria-haspopup="dialog"><svg class="ig-icon"><use href="#i-more"/></svg><span>Más</span></button></li>
-      <li hidden id="moderatorNav"><a href="#/moderador" data-route="moderador"><svg class="ig-icon"><use href="#i-building"/></svg><span>Empresas</span></a></li>
-    </ul>
-  </nav>
-
-  <main id="main">
-
-    <!-- Inicio -->
-    <section class="view" id="view-inicio" data-view="inicio" hidden>
-      <div class="home-hello">
-        <span class="avatar-lg" id="homeAvatar" aria-hidden="true">E</span>
-        <div><p class="eyebrow" id="homeDate"></p><h1 tabindex="-1" id="homeGreeting">Hola</h1></div>
+  <main>
+    <section class="app-view" id="moderatorView" data-view-panel="moderator" hidden>
+      <div class="view-header"><div><h2>Configuración de IA</h2><p>Administra el comportamiento global del asistente para nuevos usuarios.</p></div></div>
+      <div class="content-card ai-mode-section onboarding-switch-row">
+        <div class="onboarding-switch-copy"><div class="ai-mode-eyebrow">Modo onboarding</div><h3>Activar onboarding del bot</h3><p id="moderatorOnboardingDescription">Activa el flujo guiado para registrar nuevos negocios o desactívalo para usar el funcionamiento normal.</p></div>
+        <label class="mode-switch" title="Activar o desactivar onboarding"><input id="moderatorOnboardingEnabled" type="checkbox" aria-describedby="moderatorOnboardingDescription"><span class="mode-switch-track" aria-hidden="true"></span></label>
       </div>
-
-      <div class="quick" role="group" aria-label="Acciones rápidas">
-        <button class="quick-btn" type="button" data-quick="expense"><span class="quick-icon"><svg class="ig-icon"><use href="#i-wallet"/></svg></span><span>Registrar gasto</span></button>
-        <button class="quick-btn" type="button" data-quick="collect"><span class="quick-icon"><svg class="ig-icon"><use href="#i-receipt"/></svg></span><span>Cobrar una cita</span></button>
-        <button class="quick-btn" type="button" data-quick="customer"><span class="quick-icon"><svg class="ig-icon"><use href="#i-users"/></svg></span><span>Nuevo cliente</span></button>
-        <button class="quick-btn" type="button" data-quick="calendar"><span class="quick-icon"><svg class="ig-icon"><use href="#i-calendar"/></svg></span><span>Ver calendario</span></button>
+      <div class="content-card ai-mode-section onboarding-switch-row">
+        <div class="onboarding-switch-copy"><div class="ai-mode-eyebrow">Primeros pasos</div><h3>Activar tour para usuarios</h3><p id="moderatorFirstStepsDescription">Muestra una guía de la página principal, la configuración de IA y los gastos después de iniciar sesión.</p></div>
+        <label class="mode-switch" title="Activar o desactivar Primeros pasos"><input id="moderatorFirstStepsEnabled" type="checkbox" aria-describedby="moderatorFirstStepsDescription"><span class="mode-switch-track" aria-hidden="true"></span></label>
       </div>
-
-      <div id="giroHomeAlerts" class="giro-home" hidden></div>
-
-      <div class="bento">
-        <section class="card next-card b-next" aria-labelledby="nextLabel">
-          <div class="next-head">
-            <p class="eyebrow" id="nextLabel">Tu próxima cita</p>
-            <span id="nextBadge"></span>
-          </div>
-          <div id="nextBody"><div class="skeleton-list" aria-hidden="true"><i></i></div></div>
-        </section>
-
-        <section class="card money-card b-money" aria-labelledby="todayLabel">
-          <div class="money-top"><p class="eyebrow" id="todayLabel">Cobrado hoy</p><span class="ig-delta" id="homeIncomeDelta" hidden></span></div>
-          <strong class="money-value" id="homeIncomeToday">—</strong>
-          <div class="money-spark" id="homeSpark"></div>
-          <p class="money-caption" id="homeMonthIncome">Lo cobrado cada día de este mes</p>
-          <div class="money-tiles">
-            <div class="tile"><span class="tile-label">Gastado hoy</span><strong id="homeExpenseToday">—</strong></div>
-            <div class="tile"><span class="tile-label">Por cobrar</span><strong id="homeOutstanding">—</strong><small id="homeOutstandingNote"></small></div>
-          </div>
-        </section>
-
-        <section class="card ring-card b-ring" aria-labelledby="ringTitle">
-          <div class="card-head"><h2 id="ringTitle">Citas de hoy</h2></div>
-          <div id="homeRing"></div>
-          <p class="ring-note" id="homeRingNote"></p>
-        </section>
-
-        <section class="card b-profit" aria-labelledby="profitTitle">
-          <div class="card-head"><h2 id="profitTitle">Ganancia del mes</h2><span class="ig-delta" id="homeProfitDelta" hidden></span></div>
-          <strong class="stat-value" id="homeProfit">—</strong>
-          <p class="stat-note">Hasta hoy, vs mes pasado</p>
-          <div class="stat-rows" id="homeProfitRows"></div>
-        </section>
-
-        <section class="card b-peak" aria-labelledby="peakTitle">
-          <div class="card-head"><h2 id="peakTitle">Días más fuertes</h2></div>
-          <p class="stat-note" id="peakLead"></p>
-          <div class="peak-chart" id="homePeak"></div>
-          <div class="peak-facts" id="peakFacts"></div>
-        </section>
-
-        <section class="card b-appts" aria-labelledby="apptsTitle">
-          <div class="card-head"><h2 id="apptsTitle">Citas del mes</h2><span class="ig-delta" id="homeApptsDelta" hidden></span></div>
-          <strong class="stat-value" id="homeAppts">—</strong>
-          <p class="stat-note" id="homeApptsNote">Hasta hoy</p>
-          <div class="gauge-box" id="homeApptsGauge"></div>
-          <div class="stat-rows" id="homeApptsRows"></div>
-        </section>
-      </div>
-
-      <div class="home-grid">
-        <section class="card" aria-labelledby="unpaidTitle">
-          <div class="card-head"><h2 id="unpaidTitle">Por cobrar</h2><a class="link-more" href="#/dinero/ingresos">Ver ingresos</a></div>
-          <ul class="list" id="homeUnpaid"></ul>
-        </section>
-        <section class="card" aria-labelledby="upcomingTitle">
-          <div class="card-head"><h2 id="upcomingTitle">Próximas citas</h2><a class="link-more" href="#/calendario">Ver calendario</a></div>
-          <ul class="list" id="homeUpcoming"></ul>
-        </section>
-      </div>
-    </section>
-
-    <!-- Calendario: vista diaria (principal) y mensual -->
-    <section class="view" id="view-calendario" data-view="calendario" hidden>
-      <div class="cal-head">
-        <div class="cal-title">
-          <div class="cal-date-row"><p class="eyebrow" id="calDate"></p><button class="cal-today-link" id="calTodayLink" type="button" hidden>Ir a hoy</button></div>
-          <h1 tabindex="-1" id="calTitle">Hoy</h1>
-        </div>
-        <div class="cal-controls">
-          <div class="cal-nav" id="calNav" role="group" aria-label="Cambiar de día">
-            <button class="icon-btn" id="calPrev" type="button" aria-label="Día anterior"><svg class="ig-icon"><use href="#i-back"/></svg></button>
-            <button class="icon-btn" id="calNext" type="button" aria-label="Día siguiente"><svg class="ig-icon icon-flip"><use href="#i-back"/></svg></button>
-          </div>
-          <div class="segmented segmented-sm" role="tablist" aria-label="Vista del calendario">
-            <button class="segmented-btn" id="calModeDay" role="tab" type="button" aria-selected="true">Día</button>
-            <button class="segmented-btn" id="calModeMonth" role="tab" type="button" aria-selected="false">Mes</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="calDayView">
-        <div class="week" id="calWeek" role="group" aria-label="Días de la semana"></div>
-        <ol class="timeline" id="calTimeline" aria-label="Citas del día"></ol>
-      </div>
-      <div class="card card-flush" id="calMonthView" hidden><div id="calendar"></div></div>
-    </section>
-
-    <!-- Clientes -->
-    <section class="view" id="view-clientes" data-view="clientes" hidden>
-      <div class="view-head">
-        <div><h1 tabindex="-1">Clientes</h1><p>Tu directorio y el historial de cada persona.</p></div>
-        <button class="btn btn-primary" id="createCustomer" type="button"><svg class="ig-icon"><use href="#i-plus"/></svg><span>Nuevo cliente</span></button>
-      </div>
-      <div class="split" id="customersSplit" data-mode="list">
-        <div class="card split-list">
-          <label class="search">
-            <svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg>
-            <input id="customerSearch" type="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar clientes" />
-          </label>
-          <div class="customer-list" id="customerList"><div class="skeleton-list" aria-hidden="true"><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="card split-detail" id="customerDetail" aria-live="polite">
-          <div class="empty">Selecciona un cliente para ver su historial.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dinero -->
-    <section class="view" id="view-dinero" data-view="dinero" hidden>
-      <div class="view-head">
-        <div><h1 tabindex="-1">Dinero</h1><p>Lo que has cobrado, lo que debes cobrar y lo que gastas.</p></div>
-      </div>
-      <div class="segmented segmented-wide" role="tablist" aria-label="Secciones de dinero">
-        <a class="segmented-btn" role="tab" href="#/dinero/resumen" data-tab="resumen">Resumen</a>
-        <a class="segmented-btn" role="tab" href="#/dinero/ingresos" data-tab="ingresos">Ingresos</a>
-        <a class="segmented-btn" role="tab" href="#/dinero/gastos" data-tab="gastos">Gastos</a>
-      </div>
-
-      <!-- Resumen -->
-      <div class="tab-panel" data-panel="resumen" hidden>
-        <div class="toolbar">
-          <label class="field field-inline"><span class="field-label">Mes</span><input id="dashboardMonth" type="month" required /></label>
-        </div>
-        <div class="kpis">
-          <div class="kpi"><span class="kpi-label">Cobrado</span><strong class="kpi-value" id="dashboardIncome">$0,00</strong></div>
-          <div class="kpi"><span class="kpi-label">Gastos</span><strong class="kpi-value" id="dashboardExpenses">$0,00</strong></div>
-          <div class="kpi kpi-main"><span class="kpi-label">Ganancia neta</span><strong class="kpi-value" id="dashboardProfit">$0,00</strong></div>
-          <div class="kpi"><span class="kpi-label">Por cobrar</span><strong class="kpi-value" id="dashboardOutstanding">$0,00</strong></div>
-        </div>
-        <p class="kpi-note"><span id="dashboardServices">0</span> servicios en el mes · <span id="dashboardUnpaidPeople">0</span> personas con pagos pendientes</p>
-
-        <div class="charts">
-          <section class="card chart">
-            <h2>Ingresos y gastos</h2>
-            <div class="chart-canvas" id="dashboardPieChart"></div>
-            <div class="legend"><span><i class="dot dot-income"></i>Ingresos</span><span><i class="dot dot-expense"></i>Gastos</span></div>
-          </section>
-          <section class="card chart">
-            <h2>Servicios más pedidos</h2>
-            <div id="dashboardBarChart"></div>
-          </section>
-          <section class="card chart chart-wide">
-            <h2>Evolución diaria</h2>
-            <div class="chart-canvas" id="dashboardLineChart"></div>
-            <div class="legend"><span><i class="dot dot-income"></i>Ingresos</span><span><i class="dot dot-expense"></i>Gastos</span></div>
-          </section>
-        </div>
-
-        <section class="card">
-          <h2 class="card-title">Pagos pendientes</h2>
-          <div class="table-wrap">
-            <table class="table">
-              <thead><tr><th>Cliente</th><th>Servicio</th><th>Fecha</th><th class="num">Pagado</th><th class="num">Pendiente</th></tr></thead>
-              <tbody id="dashboardUnpaidBody"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <!-- Ingresos -->
-      <div class="tab-panel" data-panel="ingresos" hidden>
-        <div class="kpis kpis-4">
-          <div class="kpi"><span class="kpi-label">Valor de citas</span><strong class="kpi-value" id="incomeExpected">$0,00</strong></div>
-          <div class="kpi"><span class="kpi-label">Pagado</span><strong class="kpi-value" id="incomePaid">$0,00</strong></div>
-          <div class="kpi kpi-main"><span class="kpi-label">Por cobrar</span><strong class="kpi-value" id="incomeOutstanding">$0,00</strong></div>
-          <div class="kpi"><span class="kpi-label">Citas</span><strong class="kpi-value" id="incomeCount">0</strong></div>
-        </div>
-        <form class="card filters" id="incomeFilters" onsubmit="return false">
-          <label class="field"><span class="field-label">Cliente</span><input id="incomeCustomer" name="customer" type="search" maxlength="120" placeholder="Buscar cliente" /></label>
-          <label class="field"><span class="field-label">Estado de pago</span>
-            <select id="incomeStatus" name="status"><option value="">Todos</option><option value="paid">Pagado</option><option value="partial">Pago parcial</option><option value="unpaid">Sin pagar</option></select>
-          </label>
-          <details class="disclosure disclosure-plain filters-more" id="incomeMore">
-            <summary>Más filtros <small>(servicio y fechas)</small></summary>
-            <div class="filters-grid">
-              <label class="field"><span class="field-label">Servicio</span><select id="incomeService" name="service"><option value="">Todos los servicios</option></select></label>
-              <label class="field"><span class="field-label">Desde</span><input id="incomeFrom" name="from" type="date" /></label>
-              <label class="field"><span class="field-label">Hasta</span><input id="incomeTo" name="to" type="date" /></label>
-            </div>
-          </details>
-        </form>
-        <div class="card card-flush">
-          <div class="table-wrap">
-            <table class="table">
-              <thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Cita</th><th>Pago</th><th class="num">Valor</th><th class="num">Pagado</th><th class="num">Por cobrar</th></tr></thead>
-              <tbody id="incomeTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Gastos -->
-      <div class="tab-panel" data-panel="gastos" hidden>
-        <div class="toolbar toolbar-split">
-          <div class="kpis kpis-2">
-            <div class="kpi"><span class="kpi-label">Total registrado</span><strong class="kpi-value" id="expenseTotal">$0,00</strong></div>
-            <div class="kpi"><span class="kpi-label">Gastos</span><strong class="kpi-value" id="expenseCount">0</strong></div>
-          </div>
-          <button class="btn btn-primary" id="newExpense" type="button"><svg class="ig-icon"><use href="#i-plus"/></svg><span>Registrar gasto</span></button>
-        </div>
-        <div class="card card-flush">
-          <div class="table-wrap">
-            <table class="table">
-              <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Proveedor</th><th>Pago</th><th>Comprobante</th><th class="num">Monto</th><th><span class="sr-only">Acciones</span></th></tr></thead>
-              <tbody id="expensesTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Asistente IA -->
-    <section class="view" id="view-asistente" data-view="asistente" hidden>
-      <div class="view-head">
-        <div><h1 tabindex="-1">Asistente IA</h1><p>Elige cómo conversa tu asistente y qué información comparte con tus clientes.</p></div>
-      </div>
-      <div class="stack-lg giro-assistant" id="giroAssistant"></div>
-
-      <form class="stack-lg" id="aiModeForm">
-        <section class="card">
-          <h2 class="card-title">1. ¿A quién atiende?</h2>
-          <div class="option-grid option-grid-2" role="radiogroup" aria-label="Rol del asistente">
-            <label class="option"><input type="radio" name="aiMode" value="client" /><span class="option-title">Atención al cliente</span><span class="option-text">Consulta servicios y disponibilidad, y gestiona citas.</span></label>
-            <label class="option"><input type="radio" name="aiMode" value="owner" checked /><span class="option-title">Asistente del dueño</span><span class="option-text">Además agenda citas y registra pagos y gastos por chat.</span></label>
-          </div>
-          <p class="note" id="aiModeDetail"></p>
-        </section>
-
-        <section class="card">
-          <h2 class="card-title">2. ¿Cómo habla?</h2>
-          <div class="option-grid" role="radiogroup" aria-label="Estilo de comunicación">
-            <label class="option"><input type="radio" name="communicationStyle" value="formal" /><span class="option-title">Formal</span><span class="option-text">Profesional y de usted.</span></label>
-            <label class="option"><input type="radio" name="communicationStyle" value="semiformal" checked /><span class="option-title">Semiformal</span><span class="option-text">Amable, cercano y profesional.</span></label>
-            <label class="option"><input type="radio" name="communicationStyle" value="friend" /><span class="option-title">Amigo</span><span class="option-text">Informal y espontáneo.</span></label>
-          </div>
-          <div class="preview" aria-live="polite">
-            <span class="preview-label" id="communicationStylePreviewLabel"></span>
-            <p class="preview-bubble" id="communicationStylePreviewMessage"></p>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2 class="card-title">3. Información de tu negocio</h2>
-          <p class="card-lead">Tu asistente usará estos datos para responder preguntas frecuentes.</p>
-          <div class="grid-2">
-            <label class="field"><span class="field-label">Teléfono</span><input id="contactPhone" type="text" maxlength="40" /></label>
-            <label class="field"><span class="field-label">Métodos de pago</span><input id="paymentMethods" type="text" placeholder="Efectivo, transferencia" /><span class="field-help">Separados por coma.</span></label>
-            <label class="field full"><span class="field-label">Saludo</span><textarea id="businessGreeting" maxlength="300" rows="2" placeholder="Hola, gracias por escribirnos…"></textarea></label>
-            <label class="field"><span class="field-label">Dirección</span><textarea id="businessAddress" maxlength="300" rows="3" placeholder="Dirección o referencia del local"></textarea></label>
-            <label class="field"><span class="field-label">Instrucciones para llegar</span><textarea id="arrivalInstructions" maxlength="1000" rows="3"></textarea></label>
-            <label class="field"><span class="field-label">Política de cancelación</span><textarea id="cancellationPolicy" maxlength="1000" rows="3"></textarea></label>
-            <label class="field"><span class="field-label">Notas generales</span><textarea id="generalNotes" maxlength="1000" rows="3"></textarea></label>
-          </div>
-        </section>
-
-        <section class="card">
-          <h2 class="card-title">4. Documentos de referencia <small>(opcional)</small></h2>
-          <p class="card-lead">Sube catálogos, precios o preguntas frecuentes para que responda con datos exactos.</p>
-          <div class="upload">
-            <input id="knowledgeFile" type="file" accept=".pdf,.txt,.md,.markdown,.csv,.json,application/pdf,text/plain,text/markdown,text/csv,application/json" aria-label="Elegir documento" />
-            <button class="btn" id="uploadKnowledge" type="button">Subir documento</button>
-          </div>
-          <p class="field-help">PDF (hasta 2 MB), TXT, Markdown, CSV o JSON. Hasta 10 documentos; de cada uno se usan los primeros 20.000 caracteres.</p>
-          <ul class="doc-list" id="knowledgeList"></ul>
-        </section>
-
-        <div class="savebar">
-          <span class="savebar-msg" id="aiModeMessage" role="status" aria-live="polite"></span>
-          <button class="btn btn-primary" type="submit">Guardar cambios</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Ajustes -->
-    <section class="view" id="view-ajustes" data-view="ajustes" hidden>
-      <div class="view-head">
-        <div><h1 tabindex="-1">Ajustes</h1><p>Servicios, horario y reglas de reserva de tu negocio.</p></div>
-      </div>
-      <form class="stack-lg" id="settingsForm">
-        <section class="card">
-          <h2 class="card-title">Tu negocio</h2>
-          <label class="field"><span class="field-label">Nombre comercial</span><input id="businessName" type="text" maxlength="120" /></label>
-        </section>
-
-        <section class="card" id="servicesSection">
-          <h2 class="card-title">Servicios</h2>
-          <p class="card-lead">Lo que ofreces, cuánto dura y cuánto cuesta. Desactiva un servicio para que deje de agendarse.</p>
-          <div class="service-list" id="servicesList"></div>
-          <button class="btn btn-quiet" type="button" id="addService"><svg class="ig-icon"><use href="#i-plus"/></svg><span>Agregar servicio</span></button>
-        </section>
-
-        <section class="card">
-          <h2 class="card-title">Horario de atención</h2>
-          <p class="card-lead">Activa los días que atiendes y define la hora de apertura y cierre.</p>
-          <div class="hours-list" id="businessHoursList"></div>
-        </section>
-
-        <section class="card">
-          <details class="disclosure disclosure-plain">
-            <summary>Reglas de reserva <small>(avanzado)</small></summary>
-            <div class="grid-2">
-              <label class="field"><span class="field-label">Duración de cada cita (min)</span><input id="appointmentDuration" type="number" min="15" max="480" step="15" required /></label>
-              <label class="field"><span class="field-label">Intervalo entre horarios (min)</span><input id="slotInterval" type="number" min="5" max="120" step="5" required /></label>
-              <label class="field"><span class="field-label">Anticipación mínima (min)</span><input id="minimumBookingNotice" type="number" min="0" max="43200" step="15" required /></label>
-              <label class="field"><span class="field-label">Máximo de días hacia adelante</span><input id="maximumAdvanceDays" type="number" min="1" max="365" required /></label>
-              <label class="field"><span class="field-label">Zona horaria</span><input id="businessTimezone" type="text" maxlength="100" value="America/Guayaquil" required /><span class="field-help">Formato IANA, por ejemplo America/Guayaquil.</span></label>
-              <label class="field"><span class="field-label">Días cerrados</span><input id="closedDates" type="text" placeholder="2026-12-25, 2027-01-01" /><span class="field-help">Fechas separadas por coma.</span></label>
-            </div>
-          </details>
-        </section>
-
-        <div class="savebar">
-          <span class="savebar-msg form-error" id="settingsError" role="alert"></span>
-          <button class="btn btn-primary" type="submit">Guardar cambios</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Conversaciones -->
-    <section class="view" id="view-conversaciones" data-view="conversaciones" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Conversaciones</h1><p>WhatsApp, Instagram y Messenger en una sola bandeja, con tu equipo y el asistente IA.</p></div></div>
-      <div id="merc-conversaciones"></div>
-    </section>
-
-    <!-- Embudo -->
-    <section class="view" id="view-embudo" data-view="embudo" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Embudo de ventas</h1><p>Sigue cada oportunidad desde el primer mensaje hasta el cobro. Arrastra las tarjetas o usa las flechas.</p></div></div>
-      <div id="merc-embudo"></div>
-    </section>
-
-    <!-- Chatbots -->
-    <section class="view" id="view-chatbots" data-view="chatbots" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Chatbots</h1><p>Automatiza saludos, citas, recordatorios y cobros. Tú decides cuándo entra una persona.</p></div></div>
-      <div id="merc-chatbots"></div>
-    </section>
-
-    <!-- Campañas -->
-    <section class="view" id="view-campanas" data-view="campanas" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Campañas</h1><p>Envía plantillas de WhatsApp a tus clientes y mide quién las lee y responde.</p></div>
-        <button class="btn btn-primary" type="button" data-merc-new-campaign><svg class="ig-icon"><use href="#i-plus"/></svg><span>Nueva campaña</span></button></div>
-      <div id="merc-campanas"></div>
-    </section>
-
-    <!-- Catálogo -->
-    <section class="view" id="view-catalogo" data-view="catalogo" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Catálogo</h1><p>Tu asistente solo ofrece lo que está aquí, con precio y stock exactos.</p></div>
-        <button class="btn btn-primary" type="button" id="newProduct"><svg class="ig-icon"><use href="#i-plus"/></svg><span>Nuevo producto</span></button></div>
-      <div id="giroCatalog"></div>
-    </section>
-
-    <!-- Pedidos -->
-    <section class="view" id="view-pedidos" data-view="pedidos" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Pedidos</h1><p>Lo que tu asistente vendió por chat, del pedido a la entrega. Avanza cada tarjeta con un toque.</p></div></div>
-      <div id="giroOrders"></div>
-    </section>
-
-    <!-- Propiedades -->
-    <section class="view" id="view-propiedades" data-view="propiedades" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Propiedades</h1><p>Tu asistente recomienda solo propiedades disponibles de esta lista.</p></div>
-        <button class="btn btn-primary" type="button" id="newProperty"><svg class="ig-icon"><use href="#i-plus"/></svg><span>Nueva propiedad</span></button></div>
-      <div id="giroProperties"></div>
-    </section>
-
-    <!-- Prospectos -->
-    <section class="view" id="view-prospectos" data-view="prospectos" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Prospectos</h1><p>Tu asistente pregunta presupuesto, forma de pago y plazo, y los ordena del más caliente al más frío.</p></div></div>
-      <div id="giroLeads"></div>
-    </section>
-
-    <!-- Lista de espera -->
-    <section class="view" id="view-espera" data-view="espera" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Lista de espera</h1><p>Si alguien cancela, el cupo se ofrece automáticamente al primero de la lista.</p></div></div>
-      <div id="giroWaitlist"></div>
-    </section>
-
-    <!-- Reactivar -->
-    <section class="view" id="view-reactivar" data-view="reactivar" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Reactivar clientes</h1><p>Clientes que ya deberían volver según el ciclo de cada servicio. Envía el mensaje desde tu WhatsApp con un toque.</p></div></div>
-      <div id="giroReactivation"></div>
-    </section>
-
-    <!-- Facturar -->
-    <section class="view" id="view-facturar" data-view="facturar" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Facturar</h1></div></div>
-      <div class="card empty-big">
-        <svg class="ig-icon ig-icon--xl" aria-hidden="true"><use href="#i-receipt"/></svg>
-        <h2>Próximamente</h2>
-        <p>Muy pronto podrás crear y administrar tus facturas desde aquí.</p>
-        <a class="btn" href="#/dinero/ingresos">Ver ingresos por ahora</a>
-      </div>
-    </section>
-
-    <!-- Moderador -->
-    <section class="view" id="view-moderador" data-view="moderador" hidden>
-      <div class="view-head"><div><h1 tabindex="-1">Empresas</h1><p>Todos los negocios registrados en la plataforma.</p></div></div>
-      <section class="card stack">
-        <h2 class="card-title">Configuración global del asistente</h2>
-        <div class="switch-row">
-          <div><strong>Onboarding del bot</strong><p id="moderatorOnboardingDescription">Activa el flujo guiado para registrar nuevos negocios por chat.</p></div>
-          <label class="switch"><input id="moderatorOnboardingEnabled" type="checkbox" aria-describedby="moderatorOnboardingDescription" aria-label="Onboarding del bot" /><span class="switch-track" aria-hidden="true"></span></label>
-        </div>
-        <div class="switch-row">
-          <div><strong>Primeros pasos</strong><p id="moderatorFirstStepsDescription">Guía a los usuarios nuevos después de iniciar sesión.</p></div>
-          <label class="switch"><input id="moderatorFirstStepsEnabled" type="checkbox" aria-describedby="moderatorFirstStepsDescription" aria-label="Primeros pasos" /><span class="switch-track" aria-hidden="true"></span></label>
-        </div>
-        <p class="note" id="moderatorAiMessage" role="status" aria-live="polite"></p>
-      </section>
+      <div class="ai-mode-message" id="moderatorAiMessage" role="status" aria-live="polite"></div>
+      <div class="view-header"><div><h2>Empresas</h2><p>Todos los negocios registrados en la plataforma.</p></div></div>
       <div class="company-grid" id="companyGrid"></div>
     </section>
+    <section class="app-view" id="invoicesView" data-view-panel="invoices" hidden>
+      <div class="content-card invoice-empty">
+        <div>
+          <svg class="ig-icon ig-icon--xl" aria-hidden="true"><use href="#i-receipt"/></svg>
+          <h3>Facturación</h3>
+          <p>Esta sección ya está preparada en el menú. Próximamente podrás crear y administrar facturas desde aquí.</p>
+        </div>
+      </div>
+    </section>
 
+    <section class="app-view" id="expensesView" data-view-panel="expenses" hidden>
+      <div class="view-header">
+        <div>
+          <h2>Gastos</h2>
+          <p>Registra y consulta todos los egresos del negocio.</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="expense-summary">
+          <div class="summary-card">
+            <div class="summary-label">Total registrado</div>
+            <div class="summary-value" id="expenseTotal">$0,00</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Cantidad de gastos</div>
+            <div class="summary-value" id="expenseCount">0</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="expense-table">
+            <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Proveedor</th><th>Pago</th><th>Comprobante</th><th>Monto</th><th></th></tr></thead>
+            <tbody id="expensesTableBody"><tr><td class="expenses-empty" colspan="8">Cargando gastos...</td></tr></tbody>
+          </table>
+        </div>
+
+        <form class="expense-form" id="expenseForm">
+          <h3>Registrar un gasto</h3>
+          <div class="form-field">
+            <label class="field-label" for="expenseDate">Fecha</label>
+            <input id="expenseDate" name="expense_date" type="date" required />
+          </div>
+          <div class="form-field wide">
+            <label class="field-label" for="expenseDescription">Descripción</label>
+            <input id="expenseDescription" name="description" type="text" minlength="2" maxlength="200" placeholder="Ej. Compra de productos de limpieza" required />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="expenseAmount">Monto (USD)</label>
+            <input id="expenseAmount" name="amount" type="number" min="0.01" max="10000000" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="expenseCategory">Categoría</label>
+            <select id="expenseCategory" name="category" required>
+              <option value="">Selecciona una categoría</option>
+              <option>Insumos</option><option>Servicios básicos</option><option>Arriendo</option>
+              <option>Transporte</option><option>Marketing</option><option>Mantenimiento</option>
+              <option>Nómina</option><option>Impuestos</option><option>Otros</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="expenseSupplier">Proveedor</label>
+            <input id="expenseSupplier" name="supplier" type="text" maxlength="150" placeholder="Opcional" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="expensePaymentMethod">Método de pago</label>
+            <select id="expensePaymentMethod" name="payment_method" required>
+              <option value="">Selecciona el método</option>
+              <option>Efectivo</option><option>Transferencia</option><option>Tarjeta de débito</option>
+              <option>Tarjeta de crédito</option><option>Cheque</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="form-field" id="expenseBankField" hidden>
+            <label class="field-label" for="expenseBank">Banco</label>
+            <select id="expenseBank" name="bank">
+              <option value="">Selecciona el banco</option>
+              <option>Austro</option><option>Bolivariano</option><option>Guayaquil</option>
+              <option>Internacional</option><option>Pacífico</option><option>Pichincha</option><option>Produbanco</option>
+            </select>
+          </div>
+          <div class="form-field wide" id="expenseReceiptField" hidden>
+            <label class="field-label" for="expenseReceipt">Comprobante bancario</label>
+            <input id="expenseReceipt" name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" />
+            <span class="expense-secondary">Opcional. JPG, PNG, WebP o PDF, máximo 5 MB.</span>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="expenseDocumentType">Tipo de comprobante</label>
+            <select id="expenseDocumentType" name="document_type">
+              <option value="">Sin comprobante</option><option>Factura</option><option>Nota de venta</option>
+              <option>Recibo</option><option>Liquidación de compra</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="form-field wide">
+            <label class="field-label" for="expenseDocumentNumber">Número de comprobante</label>
+            <input id="expenseDocumentNumber" name="document_number" type="text" maxlength="100" placeholder="Ej. 001-001-000012345" />
+          </div>
+          <div class="form-field full">
+            <label class="field-label" for="expenseNotes">Notas</label>
+            <textarea id="expenseNotes" name="notes" maxlength="1000" placeholder="Información adicional del gasto"></textarea>
+          </div>
+          <div class="form-actions">
+            <div class="expense-message" id="expenseMessage" role="status" aria-live="polite"></div>
+            <button class="primary-button" type="submit">Guardar gasto</button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+    <section class="app-view" id="incomeView" data-view-panel="income" hidden>
+      <div class="view-header"><div><h2>Ingresos</h2><p>Consulta el estado de pago de todas las citas.</p></div></div>
+      <div class="content-card">
+        <div class="income-summary">
+          <div class="summary-card"><div class="summary-label">Valor de citas</div><div class="summary-value" id="incomeExpected">$0,00</div></div>
+          <div class="summary-card"><div class="summary-label">Total pagado</div><div class="summary-value" id="incomePaid">$0,00</div></div>
+          <div class="summary-card"><div class="summary-label">Por cobrar</div><div class="summary-value" id="incomeOutstanding">$0,00</div></div>
+          <div class="summary-card"><div class="summary-label">Citas</div><div class="summary-value" id="incomeCount">0</div></div>
+        </div>
+        <form class="income-filters" id="incomeFilters">
+          <div class="form-field"><label class="field-label" for="incomeFrom">Desde</label><input id="incomeFrom" name="from" type="date"></div>
+          <div class="form-field"><label class="field-label" for="incomeTo">Hasta</label><input id="incomeTo" name="to" type="date"></div>
+          <div class="form-field"><label class="field-label" for="incomeCustomer">Cliente</label><input id="incomeCustomer" name="customer" type="search" maxlength="120" placeholder="Buscar cliente"></div>
+          <div class="form-field"><label class="field-label" for="incomeService">Servicio</label><select id="incomeService" name="service"><option value="">Todos los servicios</option></select></div>
+          <div class="form-field"><label class="field-label" for="incomeStatus">Estado de pago</label><select id="incomeStatus" name="status"><option value="">Todos</option><option value="paid">Pagado</option><option value="partial">Pago parcial</option><option value="unpaid">Sin pagar</option></select></div>
+        </form>
+        <div class="table-wrap"><table class="expense-table">
+          <thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Estado de cita</th><th>Estado de pago</th><th>Valor</th><th>Pagado</th><th>Por cobrar</th></tr></thead>
+          <tbody id="incomeTableBody"><tr><td class="expenses-empty" colspan="8">Cargando ingresos...</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="app-view" id="calendarView" data-view-panel="calendar">
+      <div id="calendar-card">
+        <div id="calendar"></div>
+      </div>
+    </section>
+
+    <section class="app-view" id="dashboardView" data-view-panel="dashboard" hidden>
+      <div class="view-header">
+        <div><h2>Dashboard financiero</h2><p>Ingresos, gastos, rentabilidad y pagos pendientes de los servicios.</p></div>
+        <form class="dashboard-filters" id="dashboardFilters">
+          <div><label class="field-label" for="dashboardMonth">Período</label><input id="dashboardMonth" type="month" required /></div>
+          <button class="text-button" type="submit">Consultar</button>
+        </form>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dashboard-card income"><div class="summary-label">Ingresos cobrados</div><div class="dashboard-value" id="dashboardIncome">$0,00</div></div>
+        <div class="dashboard-card expense"><div class="summary-label">Gastos</div><div class="dashboard-value" id="dashboardExpenses">$0,00</div></div>
+        <div class="dashboard-card profit"><div class="summary-label">Ganancia neta</div><div class="dashboard-value" id="dashboardProfit">$0,00</div></div>
+        <div class="dashboard-card warning"><div class="summary-label">Saldo por cobrar</div><div class="dashboard-value" id="dashboardOutstanding">$0,00</div></div>
+        <div class="dashboard-card"><div class="summary-label">Servicios realizados/agendados</div><div class="dashboard-value" id="dashboardServices">0</div></div>
+        <div class="dashboard-card warning"><div class="summary-label">Personas con pagos pendientes</div><div class="dashboard-value" id="dashboardUnpaidPeople">0</div></div>
+      </div>
+      <div class="dashboard-charts">
+        <div class="content-card chart-card">
+          <h3 class="dashboard-section-title">Ingresos vs. gastos</h3>
+          <div class="chart-canvas" id="dashboardPieChart"></div>
+          <div class="chart-legend"><span><i style="background:#4EA11A"></i>Ingresos</span><span><i style="background:#222A1E"></i>Gastos</span></div>
+        </div>
+        <div class="content-card chart-card">
+          <h3 class="dashboard-section-title">Servicios más solicitados</h3>
+          <div class="chart-canvas" id="dashboardBarChart"></div>
+        </div>
+        <div class="content-card chart-card">
+          <h3 class="dashboard-section-title">Evolución diaria</h3>
+          <div class="chart-canvas" id="dashboardLineChart"></div>
+          <div class="chart-legend"><span><i style="background:#4EA11A"></i>Ingresos</span><span><i style="background:#222A1E"></i>Gastos</span></div>
+        </div>
+      </div>
+      <div class="content-card">
+        <h3 class="dashboard-section-title">Pagos pendientes</h3>
+        <div class="table-wrap"><table class="dashboard-table"><thead><tr><th>Cliente</th><th>Servicio</th><th>Fecha</th><th>Pagado</th><th>Pendiente</th></tr></thead><tbody id="dashboardUnpaidBody"></tbody></table></div>
+      </div>
+    </section>
+
+    <section class="app-view" id="customersView" data-view-panel="customers" hidden>
+      <div class="customers-hero">
+        <div class="customers-heading"><div class="customers-heading-icon" aria-hidden="true"><svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg></div><div><h2>Clientes</h2><p>Tu directorio de clientes y su historial de servicios, en un solo lugar.</p></div></div>
+        <button class="primary-button" id="createCustomer" type="button">+ Crear cliente</button>
+      </div>
+      <div class="customers-layout">
+        <div class="content-card customer-directory"><div class="customer-directory-header"><h3 class="customer-directory-title">Directorio</h3><div class="customer-search-wrap"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="customer-search" id="customerSearch" type="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar clientes" /></div></div><div class="customer-list" id="customerList"><div class="customer-empty">Cargando clientes...</div></div></div>
+        <div class="content-card customer-detail" id="customerDetail"><div class="customer-empty">Selecciona un cliente para consultar su historial.</div></div>
+      </div>
+    </section>
+
+    <section class="app-view" id="aiSettingsView" data-view-panel="ai-settings" hidden>
+      <div class="content-card ai-mode-card">
+        <div class="ai-hero">
+          <div class="ai-hero-mark" aria-hidden="true"><svg class="ig-icon" aria-hidden="true"><use href="#i-bot"/></svg></div>
+          <div><h2>Configuración de IA</h2><p>Personaliza la forma en que tu asistente conversa, representa tu negocio y responde a tus clientes.</p></div>
+        </div>
+        <form id="aiModeForm">
+          <div class="ai-form-body">
+          <div class="ai-mode-section" id="aiRoleSection">
+            <div class="ai-mode-eyebrow">Rol del asistente</div>
+            <h3>¿A quién asistirá?</h3>
+            <p>Selecciona el nivel de acceso y las tareas que podrá realizar.</p>
+            <div class="role-switch" role="radiogroup" aria-label="Rol del asistente">
+              <label class="role-option"><input type="radio" name="aiMode" value="client" />Atención al cliente</label>
+              <label class="role-option"><input type="radio" name="aiMode" value="owner" checked />Asistente del dueño</label>
+            </div>
+            <div class="ai-mode-detail" id="aiModeDetail"></div>
+          </div>
+          <div class="ai-settings-section">
+            <div class="ai-section-heading" id="aiPersonalityHeading"><div class="ai-section-icon" aria-hidden="true"><svg class="ig-icon" aria-hidden="true"><use href="#i-chat"/></svg></div><div><h3>Personalidad y negocio</h3><p class="section-copy">Define el tono de la conversación y la información que el asistente compartirá.</p></div></div>
+            <div class="ai-preferences">
+              <div class="full-width">
+                <div class="field-label">Estilo de comunicación</div>
+                <div class="style-options" role="radiogroup" aria-label="Estilo de comunicación del asistente">
+                  <label class="style-option"><input type="radio" name="communicationStyle" value="formal" /><span class="style-option-title">Formal</span><span class="style-option-description">Profesional, respetuoso y de usted.</span></label>
+                  <label class="style-option"><input type="radio" name="communicationStyle" value="semiformal" checked /><span class="style-option-title">Semiformal</span><span class="style-option-description">Amable, cercano y profesional.</span></label>
+                  <label class="style-option"><input type="radio" name="communicationStyle" value="friend" /><span class="style-option-title">Amigo</span><span class="style-option-description">Informal, cariñoso y espontáneo.</span></label>
+                </div>
+                <div class="style-preview" id="communicationStylePreview" aria-live="polite">
+                  <div class="style-preview-label" id="communicationStylePreviewLabel"></div>
+                  <div class="style-preview-message" id="communicationStylePreviewMessage"></div>
+                </div>
+              </div>
+              <div><label class="field-label" for="contactPhone">Teléfono</label><input class="wide-input" id="contactPhone" type="text" maxlength="40" /></div>
+              <div><label class="field-label" for="businessGreeting">Saludo</label><textarea class="wide-input" id="businessGreeting" maxlength="300" placeholder="Ej. ¡Hola! Gracias por escribirnos..."></textarea></div>
+              <div><label class="field-label" for="businessAddress">Dirección</label><textarea class="wide-input" id="businessAddress" maxlength="300" placeholder="Dirección o referencia del local"></textarea></div>
+              <div><label class="field-label" for="cancellationPolicy">Política de cancelación</label><textarea class="wide-input" id="cancellationPolicy" maxlength="1000"></textarea></div>
+              <div><label class="field-label" for="arrivalInstructions">Instrucciones para llegar</label><textarea class="wide-input" id="arrivalInstructions" maxlength="1000"></textarea></div>
+              <div><label class="field-label" for="generalNotes">Notas generales</label><textarea class="wide-input" id="generalNotes" maxlength="1000"></textarea></div>
+              <div><label class="field-label" for="paymentMethods">Métodos de pago (separados por coma)</label><input class="wide-input" id="paymentMethods" type="text" /></div>
+            </div>
+          </div>
+          <div class="ai-settings-section">
+            <div class="ai-section-heading"><div class="ai-section-icon" aria-hidden="true"><svg class="ig-icon" aria-hidden="true"><use href="#i-file"/></svg></div><div><h3>Base de conocimiento</h3><p class="section-copy">Agrega documentos confiables para que el asistente responda con información precisa de tu negocio.</p></div></div>
+            <div class="knowledge-upload">
+              <input id="knowledgeFile" type="file" accept=".pdf,.txt,.md,.markdown,.csv,.json,application/pdf,text/plain,text/markdown,text/csv,application/json" />
+              <button class="text-button" id="uploadKnowledge" type="button">Subir documento</button>
+            </div>
+            <div class="field-help">Formatos: PDF, TXT, Markdown, CSV o JSON. PDF de hasta 2 MB; texto extraído de hasta 100 KB por documento y 500 KB en total.</div>
+            <div class="knowledge-list" id="knowledgeList"></div>
+          </div>
+          <div class="ai-mode-actions">
+            <span class="ai-mode-message" id="aiModeMessage" role="status" aria-live="polite"></span>
+            <button class="primary-button" type="submit">Guardar configuración de IA</button>
+          </div>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="app-view" id="whatsappSettingsView" data-view-panel="whatsapp-settings" hidden>
+      <div class="whatsapp-layout">
+        <div class="view-header"><div><h2>Configuración con WhatsApp</h2><p>Tu número, tu negocio y tu asistente trabajando juntos.</p></div></div>
+        <div class="ai-settings-section">
+          <h3>Conecta tu WhatsApp Business</h3>
+          <p class="whatsapp-copy">Conserva tu número y sigue respondiendo desde WhatsApp Business. Iguana atiende a tus clientes con la personalidad, los servicios y los horarios de tu negocio.</p>
+          <p><span class="whatsapp-status" id="waStatus">Consultando conexión…</span></p>
+          <p id="waNumber" class="whatsapp-copy"></p>
+          <p id="waProblems" class="whatsapp-copy" role="status"></p>
+          <p id="waSync" class="whatsapp-copy"></p>
+          <div class="whatsapp-actions">
+            <button type="button" class="primary-button" id="waConnect" disabled>Conectar WhatsApp Business</button>
+            <button type="button" class="text-button" id="waRefresh">Actualizar estado</button>
+            <button type="button" class="text-button" id="waDisconnect" hidden>Desconectar Iguana</button>
+          </div>
+          <p id="waMessage" class="whatsapp-copy" role="status" aria-live="polite"></p>
+        </div>
+        <div class="ai-settings-section">
+          <h3>Administra tu negocio por WhatsApp</h3>
+          <p class="whatsapp-copy">Escribe al <strong>+593 95 942 0676</strong> para consultar tus ingresos, próximas citas o registrar gastos. Verifica primero el WhatsApp desde el que administrarás este negocio.</p>
+          <p id="waOwners" class="whatsapp-copy"></p>
+          <div class="whatsapp-actions">
+            <button type="button" class="text-button" id="waOwnerVerify">Verificar mi WhatsApp</button>
+            <a id="waOwnerLink" class="primary-button" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp y enviar verificación</a>
+            <button type="button" class="text-button" id="waOwnerRevoke" hidden>Revocar mi acceso por WhatsApp</button>
+          </div>
+        </div>
+        <div class="ai-settings-section">
+          <h3>Control de conversaciones</h3>
+          <p class="whatsapp-copy">Cuando envías un mensaje desde WhatsApp Business, Iguana pausa la IA solo para ese cliente. Devuelve el control aquí cuando quieras que Iguana vuelva a responder a sus nuevos mensajes.</p>
+          <div id="waConversations" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
   </main>
-
-  <a class="fab" id="assistantFab" href="#" target="_blank" rel="noopener" aria-label="Abrir el asistente de WhatsApp" title="Asistente de WhatsApp">
-    <svg class="ig-icon"><use href="#i-whatsapp"/></svg>
-  </a>
 </div>
 
-<!-- ============ DIÁLOGOS ============ -->
-
-<dialog class="dialog dialog-sm" id="mCampaignDialog" aria-labelledby="mCampTitle">
-  <form method="dialog" class="stack">
-    <header class="dialog-head">
-      <h2 id="mCampTitle">Nueva campaña</h2>
-      <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ig-icon"><use href="#i-x"/></svg></button>
-    </header>
-    <div class="dialog-body stack">
-      <label class="field"><span class="field-label">Nombre</span><input name="name" maxlength="80" required placeholder="Ej. Promo de fin de mes" /></label>
-      <label class="field"><span class="field-label">Plantilla de WhatsApp</span>
-        <select name="tpl"><option>promo_madre_v2</option><option>cupos_finde</option><option>lanzamiento_kit</option><option>recordatorio_cita</option></select></label>
-      <label class="field"><span class="field-label">Audiencia</span>
-        <select name="audience"><option>Todos los contactos</option><option>Etiqueta · Cliente frecuente</option><option>Clientes con cita en el último año</option><option>Sin visitas hace 60 días</option></select></label>
-      <label class="field"><span class="field-label">Cuándo</span>
-        <select name="when"><option value="tomorrow">Mañana a las 10:00</option><option value="now">Ahora</option></select></label>
-    </div>
-    <footer class="dialog-foot"><button class="btn btn-primary" type="submit">Programar envío</button></footer>
-  </form>
-</dialog>
-
-<!-- Onboarding: el tipo de negocio se elige aquí y queda fijo al terminar -->
-<dialog class="dialog onboarding" id="onboardingDialog" aria-labelledby="onboardingTitle">
-  <header class="ob-head">
-    <img src="images/logo-iguana.webp" alt="" width="36" height="36" />
-    <div><p class="eyebrow">Configura tu panel</p><h2 id="onboardingTitle">Bienvenido a Iguana</h2></div>
-    <ol class="ob-steps" id="onboardingSteps" aria-label="Pasos"></ol>
-  </header>
-  <div class="ob-body" id="onboardingBody"></div>
-  <footer class="ob-foot">
-    <p class="form-error" id="onboardingError" role="alert"></p>
-    <button class="btn btn-ghost" type="button" id="onboardingBack"><svg class="ig-icon"><use href="#i-back"/></svg><span>Atrás</span></button>
-    <button class="btn btn-primary" type="button" id="onboardingNext"><span>Continuar</span><svg class="ig-icon"><use href="#i-chevron-right"/></svg></button>
-  </footer>
-</dialog>
-
-<dialog class="dialog" id="giroFormDialog" aria-labelledby="giroFormTitle">
-  <form method="dialog">
-    <header class="dialog-head">
-      <h2 id="giroFormTitle"></h2>
-      <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ig-icon"><use href="#i-x"/></svg></button>
-    </header>
-    <div class="dialog-body stack">
-      <div id="giroFormFields"></div>
-      <p class="form-error" id="giroFormError" role="alert"></p>
-    </div>
-    <footer class="dialog-foot">
-      <button class="btn" type="button" data-close>Cancelar</button>
-      <button class="btn btn-primary" type="submit">Guardar</button>
-    </footer>
-  </form>
-</dialog>
-
-<dialog class="dialog dialog-sm" id="moreDialog" aria-labelledby="moreTitle">
-  <header class="dialog-head">
-    <h2 id="moreTitle">Más opciones</h2>
-    <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ig-icon"><use href="#i-x"/></svg></button>
-  </header>
-  <div class="dialog-body">
-    <ul class="more-list">
-      <li data-module="pedidos"><a href="#/pedidos"><svg class="ig-icon"><use href="#i-box"/></svg><span><strong>Pedidos</strong><small>Del chat a la entrega</small></span></a></li>
-      <li data-module="catalogo"><a href="#/catalogo"><svg class="ig-icon"><use href="#i-receipt"/></svg><span><strong>Catálogo</strong><small>Lo que vende tu asistente</small></span></a></li>
-      <li data-module="propiedades"><a href="#/propiedades"><svg class="ig-icon"><use href="#i-house"/></svg><span><strong>Propiedades</strong><small>Lo que recomienda tu asistente</small></span></a></li>
-      <li data-module="leads"><a href="#/prospectos"><svg class="ig-icon"><use href="#i-target"/></svg><span><strong>Prospectos</strong><small>Ordenados por qué tan listos están</small></span></a></li>
-      <li data-module="lista_espera"><a href="#/espera"><svg class="ig-icon"><use href="#i-hourglass"/></svg><span><strong>Lista de espera</strong><small>Se avisa cuando se libera un cupo</small></span></a></li>
-      <li data-module="reactivar"><a href="#/reactivar"><svg class="ig-icon"><use href="#i-spark"/></svg><span><strong>Reactivar clientes</strong><small>Quién ya debería volver</small></span></a></li>
-      <li data-module="demo"><a href="#/embudo"><svg class="ig-icon"><use href="#i-trend"/></svg><span><strong>Embudo de ventas</strong><small>Oportunidades por etapa</small></span></a></li>
-      <li data-module="demo"><a href="#/chatbots"><svg class="ig-icon"><use href="#i-sliders"/></svg><span><strong>Chatbots</strong><small>Automatiza respuestas</small></span></a></li>
-      <li data-module="demo"><a href="#/campanas"><svg class="ig-icon"><use href="#i-whatsapp"/></svg><span><strong>Campañas</strong><small>Mensajes masivos con plantillas</small></span></a></li>
-      <li data-module="asistente"><a href="#/asistente"><svg class="ig-icon"><use href="#i-bot"/></svg><span><strong>Asistente IA</strong><small>Canales, pruebas y respuestas</small></span></a></li>
-      <li data-module="ajustes"><a href="#/ajustes"><svg class="ig-icon"><use href="#i-cog"/></svg><span><strong>Ajustes</strong><small>Servicios, horario y reservas</small></span></a></li>
-      <li data-module="dinero"><a href="#/facturar"><svg class="ig-icon"><use href="#i-receipt"/></svg><span><strong>Facturar</strong><small>Próximamente</small></span></a></li>
-    </ul>
-  </div>
-</dialog>
-
-<dialog class="dialog" id="apptDialog" aria-labelledby="apptTitle">
-  <header class="dialog-head">
-    <div><p class="eyebrow">Cita</p><h2 id="apptTitle" tabindex="-1"></h2></div>
-    <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ig-icon"><use href="#i-x"/></svg></button>
-  </header>
-  <div class="dialog-body stack">
-    <dl class="facts">
-      <div><dt>Fecha y hora</dt><dd id="modalDate"></dd></div>
-      <div><dt>Servicio</dt><dd id="modalService"></dd></div>
-      <div><dt>Contacto</dt><dd id="modalPhone"></dd></div>
-      <div><dt>Estado</dt><dd id="modalStatus"></dd></div>
-      <div><dt>Pago</dt><dd><span class="badge" id="modalPaymentStatus"></span> <span class="muted" id="modalPaymentSummary"></span></dd></div>
-    </dl>
-
-    <form class="subpanel stack" id="paymentPanel" hidden>
-      <h3>Registrar pago</h3>
-      <div class="grid-2">
-        <label class="field"><span class="field-label">Monto (USD)</span><input id="appointmentPaymentAmount" name="amount" type="number" min="0.01" step="0.01" required /></label>
-        <label class="field"><span class="field-label">Método de pago</span>
-          <select id="appointmentPaymentMethod" name="payment_method" required><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Otro</option></select>
-        </label>
-      </div>
-      <label class="field" id="appointmentBankField" hidden><span class="field-label">Banco</span>
-        <select id="appointmentPaymentBank" name="bank"><option value="">Selecciona el banco</option><option>Austro</option><option>Bolivariano</option><option>Guayaquil</option><option>Internacional</option><option>Pacífico</option><option>Pichincha</option><option>Produbanco</option></select>
-      </label>
-      <p class="form-error" id="paymentError" role="alert"></p>
-      <button class="btn btn-primary" type="submit">Guardar pago</button>
+<div class="modal-overlay" id="passwordChangeOverlay">
+  <div class="modal-card">
+    <form class="modal-body auth-form" id="passwordChangeForm">
+      <h2 class="modal-title">Protege tu cuenta</h2>
+      <p>Esta cuenta fue creada por chat. Antes de continuar, establece una contraseña nueva que solo tú conozcas.</p>
+      <label class="field-label">Nueva contraseña<input class="wide-input" name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+      <label class="field-label">Confirmar contraseña<input class="wide-input" name="confirmation" type="password" minlength="8" autocomplete="new-password" required></label>
+      <div class="auth-error" id="passwordChangeError" role="alert"></div>
+      <button class="primary-button" type="submit">Cambiar contraseña y continuar</button>
     </form>
+  </div>
+</div>
 
-    <div class="subpanel stack" id="reschedulePanel" hidden>
-      <h3>Reprogramar</h3>
-      <div class="grid-2">
-        <label class="field"><span class="field-label">Nueva fecha y hora</span><input id="rescheduleStart" type="datetime-local" /></label>
-        <label class="field"><span class="field-label">Servicio</span><select id="rescheduleService"></select></label>
+<div class="modal-overlay" id="customerOverlay" role="dialog" aria-modal="true" aria-labelledby="customerFormTitle">
+  <div class="modal-card">
+    <div class="modal-header"><button class="modal-close" id="customerClose" type="button" aria-label="Cerrar" title="Cerrar"><svg class="ig-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <form class="modal-body customer-form" id="customerForm">
+      <h2 class="modal-title" id="customerFormTitle">Crear cliente</h2>
+      <div><label class="field-label" for="customerFirstName">Nombre</label><input class="wide-input" id="customerFirstName" name="first_name" type="text" minlength="2" maxlength="80" required /></div>
+      <div><label class="field-label" for="customerLastName">Apellido</label><input class="wide-input" id="customerLastName" name="last_name" type="text" minlength="2" maxlength="80" required /></div>
+      <div><label class="field-label" for="customerCedulaRuc">Cédula/RUC</label><input class="wide-input" id="customerCedulaRuc" name="cedula_ruc" type="text" maxlength="20" /></div>
+      <div><label class="field-label" for="customerAddress">Dirección</label><input class="wide-input" id="customerAddress" name="address" type="text" maxlength="300" /></div>
+      <div><label class="field-label" for="customerPhone">Teléfono</label><input class="wide-input" id="customerPhone" name="phone" type="tel" maxlength="32" /></div>
+      <div class="settings-error" id="customerFormError" role="alert"></div>
+      <div class="settings-actions"><button class="text-button" id="customerCancel" type="button">Cancelar</button><button class="primary-button" type="submit">Guardar cliente</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalPatient">
+  <div class="modal-card">
+    <div class="modal-header">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar" title="Cerrar (Esc)">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="appointment-title-row">
+        <div class="appointment-hero-icon" aria-hidden="true"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+        <div class="appointment-title-copy"><div class="appointment-eyebrow">Detalle de la cita</div><h2 class="modal-title" id="modalPatient"></h2></div>
+        <button class="payment-button" id="showPayment" type="button" title="Registrar pago" aria-label="Registrar pago">$</button>
       </div>
-      <p class="form-error" id="appointmentError" role="alert"></p>
-      <button class="btn btn-primary" id="confirmReschedule" type="button">Confirmar cambio</button>
+
+      <div class="appointment-details">
+      <div class="modal-row">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <div>
+          <div class="label">Fecha y hora</div>
+          <div class="value" id="modalDate"></div>
+        </div>
+      </div>
+
+      <div class="modal-row">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg>
+        <div>
+          <div class="label">Servicio</div>
+          <div class="value" id="modalService"></div>
+        </div>
+      </div>
+
+      <div class="modal-row">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-chat"/></svg>
+        <div>
+          <div class="label">Contacto</div>
+          <div class="value" id="modalPhone"></div>
+        </div>
+      </div>
+      <div class="modal-row">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <div>
+          <div class="label">Estado y origen</div>
+          <div class="value" id="modalStatus"></div>
+        </div>
+      </div>
+      <div class="modal-row">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg>
+        <div>
+          <div class="label">Pago de la cita</div>
+          <div class="value payment-status" id="modalPaymentStatus"></div>
+          <div class="payment-summary" id="modalPaymentSummary"></div>
+        </div>
+      </div>
+      </div>
+      <form class="payment-panel" id="paymentPanel" hidden>
+        <h3>Registrar pago</h3>
+        <label class="field-label" for="appointmentPaymentAmount">Monto</label>
+        <input class="wide-input" id="appointmentPaymentAmount" name="amount" type="number" min="0.01" step="0.01" required />
+        <label class="field-label" for="appointmentPaymentMethod">Método de pago</label>
+        <select class="wide-input" id="appointmentPaymentMethod" name="payment_method" required>
+          <option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option>
+          <option value="Tarjeta">Tarjeta</option><option value="Otro">Otro</option>
+        </select>
+        <div id="appointmentBankField" hidden>
+          <label class="field-label" for="appointmentPaymentBank">Banco</label>
+          <select class="wide-input" id="appointmentPaymentBank" name="bank">
+            <option value="">Selecciona el banco</option>
+            <option>Austro</option><option>Bolivariano</option><option>Guayaquil</option>
+            <option>Internacional</option><option>Pacífico</option><option>Pichincha</option><option>Produbanco</option>
+          </select>
+        </div>
+        <button class="primary-button" type="submit">Guardar pago</button>
+        <div class="settings-error" id="paymentError" role="alert"></div>
+      </form>
+      <div class="modal-actions" id="appointmentActions">
+        <button class="danger-button" id="cancelAppointment" type="button" title="Cancela la cita; te pediremos confirmación">Cancelar cita</button>
+        <button class="text-button" id="showReschedule" type="button">Reprogramar</button>
+      </div>
+      <div class="reschedule-panel" id="reschedulePanel" hidden>
+        <label class="field-label" for="rescheduleStart">Nueva fecha y hora del negocio</label>
+        <input class="wide-input" id="rescheduleStart" type="datetime-local" />
+        <label class="field-label" for="rescheduleService">Servicio</label>
+        <select class="wide-input" id="rescheduleService"></select>
+        <button class="primary-button" id="confirmReschedule" type="button">Confirmar reprogramación</button>
+        <div class="settings-error" id="appointmentError" role="alert"></div>
+      </div>
     </div>
   </div>
-  <footer class="dialog-foot" id="appointmentActions">
-    <button class="btn btn-danger-quiet" id="cancelAppointment" type="button">Cancelar cita</button>
-    <span class="spacer"></span>
-    <button class="btn" id="showReschedule" type="button">Reprogramar</button>
-    <button class="btn btn-primary" id="showPayment" type="button">Registrar pago</button>
-  </footer>
-</dialog>
+</div>
 
-<dialog class="dialog dialog-sm" id="customerDialog" aria-labelledby="customerFormTitle">
-  <form id="customerForm" method="dialog">
-    <header class="dialog-head">
-      <h2 id="customerFormTitle">Nuevo cliente</h2>
-      <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ig-icon"><use href="#i-x"/></svg></button>
-    </header>
-    <div class="dialog-body stack">
-      <div class="grid-2">
-        <label class="field"><span class="field-label">Nombre</span><input id="customerFirstName" name="first_name" minlength="2" maxlength="80" required /></label>
-        <label class="field"><span class="field-label">Apellido</span><input id="customerLastName" name="last_name" minlength="2" maxlength="80" required /></label>
-      </div>
-      <label class="field"><span class="field-label">Teléfono</span><input id="customerPhone" name="phone" type="tel" maxlength="32" /></label>
-      <label class="field"><span class="field-label">Cédula o RUC</span><input id="customerCedulaRuc" name="cedula_ruc" maxlength="20" /></label>
-      <label class="field"><span class="field-label">Dirección</span><input id="customerAddress" name="address" maxlength="300" /></label>
-      <div class="stack" id="customerExtra" hidden></div>
-      <p class="form-error" id="customerFormError" role="alert"></p>
+<!-- Settings -->
+<div class="modal-overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-label="Configuración de la empresa">
+  <div class="modal-card settings-card">
+    <div class="modal-header">
+      <button class="modal-close" id="settingsClose" type="button" aria-label="Cerrar" title="Cerrar (Esc)">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
     </div>
-    <footer class="dialog-foot">
-      <span class="spacer"></span>
-      <button class="btn" type="button" data-close>Cancelar</button>
-      <button class="btn btn-primary" type="submit">Guardar cliente</button>
-    </footer>
-  </form>
-</dialog>
-
-<dialog class="dialog" id="expenseDialog" aria-labelledby="expenseDialogTitle">
-  <form id="expenseForm" method="dialog">
-    <header class="dialog-head">
-      <h2 id="expenseDialogTitle">Registrar gasto</h2>
-      <button class="icon-btn" type="button" data-close aria-label="Cerrar"><svg class="ig-icon"><use href="#i-x"/></svg></button>
-    </header>
-    <div class="dialog-body stack">
-      <div class="grid-2">
-        <label class="field"><span class="field-label">Fecha</span><input id="expenseDate" name="expense_date" type="date" required /></label>
-        <label class="field"><span class="field-label">Monto (USD)</span><input id="expenseAmount" name="amount" type="number" min="0.01" max="10000000" step="0.01" placeholder="0.00" required /></label>
-      </div>
-      <label class="field"><span class="field-label">Descripción</span><input id="expenseDescription" name="description" minlength="2" maxlength="200" placeholder="Ej. Compra de productos de limpieza" required /></label>
-      <div class="grid-2">
-        <label class="field"><span class="field-label">Categoría</span>
-          <select id="expenseCategory" name="category" required>
-            <option value="">Selecciona</option><option>Insumos</option><option>Servicios básicos</option><option>Arriendo</option><option>Transporte</option><option>Marketing</option><option>Mantenimiento</option><option>Nómina</option><option>Impuestos</option><option>Otros</option>
-          </select>
-        </label>
-        <label class="field"><span class="field-label">Método de pago</span>
-          <select id="expensePaymentMethod" name="payment_method" required>
-            <option value="">Selecciona</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta de débito</option><option>Tarjeta de crédito</option><option>Cheque</option><option>Otro</option>
-          </select>
-        </label>
-      </div>
-      <div class="grid-2" id="expenseTransferFields" hidden>
-        <label class="field"><span class="field-label">Banco</span>
-          <select id="expenseBank" name="bank"><option value="">Selecciona el banco</option><option>Austro</option><option>Bolivariano</option><option>Guayaquil</option><option>Internacional</option><option>Pacífico</option><option>Pichincha</option><option>Produbanco</option></select>
-        </label>
-        <label class="field"><span class="field-label">Comprobante bancario</span><input id="expenseReceipt" name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" /><span class="field-help">Opcional. JPG, PNG, WebP o PDF, máximo 5 MB.</span></label>
-      </div>
-      <details class="disclosure disclosure-plain">
-        <summary>Más detalles <small>(opcional)</small></summary>
-        <div class="stack">
-          <div class="grid-2">
-            <label class="field"><span class="field-label">Proveedor</span><input id="expenseSupplier" name="supplier" maxlength="150" /></label>
-            <label class="field"><span class="field-label">Tipo de comprobante</span>
-              <select id="expenseDocumentType" name="document_type"><option value="">Sin comprobante</option><option>Factura</option><option>Nota de venta</option><option>Recibo</option><option>Liquidación de compra</option><option>Otro</option></select>
-            </label>
-          </div>
-          <label class="field"><span class="field-label">Número de comprobante</span><input id="expenseDocumentNumber" name="document_number" maxlength="100" placeholder="Ej. 001-001-000012345" /></label>
-          <label class="field"><span class="field-label">Notas</span><textarea id="expenseNotes" name="notes" maxlength="1000" rows="2"></textarea></label>
+    <form class="modal-body settings-body" id="settingsForm">
+      <div class="settings-hero">
+        <div class="settings-heading">
+          <span class="settings-heading-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg></span>
+          <div><h2 class="modal-title">Configuración</h2><p>Administra los horarios, las reservas y los servicios de tu negocio.</p></div>
         </div>
-      </details>
-      <p class="form-error" id="expenseMessage" role="alert"></p>
-    </div>
-    <footer class="dialog-foot">
-      <span class="spacer"></span>
-      <button class="btn" type="button" data-close>Cancelar</button>
-      <button class="btn btn-primary" type="submit">Guardar gasto</button>
-    </footer>
-  </form>
-</dialog>
+      </div>
 
-<dialog class="dialog dialog-sm" id="passwordDialog" aria-labelledby="passwordTitle">
-  <form id="passwordChangeForm" method="dialog">
-    <header class="dialog-head"><h2 id="passwordTitle">Protege tu cuenta</h2></header>
-    <div class="dialog-body stack">
-      <p>Tu cuenta se creó por chat. Antes de continuar, elige una contraseña nueva que solo tú conozcas.</p>
-      <label class="field"><span class="field-label">Nueva contraseña</span><input name="password" type="password" minlength="8" autocomplete="new-password" required /></label>
-      <label class="field"><span class="field-label">Confirmar contraseña</span><input name="confirmation" type="password" minlength="8" autocomplete="new-password" required /></label>
-      <p class="form-error" id="passwordChangeError" role="alert"></p>
-    </div>
-    <footer class="dialog-foot"><button class="btn btn-primary btn-block" type="submit">Cambiar contraseña y continuar</button></footer>
-  </form>
-</dialog>
+      <div class="settings-section">
+        <label class="field-label" for="businessName">Nombre comercial</label>
+        <input class="wide-input" id="businessName" type="text" maxlength="120" />
+      </div>
 
-<dialog class="dialog dialog-sm" id="confirmDialog" aria-labelledby="confirmTitle">
-  <form method="dialog">
-    <div class="dialog-body stack">
-      <h2 id="confirmTitle"></h2>
-      <p id="confirmText"></p>
-    </div>
-    <footer class="dialog-foot">
-      <span class="spacer"></span>
-      <button class="btn" value="cancel" id="confirmCancel">Volver</button>
-      <button class="btn btn-primary" value="ok" id="confirmOk">Confirmar</button>
-    </footer>
-  </form>
-</dialog>
+      <div class="settings-section">
+        <label class="field-label" for="appointmentDuration">Duración de cada cita (minutos)</label>
+        <input class="duration-input" id="appointmentDuration" name="appointmentDuration" type="number" min="15" max="480" step="15" required aria-describedby="durationHelp" />
+        <div class="field-help" id="durationHelp">Entre 15 y 480 minutos, de 15 en 15.</div>
+      </div>
 
-<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+      <div class="settings-section settings-grid">
+        <div>
+          <label class="field-label" for="businessTimezone">Zona horaria</label>
+          <input class="wide-input" id="businessTimezone" type="text" maxlength="100" value="America/Guayaquil" required aria-describedby="tzHelp" />
+          <div class="field-help" id="tzHelp">Ciudad de tu negocio con este formato: América/Ciudad. Ejemplo: America/Guayaquil.</div>
+        </div>
+        <div>
+          <label class="field-label" for="slotInterval">Intervalo de espacios (minutos)</label>
+          <input class="wide-input" id="slotInterval" type="number" min="5" max="120" step="5" required aria-describedby="slotHelp" />
+          <div class="field-help" id="slotHelp">Cada cuántos minutos se ofrece un nuevo horario para agendar.</div>
+        </div>
+      </div>
+
+      <div class="settings-section settings-grid">
+        <div>
+          <label class="field-label" for="minimumBookingNotice">Anticipación mínima (minutos)</label>
+          <input class="wide-input" id="minimumBookingNotice" type="number" min="0" max="43200" step="15" required aria-describedby="noticeHelp" />
+          <div class="field-help" id="noticeHelp">Tiempo mínimo entre que alguien agenda y la hora de la cita.</div>
+        </div>
+        <div>
+          <label class="field-label" for="maximumAdvanceDays">Máximo de días futuros</label>
+          <input class="wide-input" id="maximumAdvanceDays" type="number" min="1" max="365" required aria-describedby="advanceHelp" />
+          <div class="field-help" id="advanceHelp">Hasta cuántos días adelante pueden agendar tus clientes.</div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h3>Horario de atención</h3><p>Activa los días laborables y define la apertura y el cierre.</p></div></div>
+        <div class="hours-list" id="businessHoursList"></div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Días cerrados</h3><p>Agrega fechas excepcionales separadas por coma.</p></div></div>
+        <input class="wide-input" id="closedDates" type="text" placeholder="2026-12-25, 2027-01-01" aria-describedby="closedHelp" />
+        <div class="field-help" id="closedHelp">Año-mes-día, separados por coma. Ese día no se podrá agendar.</div>
+      </div>
+
+      <div class="settings-section" id="servicesSection">
+        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg></span><div><h3>Servicios</h3><p>Configura nombre, duración, precio y disponibilidad.</p></div></div>
+        <div class="services-columns" aria-hidden="true">
+          <span>Nombre</span><span>Descripción</span><span>Duración (min)</span><span>Precio ($)</span><span>Estado</span>
+        </div>
+        <div class="services-list" id="servicesList"></div>
+        <button class="text-button" type="button" id="addService">+ Agregar servicio</button>
+      </div>
+
+      <div class="settings-error" id="settingsError" role="alert"></div>
+
+      <div class="settings-actions">
+        <button class="text-button" type="button" id="settingsCancel">Cancelar</button>
+        <button class="primary-button" type="submit">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="tour-layer" id="firstStepsTour" hidden>
+  <div class="tour-backdrop" aria-hidden="true"></div>
+  <section class="tour-card" id="firstStepsCard" role="dialog" aria-modal="true" aria-labelledby="firstStepsTitle">
+    <h2 id="firstStepsTitle"></h2>
+    <p id="firstStepsText"></p>
+    <div class="tour-actions"><span class="tour-progress" id="firstStepsProgress"></span><button class="text-button" id="firstStepsSkip" type="button">Omitir</button><button class="primary-button" id="firstStepsNext" type="button"></button></div>
+  </section>
+</div>
+
+<!-- Modo diseño: datos de ejemplo, sin API. Quita esta línea para usar la API real. -->
+<script src="demo-api.js"></script>
+<script src="whatsapp-settings.js"></script>
+<script>
+  // Demo temporal: el token vive solo durante la pestaña. Produccion debe usar Access o sesiones HTTP-only.
+  const DEFAULT_API_BASE_URL = window.location.hostname.endsWith('.workers.dev')
+    ? window.location.origin
+    : 'http://127.0.0.1:8787';
+  const API_BASE_URL = String(window.APPOINTMENTS_API_BASE_URL || DEFAULT_API_BASE_URL).replace(/\/$/, '');
+  let currentUser = null;
+  let initialModeratorCompanies = null;
+  const overlay = document.getElementById('modalOverlay');
+  const modalClose = document.getElementById('modalClose');
+  const settingsOverlay = document.getElementById('settingsOverlay');
+  const settingsOpen = document.getElementById('settingsOpen');
+  const settingsClose = document.getElementById('settingsClose');
+  const settingsCancel = document.getElementById('settingsCancel');
+  const settingsForm = document.getElementById('settingsForm');
+  const settingsError = document.getElementById('settingsError');
+  const businessHoursList = document.getElementById('businessHoursList');
+  const appointmentDuration = document.getElementById('appointmentDuration');
+  const businessTimezone = document.getElementById('businessTimezone');
+  const slotInterval = document.getElementById('slotInterval');
+  const closedDates = document.getElementById('closedDates');
+  const businessName = document.getElementById('businessName');
+  const minimumBookingNotice = document.getElementById('minimumBookingNotice');
+  const maximumAdvanceDays = document.getElementById('maximumAdvanceDays');
+  const businessGreeting = document.getElementById('businessGreeting');
+  const businessAddress = document.getElementById('businessAddress');
+  const contactPhone = document.getElementById('contactPhone');
+  const cancellationPolicy = document.getElementById('cancellationPolicy');
+  const arrivalInstructions = document.getElementById('arrivalInstructions');
+  const generalNotes = document.getElementById('generalNotes');
+  const paymentMethods = document.getElementById('paymentMethods');
+  const servicesSection = document.getElementById('servicesSection');
+  const servicesList = document.getElementById('servicesList');
+  const addService = document.getElementById('addService');
+  const refreshAppointments = document.getElementById('refreshAppointments');
+  const refreshStatus = document.getElementById('refreshStatus');
+  const adminSession = document.getElementById('adminSession');
+  const mobileLogout = document.getElementById('mobileLogout');
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+  const loginTab = document.getElementById('loginTab');
+  const registerTab = document.getElementById('registerTab');
+  const moderatorNav = document.getElementById('moderatorNav');
+  const companyGrid = document.getElementById('companyGrid');
+  const cancelAppointmentButton = document.getElementById('cancelAppointment');
+  const showReschedule = document.getElementById('showReschedule');
+  const reschedulePanel = document.getElementById('reschedulePanel');
+  const rescheduleStart = document.getElementById('rescheduleStart');
+  const rescheduleService = document.getElementById('rescheduleService');
+  const confirmReschedule = document.getElementById('confirmReschedule');
+  const appointmentError = document.getElementById('appointmentError');
+  const showPayment = document.getElementById('showPayment');
+  const paymentPanel = document.getElementById('paymentPanel');
+  const paymentError = document.getElementById('paymentError');
+  const appointmentPaymentAmount = document.getElementById('appointmentPaymentAmount');
+  const appointmentPaymentMethod = document.getElementById('appointmentPaymentMethod');
+  const appointmentPaymentBank = document.getElementById('appointmentPaymentBank');
+  const appointmentBankField = document.getElementById('appointmentBankField');
+  const pageTitle = document.getElementById('pageTitle');
+  const navigationItems = Array.from(document.querySelectorAll('.nav-item'));
+  const viewPanels = Array.from(document.querySelectorAll('[data-view-panel]'));
+  const expenseForm = document.getElementById('expenseForm');
+  const expenseDate = document.getElementById('expenseDate');
+  const expensePaymentMethod = document.getElementById('expensePaymentMethod');
+  const expenseBank = document.getElementById('expenseBank');
+  const expenseBankField = document.getElementById('expenseBankField');
+  const expenseReceiptField = document.getElementById('expenseReceiptField');
+  const expenseReceipt = document.getElementById('expenseReceipt');
+  const expenseMessage = document.getElementById('expenseMessage');
+  const expensesTableBody = document.getElementById('expensesTableBody');
+  const expenseTotal = document.getElementById('expenseTotal');
+  const expenseCount = document.getElementById('expenseCount');
+  const incomeFilters = document.getElementById('incomeFilters');
+  const incomeTableBody = document.getElementById('incomeTableBody');
+  const incomeService = document.getElementById('incomeService');
+  const dashboardFilters = document.getElementById('dashboardFilters');
+  const dashboardMonth = document.getElementById('dashboardMonth');
+  const dashboardPieChart = document.getElementById('dashboardPieChart');
+  const dashboardBarChart = document.getElementById('dashboardBarChart');
+  const dashboardLineChart = document.getElementById('dashboardLineChart');
+  const dashboardUnpaidBody = document.getElementById('dashboardUnpaidBody');
+  const aiModeForm = document.getElementById('aiModeForm');
+  const aiModeDetail = document.getElementById('aiModeDetail');
+  const aiModeMessage = document.getElementById('aiModeMessage');
+  const moderatorOnboardingEnabled = document.getElementById('moderatorOnboardingEnabled');
+  const moderatorFirstStepsEnabled = document.getElementById('moderatorFirstStepsEnabled');
+  const moderatorAiMessage = document.getElementById('moderatorAiMessage');
+  const firstStepsTour = document.getElementById('firstStepsTour');
+  const firstStepsCard = document.getElementById('firstStepsCard');
+  const firstStepsTitle = document.getElementById('firstStepsTitle');
+  const firstStepsText = document.getElementById('firstStepsText');
+  const firstStepsProgress = document.getElementById('firstStepsProgress');
+  const firstStepsNext = document.getElementById('firstStepsNext');
+  const firstStepsSkip = document.getElementById('firstStepsSkip');
+  const communicationStylePreviewLabel = document.getElementById('communicationStylePreviewLabel');
+  const communicationStylePreviewMessage = document.getElementById('communicationStylePreviewMessage');
+  const knowledgeFile = document.getElementById('knowledgeFile');
+  const uploadKnowledge = document.getElementById('uploadKnowledge');
+  const knowledgeList = document.getElementById('knowledgeList');
+  const customerList = document.getElementById('customerList');
+  const customerSearch = document.getElementById('customerSearch');
+  const customerDetail = document.getElementById('customerDetail');
+  const customerOverlay = document.getElementById('customerOverlay');
+  const customerForm = document.getElementById('customerForm');
+  const customerFormError = document.getElementById('customerFormError');
+  const passwordChangeOverlay = document.getElementById('passwordChangeOverlay');
+  const passwordChangeForm = document.getElementById('passwordChangeForm');
+  const passwordChangeError = document.getElementById('passwordChangeError');
+  const createCustomer = document.getElementById('createCustomer');
+  const customerFormTitle = document.getElementById('customerFormTitle');
+
+  const dayLabels = ['Domingo', 'Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado'];
+  const viewTitles = { invoices: 'Facturar', expenses: 'Gastos', income: 'Ingresos', calendar: 'Calendario', dashboard: 'Dashboard', customers: 'Clientes', 'ai-settings': 'Configuración de IA', 'whatsapp-settings': 'Configuración con WhatsApp', moderator: 'Moderador' };
+  let currentSettings = null;
+  let currentServices = [];
+  let currentExpenses = [];
+  let currentKnowledgeDocuments = [];
+  let currentCustomers = [];
+  let currentSelectedCustomer = null;
+  let editingCustomerId = null;
+  let servicesApiAvailable = true;
+  let calendar = null;
+  let currentAppointment = null;
+  let activeView = 'calendar';
+  let firstStepsIndex = -1;
+  let firstStepsTarget = null;
+  let firstStepsTargetHandler = null;
+
+  async function apiFetch(path, options = {}) {
+    const { retryNetworkFailure = false, ...fetchOptions } = options;
+    const headers = new Headers(fetchOptions.headers || {});
+    const request = () => fetch(`${API_BASE_URL}${path}`, {
+      ...fetchOptions,
+      headers,
+      credentials: 'include',
+      cache: 'no-store',
+    });
+    try {
+      return await request();
+    } catch (error) {
+      if (!retryNetworkFailure || !(error instanceof TypeError)) throw error;
+      await new Promise((resolve) => window.setTimeout(resolve, 500));
+      try {
+        return await request();
+      } catch (retryError) {
+        if (retryError instanceof TypeError) {
+          throw new Error('No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.');
+        }
+        throw retryError;
+      }
+    }
+  }
+
+  function showAuthForm(mode) {
+    const login = mode === 'login';
+    loginForm.hidden = !login;
+    registerForm.hidden = login;
+    loginTab.classList.toggle('active', login);
+    registerTab.classList.toggle('active', !login);
+  }
+
+  async function submitAuth(form, endpoint) {
+    const errorElement = form.querySelector('[data-auth-error]');
+    const submit = form.querySelector('[type="submit"]');
+    errorElement.textContent = '';
+    submit.disabled = true;
+    try {
+      const response = await apiFetch(endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        retryNetworkFailure: endpoint === '/api/auth/login',
+      });
+      const data = await parseApiResponse(response, 'No se pudo completar la solicitud.');
+      if (endpoint === '/api/auth/login' && data.firstStepsEnabled === true && data.user?.role !== 'super_admin') {
+        try { sessionStorage.setItem('startFirstStepsTour', '1'); } catch {}
+      }
+      window.location.reload();
+    } catch (error) {
+      errorElement.textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  }
+
+  function renderCompanies(companies) {
+    companyGrid.replaceChildren();
+    if (!companies.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = 'No hay empresas registradas.';
+      companyGrid.append(empty);
+      return;
+    }
+    for (const company of companies) {
+      const card = document.createElement('article');
+      card.className = 'company-card';
+      const title = document.createElement('h3');
+      title.textContent = company.name;
+      const metadata = document.createElement('div');
+      metadata.className = 'company-meta';
+      const registeredAt = new Date(`${company.created_at}Z`).toLocaleDateString('es-EC');
+      metadata.textContent = `Estado: ${company.status === 'active' ? 'Activa' : 'Inactiva'} · Administradores: ${company.admin_count} · Registro: ${registeredAt}`;
+      const owner = document.createElement('div');
+      owner.className = 'company-owner';
+      const ownerName = document.createElement('div');
+      const ownerLabel = document.createElement('strong');
+      ownerLabel.textContent = 'Usuario: ';
+      ownerName.append(ownerLabel, company.owner_username || 'Sin usuario asignado');
+      const ownerPhone = document.createElement('div');
+      const phoneLabel = document.createElement('strong');
+      phoneLabel.textContent = 'Teléfono: ';
+      ownerPhone.append(phoneLabel, company.owner_phone || 'Sin teléfono registrado');
+      owner.append(ownerName, ownerPhone);
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.className = 'company-delete';
+      deleteButton.textContent = 'Eliminar empresa';
+      deleteButton.setAttribute('aria-label', `Eliminar empresa ${company.name}`);
+      deleteButton.addEventListener('click', () => removeCompany(company, deleteButton));
+      card.append(title, metadata, owner, deleteButton);
+      companyGrid.append(card);
+    }
+  }
+
+  async function removeCompany(company, button) {
+    const warning = `¿Eliminar la empresa "${company.name}"? Se borrarán también su usuario y todos sus datos. Esta acción no se puede deshacer.`;
+    if (!window.confirm(warning)) return;
+    button.disabled = true;
+    try {
+      const response = await apiFetch(`/api/moderator/companies/${company.id}`, { method: 'DELETE' });
+      await parseApiResponse(response, 'No se pudo eliminar la empresa.');
+      await loadCompanies();
+      refreshStatus.textContent = `Se eliminó la empresa ${company.name}.`;
+    } catch (error) {
+      button.disabled = false;
+      refreshStatus.textContent = error.message;
+      window.alert(error.message);
+    }
+  }
+
+  async function loadCompanies() {
+    if (initialModeratorCompanies) {
+      renderCompanies(initialModeratorCompanies);
+      initialModeratorCompanies = null;
+      return;
+    }
+    const response = await apiFetch('/api/moderator/companies');
+    const data = await parseApiResponse(response, 'No se pudieron cargar las empresas.');
+    renderCompanies(data.companies || []);
+  }
+
+  async function loadModeratorAiSettings() {
+    const response = await apiFetch('/api/moderator/ai-settings');
+    const data = await parseApiResponse(response, 'No se pudo cargar la configuración de IA.');
+    moderatorOnboardingEnabled.checked = data.onboardingEnabled === true;
+    moderatorFirstStepsEnabled.checked = data.firstStepsEnabled === true;
+  }
+
+  const mobileFirstSteps = window.matchMedia('(max-width: 640px)').matches;
+  const firstSteps = [
+    { title: '¡Bienvenido!', text: 'Esta es la página principal. Aquí podrás ver todas las citas agendadas de tu negocio.', button: 'Comenzar' },
+    { title: 'Configuración de tu empresa', text: 'En este ícono puedes realizar cualquier cambio o configuración de tu empresa.', target: () => settingsOpen, mobilePosition: 'center', button: 'Siguiente' },
+    { title: 'Configuración de IA', text: 'Haz clic aquí para conocer cómo puedes configurar el comportamiento de tu asistente.', target: () => document.querySelector('[data-view="ai-settings"]'), clickView: 'ai-settings', button: 'Haz clic en Configuración de IA' },
+    ...(mobileFirstSteps ? [
+      { title: 'Rol del asistente', text: 'La IA tiene dos modos: en uno atenderá a tus clientes y en el otro funcionará como asistente del dueño con más funciones como registro de gastos e ingresos.', target: () => document.getElementById('aiRoleSection'), button: 'Siguiente' },
+      { title: 'Personalidad del bot', text: 'Aquí puedes definir el tono de conversación y la información que compartirá tu asistente.', target: () => document.getElementById('aiPersonalityHeading'), button: 'Siguiente' },
+    ] : [
+      { title: 'Elige cómo trabaja tu IA', text: 'En modo cliente, la IA se comporta como la ve tu cliente al agendar citas por WhatsApp. En modo dueño también puede agendar citas, registrar gastos e ingresos.', target: () => aiModeForm, button: 'Siguiente' },
+    ]),
+    { title: 'Gastos', text: 'Haz clic en Gastos para ver dónde puedes registrar y consultar los egresos de tu negocio.', target: () => document.querySelector('[data-view="expenses"]'), clickView: 'expenses', resetScroll: true, button: 'Haz clic en Gastos' },
+    { title: 'Control de gastos', text: 'Aquí encontrarás todos los gastos registrados y podrás agregar nuevos egresos. ¡Terminaste tus primeros pasos!', button: 'Finalizar' },
+  ];
+
+  function clearFirstStepsTarget() {
+    if (!firstStepsTarget) return;
+    firstStepsTarget.classList.remove('tour-target', 'tour-clickable');
+    if (firstStepsTargetHandler) firstStepsTarget.removeEventListener('click', firstStepsTargetHandler, true);
+    firstStepsTarget = null;
+    firstStepsTargetHandler = null;
+  }
+
+  function positionFirstStepsCard(target, mobilePosition) {
+    if (!target) {
+      firstStepsCard.dataset.position = 'center';
+      delete firstStepsCard.dataset.arrow;
+      firstStepsCard.style.left = '50%';
+      firstStepsCard.style.top = '50%';
+      firstStepsCard.style.transform = 'translate(-50%,-50%)';
+      return;
+    }
+    if (mobilePosition) firstStepsCard.dataset.position = mobilePosition;
+    else delete firstStepsCard.dataset.position;
+    firstStepsCard.style.transform = '';
+    const rect = target.getBoundingClientRect();
+    const width = Math.min(360, window.innerWidth - 32);
+    const fitsRight = rect.right + 22 + width <= window.innerWidth - 16;
+    const left = fitsRight
+      ? rect.right + 22
+      : Math.max(16, rect.left - width - 22);
+    firstStepsCard.dataset.arrow = fitsRight ? 'left' : 'right';
+    const cardHeight = firstStepsCard.offsetHeight || 210;
+    const top = Math.max(16, Math.min(window.innerHeight - cardHeight - 16, rect.top + rect.height / 2 - cardHeight / 2));
+    firstStepsCard.style.left = `${left}px`;
+    firstStepsCard.style.top = `${top}px`;
+  }
+
+  function finishFirstSteps() {
+    clearFirstStepsTarget();
+    firstStepsTour.hidden = true;
+    firstStepsIndex = -1;
+  }
+
+  function showFirstSteps(index) {
+    clearFirstStepsTarget();
+    if (index >= firstSteps.length) return finishFirstSteps();
+    firstStepsIndex = index;
+    const step = firstSteps[index];
+    firstStepsTitle.textContent = step.title;
+    firstStepsText.textContent = step.text;
+    firstStepsProgress.textContent = `${index + 1} de ${firstSteps.length}`;
+    firstStepsNext.textContent = step.button;
+    firstStepsNext.hidden = Boolean(step.clickView);
+    firstStepsTour.hidden = false;
+    firstStepsTarget = step.target?.() || null;
+    if (firstStepsTarget) {
+      firstStepsTarget.classList.add('tour-target');
+      firstStepsTarget.scrollIntoView({ block: 'nearest' });
+    }
+    if (step.clickView && firstStepsTarget) {
+      firstStepsTarget.classList.add('tour-clickable');
+      firstStepsTargetHandler = async (event) => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        await switchView(step.clickView);
+        if (firstStepsIndex !== index) return;
+        if (step.resetScroll) {
+          window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        }
+        showFirstSteps(index + 1);
+      };
+      firstStepsTarget.addEventListener('click', firstStepsTargetHandler, true);
+    }
+    window.requestAnimationFrame(() => positionFirstStepsCard(firstStepsTarget, step.mobilePosition));
+  }
+
+  async function parseApiResponse(response, fallbackMessage) {
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error(fallbackMessage);
+    }
+    if (!response.ok) throw new Error(data.error || fallbackMessage);
+    return data;
+  }
+
+  function zonedParts(date, timeZone) {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23',
+    }).formatToParts(date);
+    return Object.fromEntries(parts.filter((part) => part.type !== 'literal').map((part) => [part.type, part.value]));
+  }
+
+  function formatLocalDateTimeInput(iso, timeZone) {
+    const parts = zonedParts(new Date(iso), timeZone);
+    return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+  }
+
+  function zonedLocalToUtc(value, timeZone) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(value);
+    if (!match) throw new Error('Selecciona una fecha y hora valida.');
+    const desired = match.slice(1).map(Number);
+    const desiredAsUtc = Date.UTC(desired[0], desired[1] - 1, desired[2], desired[3], desired[4]);
+    let instant = desiredAsUtc;
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const actual = zonedParts(new Date(instant), timeZone);
+      const actualAsUtc = Date.UTC(
+        Number(actual.year), Number(actual.month) - 1, Number(actual.day), Number(actual.hour), Number(actual.minute),
+      );
+      instant += desiredAsUtc - actualAsUtc;
+    }
+    const verified = formatLocalDateTimeInput(new Date(instant).toISOString(), timeZone);
+    if (verified !== value) throw new Error('La fecha no existe en la zona horaria configurada.');
+    return new Date(instant).toISOString();
+  }
+
+  function openModal(appt) {
+    currentAppointment = appt;
+    const startAt = appt.start_at || appt.date_iso;
+    const endAt = appt.end_at || getEventEnd(startAt);
+    const contact = appt.phone
+      ? String(appt.phone).replace('@c.us', '')
+      : appt.telegram_username
+        ? `@${appt.telegram_username}`
+        : 'No registrado';
+    document.getElementById('modalPatient').textContent = appt.customer_name || appt.patient_name || 'Cliente';
+    const startText = new Date(startAt).toLocaleString('es-EC', {
+      dateStyle: 'full',
+      timeStyle: 'short',
+      timeZone: currentSettings.businessTimezone,
+    });
+    const endText = new Date(endAt).toLocaleTimeString('es-EC', {
+      hour: '2-digit', minute: '2-digit', timeZone: currentSettings.businessTimezone,
+    });
+    document.getElementById('modalDate').textContent = `${startText} - ${endText}`;
+    document.getElementById('modalService').textContent = appt.service_name || appt.service || 'Servicio';
+    document.getElementById('modalPhone').textContent = contact;
+    const originLabels = { whatsapp: 'WhatsApp', telegram: 'Telegram', chat: 'Chat', admin: 'Panel' };
+    document.getElementById('modalStatus').textContent = `${appt.status === 'cancelled' ? 'Cancelada' : 'Confirmada'} · ${originLabels[appt.origin] || 'Chat'}`;
+    const paymentLabels = { unpaid: 'Sin pagar', partial: 'Parcialmente pagado', paid: 'Pagado' };
+    const modalPaymentStatus = document.getElementById('modalPaymentStatus');
+    modalPaymentStatus.textContent = paymentLabels[appt.payment_status] || 'Sin pagar';
+    modalPaymentStatus.className = `value payment-status ${appt.payment_status === 'paid' ? 'paid' : appt.payment_status === 'partial' ? 'partial' : ''}`;
+    document.getElementById('modalPaymentSummary').textContent = appt.price_cents == null
+      ? 'El servicio no tiene precio configurado'
+      : `${formatMoney(appt.paid_cents || 0)} de ${formatMoney(appt.price_cents)}`;
+    showPayment.disabled = appt.price_cents == null;
+    showPayment.title = appt.price_cents == null ? 'Configura el precio del servicio' : 'Registrar pago';
+    paymentPanel.hidden = true;
+    paymentPanel.reset();
+    updateAppointmentTransferFields();
+    paymentError.textContent = '';
+    const remainingCents = Math.max(0, Number(appt.price_cents || 0) - Number(appt.paid_cents || 0));
+    appointmentPaymentAmount.value = remainingCents ? (remainingCents / 100).toFixed(2) : '';
+    const isConfirmed = (appt.status || 'confirmed') === 'confirmed';
+    document.getElementById('appointmentActions').hidden = !isConfirmed;
+    reschedulePanel.hidden = true;
+    appointmentError.textContent = '';
+    rescheduleStart.value = formatLocalDateTimeInput(startAt, currentSettings.businessTimezone);
+    rescheduleService.replaceChildren();
+    for (const service of currentServices.filter((item) => item.enabled || item.id === appt.service_id)) {
+      const option = document.createElement('option');
+      option.value = service.id;
+      option.textContent = `${service.name} (${service.duration_minutes} min)`;
+      option.selected = service.id === appt.service_id;
+      rescheduleService.append(option);
+    }
+    overlay.classList.add('open');
+  }
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    currentAppointment = null;
+  }
+
+  async function openSettings() {
+    settingsError.textContent = '';
+    settingsOverlay.classList.add('open');
+    try {
+      await loadSettings();
+      await loadServices();
+      renderSettingsForm(currentSettings);
+    } catch (error) {
+      settingsError.textContent = error.message;
+    }
+  }
+
+  function closeSettings() {
+    settingsOverlay.classList.remove('open');
+  }
+
+  function renderSettingsForm(settings) {
+    const profile = settings.businessProfile || {};
+    appointmentDuration.value = settings.appointmentDurationMinutes;
+    businessTimezone.value = settings.businessTimezone || 'America/Guayaquil';
+    slotInterval.value = settings.slotIntervalMinutes || 15;
+    closedDates.value = (settings.closedDates || []).join(', ');
+    minimumBookingNotice.value = settings.minimumBookingNoticeMinutes ?? 0;
+    maximumAdvanceDays.value = settings.maximumAdvanceBookingDays ?? 31;
+    businessName.value = profile.businessName || '';
+    const communicationStyle = ['formal', 'semiformal', 'friend'].includes(profile.communicationStyle)
+      ? profile.communicationStyle
+      : 'semiformal';
+    const styleInput = aiModeForm.querySelector(`input[name="communicationStyle"][value="${communicationStyle}"]`);
+    if (styleInput) styleInput.checked = true;
+    renderCommunicationStylePreview(communicationStyle);
+    businessGreeting.value = profile.greeting || '';
+    businessAddress.value = profile.address || '';
+    contactPhone.value = profile.contactPhone || '';
+    cancellationPolicy.value = profile.cancellationPolicy || '';
+    arrivalInstructions.value = profile.arrivalInstructions || '';
+    generalNotes.value = profile.generalNotes || '';
+    paymentMethods.value = (profile.acceptedPaymentMethods || []).join(', ');
+    businessHoursList.innerHTML = settings.businessHours.map((day) => `
+      <div class="hours-row" data-day="${day.day}">
+        <div class="day-name">${dayLabels[day.day]}</div>
+        <label class="day-toggle">
+          <input type="checkbox" class="day-enabled" ${day.enabled ? 'checked' : ''} />
+          Abierto
+        </label>
+        <input class="time-input day-start" type="time" value="${day.start}" aria-label="${dayLabels[day.day]} inicio" required />
+        <input class="time-input day-end" type="time" value="${day.end}" aria-label="${dayLabels[day.day]} cierre" required />
+      </div>
+    `).join('');
+    updateDisabledTimeInputs();
+    renderServices();
+  }
+
+  function readBusinessProfileForm() {
+    return {
+      businessName: currentSettings?.businessProfile?.businessName || '',
+      communicationStyle: new FormData(aiModeForm).get('communicationStyle') || 'semiformal',
+      preferredTone: currentSettings?.businessProfile?.preferredTone || '',
+      greeting: businessGreeting.value.trim(),
+      address: businessAddress.value.trim(),
+      contactPhone: contactPhone.value.trim(),
+      cancellationPolicy: cancellationPolicy.value.trim(),
+      arrivalInstructions: arrivalInstructions.value.trim(),
+      generalNotes: generalNotes.value.trim(),
+      acceptedPaymentMethods: paymentMethods.value.split(',').map((item) => item.trim()).filter(Boolean),
+    };
+  }
+
+  function createInput(type, className, value, attributes = {}) {
+    const input = document.createElement('input');
+    input.type = type;
+    input.className = className;
+    input.value = value ?? '';
+    for (const [name, attributeValue] of Object.entries(attributes)) input.setAttribute(name, attributeValue);
+    return input;
+  }
+
+  function renderServices() {
+    servicesSection.hidden = !servicesApiAvailable;
+    servicesList.replaceChildren();
+    if (!servicesApiAvailable) return;
+
+    for (const service of currentServices) {
+      const row = document.createElement('div');
+      row.className = 'service-row';
+      row.dataset.id = service.id || '';
+      row.append(
+        createInput('text', 'service-name', service.name, { maxlength: '100', placeholder: 'Nombre', required: '' }),
+        createInput('text', 'service-description', service.description, { maxlength: '500', placeholder: 'Descripcion opcional' }),
+        createInput('number', 'service-duration', service.duration_minutes, { min: '5', max: '480', step: '5', 'aria-label': 'Duracion en minutos', required: '' }),
+        createInput('number', 'service-price', service.price, { min: '0', step: '0.01', 'aria-label': 'Precio' }),
+      );
+      const enabledLabel = document.createElement('label');
+      enabledLabel.className = 'service-enabled';
+      const enabled = createInput('checkbox', 'service-enabled-input', '');
+      enabled.checked = service.enabled !== false;
+      enabledLabel.append(enabled, document.createTextNode('Activo'));
+      row.append(enabledLabel);
+      servicesList.append(row);
+    }
+  }
+
+  function readSettingsForm() {
+    return {
+      aiMode: currentSettings?.aiMode || 'owner',
+      appointmentDurationMinutes: Number(appointmentDuration.value),
+      businessTimezone: businessTimezone.value.trim(),
+      slotIntervalMinutes: Number(slotInterval.value),
+      minimumBookingNoticeMinutes: Number(minimumBookingNotice.value),
+      maximumAdvanceBookingDays: Number(maximumAdvanceDays.value),
+      closedDates: closedDates.value.split(',').map((date) => date.trim()).filter(Boolean),
+      businessHours: Array.from(businessHoursList.querySelectorAll('.hours-row')).map((row) => ({
+        day: Number(row.dataset.day),
+        enabled: row.querySelector('.day-enabled').checked,
+        start: row.querySelector('.day-start').value,
+        end: row.querySelector('.day-end').value,
+      })),
+      businessProfile: { ...readBusinessProfileForm(), businessName: businessName.value.trim() },
+    };
+  }
+
+  function renderAiMode(selectedMode) {
+    const mode = (selectedMode || currentSettings?.aiMode) === 'owner' ? 'owner' : 'client';
+    const input = aiModeForm.querySelector(`input[value="${mode}"]`);
+    if (input) input.checked = true;
+    aiModeDetail.innerHTML = mode === 'owner'
+      ? '<strong>Modo dueño</strong>Puede agendar citas para clientes y registrar pagos recibidos o gastos del negocio desde WhatsApp o Telegram.'
+      : '<strong>Modo cliente</strong>Puede consultar servicios, revisar disponibilidad y gestionar sus citas. No puede registrar pagos ni gastos.';
+  }
+
+  function renderCommunicationStylePreview(selectedStyle) {
+    const previews = {
+      formal: {
+        name: 'Formal',
+        message: 'Con gusto. Tenemos disponibilidad mañana a las 10:00 a. m. ¿Desea que reserve la cita para usted?',
+      },
+      semiformal: {
+        name: 'Semiformal',
+        message: '¡Claro! Tenemos un espacio mañana a las 10:00 a. m. ¿Quieres que te agende?',
+      },
+      friend: {
+        name: 'Amigo',
+        message: '¡Claro, preciosa! 💛 Tengo un espacio mañana a las 10:00 a. m. ¿Te lo agendo?',
+      },
+    };
+    const preview = previews[selectedStyle] || previews.semiformal;
+    communicationStylePreviewLabel.textContent = `Ejemplo de respuesta · Estilo ${preview.name}`;
+    communicationStylePreviewMessage.textContent = preview.message;
+  }
+
+  function formatFileSize(bytes) {
+    return bytes < 1024 ? `${bytes} B` : `${(bytes / 1024).toFixed(1)} KB`;
+  }
+
+  function renderKnowledgeDocuments() {
+    knowledgeList.replaceChildren();
+    if (currentKnowledgeDocuments.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'knowledge-empty';
+      empty.textContent = 'No hay documentos cargados.';
+      knowledgeList.append(empty);
+      return;
+    }
+    for (const documentItem of currentKnowledgeDocuments) {
+      const row = document.createElement('div');
+      row.className = 'knowledge-row';
+      const info = document.createElement('div');
+      info.className = 'knowledge-row-info';
+      const name = document.createElement('div');
+      name.className = 'knowledge-row-name';
+      name.textContent = documentItem.name;
+      const meta = document.createElement('div');
+      meta.className = 'knowledge-row-meta';
+      meta.textContent = `${formatFileSize(documentItem.size_bytes)} · ${new Date(documentItem.created_at + 'Z').toLocaleDateString('es-EC')}`;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'text-button';
+      remove.dataset.knowledgeId = documentItem.id;
+      remove.textContent = 'Eliminar';
+      info.append(name, meta);
+      row.append(info, remove);
+      knowledgeList.append(row);
+    }
+  }
+
+  async function loadKnowledgeDocuments() {
+    const response = await apiFetch('/api/ai-documents');
+    currentKnowledgeDocuments = await parseApiResponse(response, 'No se pudieron cargar los documentos.');
+    renderKnowledgeDocuments();
+  }
+
+  function mimeTypeForFile(file) {
+    const extension = file.name.split('.').pop().toLowerCase();
+    return ({ pdf: 'application/pdf', txt: 'text/plain', md: 'text/markdown', markdown: 'text/markdown', csv: 'text/csv', json: 'application/json' })[extension] || file.type;
+  }
+
+  function fileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.addEventListener('load', () => resolve(String(reader.result).split(',')[1] || ''));
+      reader.addEventListener('error', () => reject(new Error('No se pudo leer el PDF.')));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadKnowledgeDocument(selectedFile = knowledgeFile.files[0], { refresh = true } = {}) {
+    const file = selectedFile;
+    if (!file) throw new Error('Selecciona un documento.');
+    const mimeType = mimeTypeForFile(file);
+    const isPdf = mimeType === 'application/pdf';
+    if (file.size > (isPdf ? 2_000_000 : 100_000)) {
+      throw new Error(isPdf ? 'El PDF puede pesar como máximo 2 MB.' : 'Cada documento puede pesar como máximo 100 KB.');
+    }
+    const response = await apiFetch('/api/ai-documents', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: file.name, mimeType, content: isPdf ? await fileAsBase64(file) : await file.text() }),
+    });
+    await parseApiResponse(response, 'No se pudo subir el documento.');
+    if (file === knowledgeFile.files[0]) knowledgeFile.value = '';
+    if (refresh) await loadKnowledgeDocuments();
+  }
+
+  async function removeKnowledgeDocument(id) {
+    const response = await apiFetch(`/api/ai-documents/${id}`, { method: 'DELETE' });
+    await parseApiResponse(response, 'No se pudo eliminar el documento.');
+    await loadKnowledgeDocuments();
+  }
+
+  function readServicesForm() {
+    return Array.from(servicesList.querySelectorAll('.service-row')).map((row) => ({
+      id: row.dataset.id ? Number(row.dataset.id) : null,
+      name: row.querySelector('.service-name').value,
+      description: row.querySelector('.service-description').value,
+      duration_minutes: Number(row.querySelector('.service-duration').value),
+      price: row.querySelector('.service-price').value,
+      enabled: row.querySelector('.service-enabled-input').checked,
+    }));
+  }
+
+  function updateDisabledTimeInputs() {
+    businessHoursList.querySelectorAll('.hours-row').forEach((row) => {
+      const enabled = row.querySelector('.day-enabled').checked;
+      row.querySelectorAll('.time-input').forEach((input) => {
+        input.disabled = !enabled;
+      });
+    });
+  }
+
+  function getEventEnd(startIso) {
+    const end = new Date(startIso);
+    end.setMinutes(end.getMinutes() + currentSettings.appointmentDurationMinutes);
+    return end.toISOString();
+  }
+
+  function mapAppointmentToEvent(a) {
+    const patientName = a.customer_name || a.patient_name || 'Cliente';
+    const serviceName = a.service_name || a.service || 'Servicio';
+    const startAt = a.start_at || a.date_iso;
+    return {
+      title: `${patientName} · ${serviceName}`,
+      start: startAt,
+      end: a.end_at || getEventEnd(startAt),
+      classNames: a.status === 'cancelled' ? ['appointment-cancelled'] : [],
+      extendedProps: { ...a },
+    };
+  }
+
+  function getCalendarBusinessHours(settings) {
+    const openDays = settings.businessHours.filter((day) => day.enabled);
+    if (openDays.length === 0) return false;
+    return openDays.map((day) => ({
+      daysOfWeek: [day.day],
+      startTime: day.start,
+      endTime: day.end,
+    }));
+  }
+
+  function formatDuration(minutes) {
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+    return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}:00`;
+  }
+
+  async function loadSettings() {
+    const res = await apiFetch('/api/settings');
+    currentSettings = await parseApiResponse(res, 'No se pudo cargar la configuracion.');
+    return currentSettings;
+  }
+
+  async function saveSettings(settings) {
+    const res = await apiFetch('/api/settings', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(settings),
+    });
+
+    const data = await parseApiResponse(res, 'No se pudo guardar la configuracion.');
+    currentSettings = data;
+    return data;
+  }
+
+  async function loadAppointments() {
+    const response = await apiFetch('/api/appointments?include_cancelled=true');
+    return parseApiResponse(response, 'No se pudieron cargar las citas.');
+  }
+
+  async function loadServices() {
+    const response = await apiFetch('/api/services');
+    if (response.status === 404) {
+      servicesApiAvailable = false;
+      currentServices = [];
+      return currentServices;
+    }
+    currentServices = await parseApiResponse(response, 'No se pudieron cargar los servicios.');
+    servicesApiAvailable = true;
+    return currentServices;
+  }
+
+  function formatCurrency(value) {
+    return new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' }).format(value);
+  }
+
+  function createTableCell(value, className = '') {
+    const cell = document.createElement('td');
+    if (className) cell.className = className;
+    cell.textContent = value ?? '—';
+    return cell;
+  }
+
+  function formatMoney(cents) {
+    return new Intl.NumberFormat('es-EC', { style: 'currency', currency: 'USD' }).format(Number(cents || 0) / 100);
+  }
+
+  async function saveAppointmentPayment() {
+    paymentError.textContent = '';
+    const body = Object.fromEntries(new FormData(paymentPanel).entries());
+    body.payment_date = businessToday();
+    const response = await apiFetch(`/api/appointments/${currentAppointment.id}/payment`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    });
+    await parseApiResponse(response, 'No se pudo registrar el pago.');
+    closeModal();
+    await refreshDashboard();
+  }
+
+  function renderCustomers(customers) {
+    currentCustomers = customers;
+    customerList.replaceChildren();
+    if (!customers.length) {
+      const empty = document.createElement('div');
+      empty.className = 'customer-empty';
+      empty.textContent = 'Todavía no hay clientes registrados.';
+      customerList.append(empty);
+      customerDetail.innerHTML = '<div class="customer-empty">Crea el primer cliente o agenda una cita desde WhatsApp o Telegram.</div>';
+      return;
+    }
+    for (const customer of customers) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'customer-item';
+      button.dataset.customerId = customer.id;
+      button.dataset.customerSearch = [customer.full_name, customer.phone, customer.telegram_username].filter(Boolean).join(' ').toLocaleLowerCase('es');
+      const name = document.createElement('span');
+      name.className = 'customer-name';
+      name.textContent = customer.full_name;
+      const avatar = document.createElement('span');
+      avatar.className = 'customer-avatar';
+      avatar.textContent = customer.full_name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+      const copy = document.createElement('span');
+      copy.className = 'customer-item-copy';
+      const meta = document.createElement('span');
+      meta.className = 'customer-meta';
+      meta.textContent = `${customer.appointment_count} servicio${Number(customer.appointment_count) === 1 ? '' : 's'}${customer.telegram_username ? ` · @${customer.telegram_username}` : ''}`;
+      copy.append(name, meta);
+      button.append(avatar, copy);
+      customerList.append(button);
+    }
+  }
+
+  async function loadCustomers() {
+    const response = await apiFetch('/api/customers');
+    const customers = await parseApiResponse(response, 'No se pudieron cargar los clientes.');
+    renderCustomers(customers);
+    return customers;
+  }
+
+  async function showCustomer(customerId) {
+    const response = await apiFetch(`/api/customers/${customerId}`);
+    const customer = await parseApiResponse(response, 'No se pudo cargar el historial del cliente.');
+    customerList.querySelectorAll('.customer-item').forEach((item) => item.classList.toggle('active', Number(item.dataset.customerId) === customerId));
+    currentSelectedCustomer = customer;
+    customerDetail.replaceChildren();
+    const header = document.createElement('div'); header.className = 'customer-detail-header';
+    const title = document.createElement('h3'); title.textContent = customer.full_name;
+    const actions = document.createElement('div'); actions.className = 'customer-detail-actions';
+    const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'customer-action'; edit.dataset.editCustomer = customer.id; edit.title = 'Editar cliente'; edit.setAttribute('aria-label', 'Editar cliente');
+    edit.innerHTML = '<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-edit"/></svg>';
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'customer-action delete'; remove.dataset.deleteCustomer = customer.id; remove.title = 'Eliminar cliente'; remove.setAttribute('aria-label', 'Eliminar cliente');
+    remove.innerHTML = '<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-trash"/></svg>';
+    actions.append(edit, remove); header.append(title, actions);
+    const contact = document.createElement('div'); contact.className = 'customer-detail-contact';
+    const contactItems = [
+      `Cédula/RUC: ${customer.cedula_ruc || 'No registrada'}`,
+      `Dirección: ${customer.address || 'No registrada'}`,
+      `Teléfono: ${customer.phone || 'No registrado'}`,
+      customer.telegram_username
+        ? `${customer.contact_channel === 'whatsapp' ? 'WhatsApp' : customer.contact_channel === 'telegram' ? 'Telegram' : 'Chat'}: ${customer.contact_channel === 'telegram' ? '@' : ''}${customer.telegram_username}`
+        : 'Canal de chat: No registrado',
+    ];
+    for (const value of contactItems) { const chip = document.createElement('span'); chip.className = 'customer-contact-chip'; chip.textContent = value; contact.append(chip); }
+    const historyTitle = document.createElement('h4'); historyTitle.textContent = `Historial de servicios (${customer.appointments.length})`;
+    const history = document.createElement('div'); history.className = 'history-list';
+    if (!customer.appointments.length) {
+      const empty = document.createElement('div'); empty.className = 'customer-empty'; empty.textContent = 'Este cliente todavía no tiene servicios registrados.'; history.append(empty);
+    }
+    for (const appointment of customer.appointments) {
+      const item = document.createElement('div'); item.className = 'history-item';
+      const service = document.createElement('div'); service.className = 'history-service'; service.textContent = appointment.service_name || appointment.service || 'Servicio';
+      const status = document.createElement('div'); status.className = 'history-status';
+      const appointmentLabel = appointment.status === 'cancelled' ? 'Cita cancelada' : 'Cita confirmada';
+      const paymentLabel = Number(appointment.paid_cents || 0) <= 0
+        ? 'Sin pagar'
+        : appointment.price_cents != null && Number(appointment.paid_cents) >= Number(appointment.price_cents)
+          ? 'Pagado'
+          : 'Parcialmente pagado';
+      status.textContent = `${appointmentLabel} · ${paymentLabel}`;
+      if (appointment.status === 'cancelled') status.classList.add('cancelled');
+      else if (Number(appointment.paid_cents || 0) <= 0) status.classList.add('unpaid');
+      const date = document.createElement('div'); date.className = 'history-date';
+      date.textContent = appointment.start_at ? new Date(appointment.start_at).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short', timeZone: currentSettings.businessTimezone }) : 'Fecha no disponible';
+      item.append(service, status, date); history.append(item);
+    }
+    customerDetail.append(header, contact, historyTitle, history);
+  }
+
+  async function saveCustomer() {
+    const body = Object.fromEntries(new FormData(customerForm).entries());
+    const path = editingCustomerId ? `/api/customers/${editingCustomerId}` : '/api/customers';
+    const response = await apiFetch(path, { method: editingCustomerId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const customer = await parseApiResponse(response, editingCustomerId ? 'No se pudo actualizar el cliente.' : 'No se pudo crear el cliente.');
+    customerOverlay.classList.remove('open'); customerForm.reset(); editingCustomerId = null;
+    await loadCustomers(); await showCustomer(customer.id);
+  }
+
+  function openCustomerEditor(customer = null) {
+    editingCustomerId = customer?.id || null;
+    customerFormTitle.textContent = customer ? 'Editar cliente' : 'Crear cliente';
+    document.getElementById('customerFirstName').value = customer?.first_name || '';
+    document.getElementById('customerLastName').value = customer?.last_name || '';
+    document.getElementById('customerCedulaRuc').value = customer?.cedula_ruc || '';
+    document.getElementById('customerAddress').value = customer?.address || '';
+    document.getElementById('customerPhone').value = customer?.phone || '';
+    customerFormError.textContent = '';
+    customerOverlay.classList.add('open');
+    document.getElementById('customerFirstName').focus();
+  }
+
+  async function removeCustomer(customer) {
+    if (!window.confirm(`¿Eliminar a ${customer.full_name}? Sus citas permanecerán en el calendario.`)) return;
+    const response = await apiFetch(`/api/customers/${customer.id}`, { method: 'DELETE' });
+    await parseApiResponse(response, 'No se pudo eliminar el cliente.');
+    currentSelectedCustomer = null;
+    customerDetail.innerHTML = '<div class="customer-empty">Selecciona un cliente para consultar su historial.</div>';
+    await loadCustomers();
+  }
+
+  function renderExpenses(expenses) {
+    currentExpenses = expenses;
+    expenseTotal.textContent = formatCurrency(expenses.reduce((sum, expense) => sum + expense.amount, 0));
+    expenseCount.textContent = String(expenses.length);
+    expensesTableBody.replaceChildren();
+    if (expenses.length === 0) {
+      const row = document.createElement('tr');
+      const cell = createTableCell('Todavía no hay gastos registrados.', 'expenses-empty');
+      cell.colSpan = 8;
+      row.append(cell);
+      expensesTableBody.append(row);
+      return;
+    }
+
+    for (const expense of expenses) {
+      const row = document.createElement('tr');
+      const descriptionCell = createTableCell(expense.description);
+      if (expense.notes) {
+        const notes = document.createElement('span');
+        notes.className = 'expense-secondary';
+        notes.textContent = expense.notes;
+        descriptionCell.append(notes);
+      }
+      const documentLabel = [expense.document_type, expense.document_number].filter(Boolean).join(' · ') || '—';
+      const documentCell = createTableCell(documentLabel);
+      if (expense.receipt_url) {
+        const receiptLink = document.createElement('a');
+        receiptLink.className = 'expense-secondary';
+        receiptLink.href = expense.receipt_url;
+        receiptLink.target = '_blank';
+        receiptLink.rel = 'noopener';
+        receiptLink.textContent = 'Ver archivo';
+        documentCell.append(receiptLink);
+      }
+      const actionCell = document.createElement('td');
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.className = 'delete-expense';
+      deleteButton.dataset.expenseId = expense.id;
+      deleteButton.setAttribute('aria-label', `Eliminar gasto ${expense.description}`);
+      deleteButton.textContent = 'Eliminar';
+      actionCell.append(deleteButton);
+      row.append(
+        createTableCell(new Date(`${expense.expense_date}T12:00:00`).toLocaleDateString('es-EC')),
+        descriptionCell,
+        createTableCell(expense.category),
+        createTableCell(expense.supplier),
+        createTableCell([expense.payment_method, expense.bank].filter(Boolean).join(' · ')),
+        documentCell,
+        createTableCell(formatCurrency(expense.amount), 'expense-amount'),
+        actionCell,
+      );
+      expensesTableBody.append(row);
+    }
+  }
+
+  async function loadExpenses() {
+    const response = await apiFetch('/api/expenses');
+    const expenses = await parseApiResponse(response, 'No se pudieron cargar los gastos.');
+    renderExpenses(expenses);
+    return expenses;
+  }
+
+  function renderIncome(data) {
+    document.getElementById('incomeExpected').textContent = formatMoney(data.summary.expected_cents);
+    document.getElementById('incomePaid').textContent = formatMoney(data.summary.paid_cents);
+    document.getElementById('incomeOutstanding').textContent = formatMoney(data.summary.outstanding_cents);
+    document.getElementById('incomeCount').textContent = String(data.summary.appointments);
+    incomeTableBody.replaceChildren();
+    if (!data.appointments.length) {
+      const row = document.createElement('tr');
+      const cell = createTableCell('No hay citas que coincidan con los filtros.', 'expenses-empty');
+      cell.colSpan = 8;
+      row.append(cell);
+      incomeTableBody.append(row);
+      return;
+    }
+    const paymentLabels = { paid: 'Pagado', partial: 'Pago parcial', unpaid: 'Sin pagar' };
+    const appointmentLabels = { confirmed: 'Confirmada', completed: 'Completada', cancelled: 'Cancelada', no_show: 'No asistió' };
+    for (const appointment of data.appointments) {
+      const row = document.createElement('tr');
+      const statusCell = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = `income-status ${appointment.payment_status}`;
+      badge.textContent = paymentLabels[appointment.payment_status];
+      statusCell.append(badge);
+      row.append(
+        createTableCell(new Date(appointment.start_at).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short', timeZone: currentSettings?.businessTimezone })),
+        createTableCell(appointment.customer_name),
+        createTableCell(appointment.service_name),
+        createTableCell(appointmentLabels[appointment.appointment_status] || appointment.appointment_status, 'appointment-state'),
+        statusCell,
+        createTableCell(appointment.price_cents == null ? 'Sin precio' : formatMoney(appointment.price_cents)),
+        createTableCell(formatMoney(appointment.paid_cents), 'expense-amount'),
+        createTableCell(formatMoney(appointment.outstanding_cents), 'expense-amount'),
+      );
+      incomeTableBody.append(row);
+    }
+  }
+
+  async function loadIncome() {
+    const params = new URLSearchParams();
+    for (const [key, value] of new FormData(incomeFilters).entries()) if (value) params.set(key, value);
+    const response = await apiFetch(`/api/income${params.size ? `?${params}` : ''}`);
+    const data = await parseApiResponse(response, 'No se pudieron cargar los ingresos.');
+    renderIncome(data);
+    return data;
+  }
+
+  function setExpenseMessage(message = '', type = '') {
+    expenseMessage.textContent = message;
+    expenseMessage.className = `expense-message${type ? ` ${type}` : ''}`;
+  }
+
+  function businessToday() {
+    const timeZone = currentSettings?.businessTimezone || 'America/Guayaquil';
+    const parts = zonedParts(new Date(), timeZone);
+    return `${parts.year}-${parts.month}-${parts.day}`;
+  }
+
+  function currentBusinessMonth() {
+    return businessToday().slice(0, 7);
+  }
+
+  function dashboardPeriod(month) {
+    const match = /^(\d{4})-(\d{2})$/.exec(month);
+    if (!match) throw new Error('Selecciona un período válido.');
+    const year = Number(match[1]);
+    const monthNumber = Number(match[2]);
+    const lastDay = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
+    return { from: `${month}-01`, to: `${month}-${String(lastDay).padStart(2, '0')}` };
+  }
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function svgElement(name, attributes = {}, text = '') {
+    const element = document.createElementNS(SVG_NS, name);
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  function chartSvg(title) {
+    const svg = svgElement('svg', { viewBox: '0 0 360 250', role: 'img', 'aria-label': title });
+    svg.append(svgElement('title', {}, title));
+    return svg;
+  }
+
+  function renderPieChart(summary) {
+    dashboardPieChart.replaceChildren();
+    const income = Math.max(0, Number(summary.income_cents));
+    const expenses = Math.max(0, Number(summary.expenses_cents));
+    const total = income + expenses;
+    const svg = chartSvg('Gráfico pastel de ingresos y gastos');
+    const radius = 72;
+    const circumference = 2 * Math.PI * radius;
+    svg.append(svgElement('circle', { cx: 180, cy: 112, r: radius, fill: 'none', stroke: '#D6DFCB', 'stroke-width': 34 }));
+    if (total > 0) {
+      const incomeLength = (income / total) * circumference;
+      svg.append(svgElement('circle', {
+        cx: 180, cy: 112, r: radius, fill: 'none', stroke: '#4EA11A', 'stroke-width': 34,
+        'stroke-dasharray': `${incomeLength} ${circumference - incomeLength}`,
+        transform: 'rotate(-90 180 112)',
+      }));
+      svg.append(svgElement('circle', {
+        cx: 180, cy: 112, r: radius, fill: 'none', stroke: '#222A1E', 'stroke-width': 34,
+        'stroke-dasharray': `${circumference - incomeLength} ${incomeLength}`,
+        'stroke-dashoffset': -incomeLength, transform: 'rotate(-90 180 112)',
+      }));
+    }
+    svg.append(svgElement('text', { x: 180, y: 108, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 12 }, 'Movimiento total'));
+    svg.append(svgElement('text', { x: 180, y: 130, 'text-anchor': 'middle', fill: '#151B12', 'font-size': 17, 'font-weight': 700 }, formatCurrency(total / 100)));
+    dashboardPieChart.append(svg);
+  }
+
+  function renderBarChart(services) {
+    dashboardBarChart.replaceChildren();
+    const data = services.slice(0, 6);
+    const svg = chartSvg('Gráfico de barras de servicios más solicitados');
+    if (!data.length) {
+      svg.append(svgElement('text', { x: 180, y: 125, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 13 }, 'Sin servicios en este período'));
+      dashboardBarChart.append(svg);
+      return;
+    }
+    const max = Math.max(...data.map((item) => Number(item.appointments)), 1);
+    const chartBottom = 205;
+    const chartHeight = 145;
+    const slotWidth = 300 / data.length;
+    data.forEach((service, index) => {
+      const value = Number(service.appointments);
+      const height = (value / max) * chartHeight;
+      const x = 35 + (index * slotWidth) + 8;
+      const width = Math.max(18, slotWidth - 16);
+      svg.append(svgElement('rect', { x, y: chartBottom - height, width, height, rx: 5, fill: '#4EA11A' }));
+      svg.append(svgElement('text', { x: x + width / 2, y: chartBottom - height - 8, 'text-anchor': 'middle', fill: '#151B12', 'font-size': 12, 'font-weight': 700 }, value));
+      const label = String(service.service_name).length > 11 ? `${String(service.service_name).slice(0, 10)}…` : service.service_name;
+      svg.append(svgElement('text', { x: x + width / 2, y: 225, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 10 }, label));
+    });
+    svg.append(svgElement('line', { x1: 32, y1: chartBottom, x2: 338, y2: chartBottom, stroke: '#D6DFCB' }));
+    dashboardBarChart.append(svg);
+  }
+
+  function renderLineChart(activity) {
+    dashboardLineChart.replaceChildren();
+    const svg = chartSvg('Gráfico de líneas de ingresos y gastos diarios');
+    if (!activity.length) {
+      svg.append(svgElement('text', { x: 180, y: 125, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 13 }, 'Sin movimientos en este período'));
+      dashboardLineChart.append(svg);
+      return;
+    }
+    const max = Math.max(...activity.flatMap((item) => [Number(item.income_cents), Number(item.expenses_cents)]), 1);
+    const left = 36;
+    const top = 20;
+    const width = 300;
+    const height = 175;
+    for (let line = 0; line <= 4; line += 1) {
+      const y = top + (height * line / 4);
+      svg.append(svgElement('line', { x1: left, y1: y, x2: left + width, y2: y, stroke: '#E7EDDF' }));
+    }
+    const point = (item, index, field) => {
+      const x = activity.length === 1 ? left + width / 2 : left + (index * width / (activity.length - 1));
+      const y = top + height - (Number(item[field]) / max * height);
+      return { x, y };
+    };
+    for (const [field, color] of [['income_cents', '#4EA11A'], ['expenses_cents', '#222A1E']]) {
+      const points = activity.map((item, index) => point(item, index, field));
+      svg.append(svgElement('polyline', {
+        points: points.map(({ x, y }) => `${x},${y}`).join(' '),
+        fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      }));
+      for (const { x, y } of points) svg.append(svgElement('circle', { cx: x, cy: y, r: 3.5, fill: color, stroke: '#fff', 'stroke-width': 2 }));
+    }
+    const labelIndexes = [...new Set([0, Math.floor((activity.length - 1) / 2), activity.length - 1])];
+    for (const index of labelIndexes) {
+      const date = activity[index].date.slice(8, 10);
+      const { x } = point(activity[index], index, 'income_cents');
+      svg.append(svgElement('text', { x, y: 220, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 10 }, `Día ${Number(date)}`));
+    }
+    dashboardLineChart.append(svg);
+  }
+
+  function renderDashboard(data) {
+    const summary = data.summary;
+    document.getElementById('dashboardIncome').textContent = formatCurrency(summary.income_cents / 100);
+    document.getElementById('dashboardExpenses').textContent = formatCurrency(summary.expenses_cents / 100);
+    const profit = document.getElementById('dashboardProfit');
+    profit.textContent = formatCurrency(summary.profit_cents / 100);
+    profit.classList.toggle('negative', summary.profit_cents < 0);
+    document.getElementById('dashboardOutstanding').textContent = formatCurrency(summary.outstanding_cents / 100);
+    document.getElementById('dashboardServices').textContent = String(summary.services_count);
+    document.getElementById('dashboardUnpaidPeople').textContent = String(summary.unpaid_people);
+
+    renderPieChart(summary);
+    renderBarChart(data.service_breakdown);
+    renderLineChart(data.daily_activity);
+
+    dashboardUnpaidBody.replaceChildren();
+    if (!data.unpaid.length) {
+      const row = document.createElement('tr');
+      const cell = createTableCell('No hay pagos pendientes en este período.', 'dashboard-empty');
+      cell.colSpan = 5;
+      row.append(cell);
+      dashboardUnpaidBody.append(row);
+    }
+    for (const unpaid of data.unpaid) {
+      const row = document.createElement('tr');
+      row.append(
+        createTableCell(unpaid.customer_name),
+        createTableCell(unpaid.service_name),
+        createTableCell(unpaid.start_at ? new Date(unpaid.start_at).toLocaleDateString('es-EC', { timeZone: currentSettings?.businessTimezone }) : '—'),
+        createTableCell(formatCurrency(Number(unpaid.paid_cents) / 100)),
+        createTableCell(formatCurrency(Number(unpaid.outstanding_cents) / 100), 'expense-amount'),
+      );
+      dashboardUnpaidBody.append(row);
+    }
+  }
+
+  async function loadFinancialDashboard() {
+    if (!dashboardMonth.value) dashboardMonth.value = currentBusinessMonth();
+    const period = dashboardPeriod(dashboardMonth.value);
+    const response = await apiFetch(`/api/dashboard?from=${period.from}&to=${period.to}`);
+    renderDashboard(await parseApiResponse(response, 'No se pudo cargar el dashboard.'));
+  }
+
+  async function saveExpense() {
+    const form = new FormData(expenseForm);
+    const response = await apiFetch('/api/expenses', {
+      method: 'POST',
+      body: form,
+    });
+    await parseApiResponse(response, 'No se pudo guardar el gasto.');
+    expenseForm.reset();
+    updateExpenseTransferFields();
+    expenseDate.value = businessToday();
+    await loadExpenses();
+  }
+
+  function updateExpenseTransferFields() {
+    const transfer = expensePaymentMethod.value === 'Transferencia';
+    expenseBankField.hidden = !transfer;
+    expenseReceiptField.hidden = !transfer;
+    expenseBank.required = transfer;
+    if (!transfer) {
+      expenseBank.value = '';
+      expenseReceipt.value = '';
+    }
+  }
+
+  function updateAppointmentTransferFields() {
+    const transfer = appointmentPaymentMethod.value === 'Transferencia';
+    appointmentBankField.hidden = !transfer;
+    appointmentPaymentBank.required = transfer;
+    if (!transfer) appointmentPaymentBank.value = '';
+  }
+
+  async function removeExpense(expenseId) {
+    const expense = currentExpenses.find((item) => item.id === expenseId);
+    if (!expense || !window.confirm(`¿Eliminar el gasto "${expense.description}"?`)) return;
+    const response = await apiFetch(`/api/expenses/${expenseId}`, { method: 'DELETE' });
+    await parseApiResponse(response, 'No se pudo eliminar el gasto.');
+    await loadExpenses();
+  }
+
+  const whatsappSettings = window.createWhatsAppSettings({ apiFetch, parseApiResponse });
+
+  async function switchView(view) {
+    if (!viewTitles[view]) return;
+    activeView = view;
+    pageTitle.textContent = viewTitles[view];
+    for (const item of navigationItems) {
+      const isActive = item.dataset.view === view;
+      item.classList.toggle('active', isActive);
+      if (isActive) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    }
+    for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
+    refreshAppointments.hidden = view === 'invoices';
+    if (view === 'calendar' && calendar) window.setTimeout(() => calendar.updateSize(), 0);
+    if (view === 'expenses') {
+      setExpenseMessage();
+      try {
+        await loadExpenses();
+      } catch (error) {
+        setExpenseMessage(error.message, 'error');
+      }
+    }
+    if (view === 'income') {
+      try {
+        if (!currentServices.length) await loadServices();
+        const selected = incomeService.value;
+        incomeService.replaceChildren(new Option('Todos los servicios', ''));
+        currentServices.forEach((service) => incomeService.add(new Option(service.name, service.name)));
+        incomeService.value = selected;
+        await loadIncome();
+      } catch (error) { refreshStatus.textContent = error.message; }
+    }
+    if (view === 'dashboard') {
+      try { await loadFinancialDashboard(); } catch (error) { refreshStatus.textContent = error.message; }
+    }
+    if (view === 'moderator') {
+      companyGrid.innerHTML = '<div class="empty-state">Cargando empresas...</div>';
+      try {
+        await Promise.all([loadCompanies(), loadModeratorAiSettings()]);
+      } catch (error) {
+        companyGrid.innerHTML = `<div class="empty-state">${escapeHtml(error.message)}</div>`;
+        refreshStatus.textContent = error.message;
+      }
+    }
+    if (view === 'ai-settings') {
+      await loadSettings();
+      aiModeMessage.textContent = '';
+      renderSettingsForm(currentSettings);
+      renderAiMode();
+      await loadKnowledgeDocuments();
+    }
+    if (view === 'whatsapp-settings') await whatsappSettings.load();
+    if (view === 'customers') {
+      try { await loadCustomers(); } catch (error) { customerDetail.textContent = error.message; }
+    }
+  }
+
+  async function saveServices() {
+    if (!servicesApiAvailable) return;
+    for (const service of readServicesForm()) {
+      const path = service.id ? `/api/services/${service.id}` : '/api/services';
+      const response = await apiFetch(path, {
+        method: service.id ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: service.name,
+          description: service.description,
+          duration_minutes: service.duration_minutes,
+          price: service.price,
+          enabled: service.enabled,
+        }),
+      });
+      await parseApiResponse(response, 'No se pudo guardar un servicio.');
+    }
+    await loadServices();
+  }
+
+  async function refreshDashboard({ includeSettings = false } = {}) {
+    refreshStatus.textContent = 'Actualizando...';
+    const tasks = [loadAppointments(), loadServices()];
+    if (includeSettings || !currentSettings) tasks.push(loadSettings());
+    const [appointments] = await Promise.all(tasks);
+    if (calendar) {
+      calendar.setOption('timeZone', currentSettings.businessTimezone);
+      calendar.setOption('businessHours', getCalendarBusinessHours(currentSettings));
+      calendar.setOption('slotDuration', formatDuration(currentSettings.appointmentDurationMinutes));
+      calendar.removeAllEvents();
+      calendar.addEventSource(appointments.map(mapAppointmentToEvent));
+    }
+    refreshStatus.textContent = `Actualizado ${new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' })}`;
+    return appointments;
+  }
+
+  async function cancelSelectedAppointment() {
+    if (!currentAppointment || !window.confirm('¿Cancelar esta cita?')) return;
+    appointmentError.textContent = '';
+    const response = await apiFetch(`/api/appointments/${currentAppointment.id}/cancel`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+    await parseApiResponse(response, 'No se pudo cancelar la cita.');
+    closeModal();
+    await refreshDashboard();
+  }
+
+  async function rescheduleSelectedAppointment() {
+    if (!currentAppointment) return;
+    appointmentError.textContent = '';
+    try {
+      const startAt = zonedLocalToUtc(rescheduleStart.value, currentSettings.businessTimezone);
+      const response = await apiFetch(`/api/appointments/${currentAppointment.id}/reschedule`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ start_at: startAt, service_id: Number(rescheduleService.value) }),
+      });
+      await parseApiResponse(response, 'No se pudo reprogramar la cita.');
+      closeModal();
+      await refreshDashboard();
+    } catch (error) {
+      appointmentError.textContent = error.message;
+    }
+  }
+
+  // Cerrar con la X
+  modalClose.addEventListener('click', closeModal);
+  refreshAppointments.addEventListener('click', () => {
+    const refresh = activeView === 'expenses'
+      ? loadExpenses()
+      : activeView === 'income'
+        ? loadIncome()
+      : activeView === 'customers'
+        ? loadCustomers()
+        : activeView === 'dashboard'
+          ? loadFinancialDashboard()
+          : refreshDashboard({ includeSettings: true });
+    refresh.catch((error) => { refreshStatus.textContent = error.message; });
+  });
+  for (const item of navigationItems) {
+    item.addEventListener('click', () => { switchView(item.dataset.view); });
+  }
+  let incomeSearchTimer;
+  incomeFilters.addEventListener('input', () => {
+    window.clearTimeout(incomeSearchTimer);
+    incomeSearchTimer = window.setTimeout(() => loadIncome().catch((error) => { refreshStatus.textContent = error.message; }), 250);
+  });
+  incomeFilters.addEventListener('change', () => loadIncome().catch((error) => { refreshStatus.textContent = error.message; }));
+  expenseForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    setExpenseMessage('Guardando...');
+    try {
+      await saveExpense();
+      setExpenseMessage('Gasto registrado correctamente.', 'success');
+    } catch (error) {
+      setExpenseMessage(error.message, 'error');
+    }
+  });
+  expensesTableBody.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-expense-id]');
+    if (!button) return;
+    removeExpense(Number(button.dataset.expenseId)).catch((error) => setExpenseMessage(error.message, 'error'));
+  });
+  loginTab.addEventListener('click', () => showAuthForm('login'));
+  registerTab.addEventListener('click', () => showAuthForm('register'));
+  loginForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitAuth(loginForm, '/api/auth/login');
+  });
+  expensePaymentMethod.addEventListener('change', updateExpenseTransferFields);
+  appointmentPaymentMethod.addEventListener('change', updateAppointmentTransferFields);
+  registerForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const errorElement = registerForm.querySelector('[data-auth-error]');
+    const submit = registerForm.querySelector('[type="submit"]');
+    const pdf = registerForm.elements.knowledgePdf.files[0];
+    errorElement.textContent = '';
+    submit.disabled = true;
+    try {
+      const fields = Object.fromEntries(new FormData(registerForm));
+      delete fields.knowledgePdf;
+      const response = await apiFetch('/api/auth/register', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields),
+      });
+      await parseApiResponse(response, 'No se pudo registrar el negocio.');
+      if (pdf) {
+        try {
+          await uploadKnowledgeDocument(pdf, { refresh: false });
+        } catch (uploadError) {
+          window.alert(`El negocio fue creado, pero el PDF no pudo cargarse: ${uploadError.message}`);
+        }
+      }
+      window.location.reload();
+    } catch (error) {
+      errorElement.textContent = error.message;
+      submit.disabled = false;
+    }
+  });
+  passwordChangeForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submit = passwordChangeForm.querySelector('[type="submit"]');
+    passwordChangeError.textContent = '';
+    submit.disabled = true;
+    try {
+      const response = await apiFetch('/api/auth/change-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(passwordChangeForm))),
+      });
+      await parseApiResponse(response, 'No se pudo cambiar la contraseña.');
+      window.location.reload();
+    } catch (error) {
+      passwordChangeError.textContent = error.message;
+      submit.disabled = false;
+    }
+  });
+  async function logout() {
+    await apiFetch('/api/auth/logout', { method: 'POST' });
+    window.location.reload();
+  }
+  adminSession.addEventListener('click', logout);
+  mobileLogout.addEventListener('click', logout);
+  cancelAppointmentButton.addEventListener('click', () => {
+    cancelSelectedAppointment().catch((error) => { appointmentError.textContent = error.message; });
+  });
+  showReschedule.addEventListener('click', () => {
+    paymentPanel.hidden = true;
+    reschedulePanel.hidden = !reschedulePanel.hidden;
+  });
+  dashboardFilters.addEventListener('submit', (event) => {
+    event.preventDefault();
+    loadFinancialDashboard().catch((error) => { refreshStatus.textContent = error.message; });
+  });
+  showPayment.addEventListener('click', () => {
+    reschedulePanel.hidden = true;
+    paymentPanel.hidden = !paymentPanel.hidden;
+  });
+  paymentPanel.addEventListener('submit', (event) => {
+    event.preventDefault();
+    saveAppointmentPayment().catch((error) => { paymentError.textContent = error.message; });
+  });
+  confirmReschedule.addEventListener('click', rescheduleSelectedAppointment);
+  settingsOpen.addEventListener('click', openSettings);
+  settingsClose.addEventListener('click', closeSettings);
+  settingsCancel.addEventListener('click', closeSettings);
+  addService.addEventListener('click', () => {
+    currentServices.push({ name: '', description: '', duration_minutes: 60, price: null, enabled: true });
+    renderServices();
+  });
+  businessHoursList.addEventListener('change', (e) => {
+    if (e.target.classList.contains('day-enabled')) updateDisabledTimeInputs();
+  });
+
+  // Cerrar haciendo click fuera de la tarjeta (en el fondo oscuro)
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeModal();
+  });
+  settingsOverlay.addEventListener('click', (e) => {
+    if (e.target === settingsOverlay) closeSettings();
+  });
+  customerOverlay.addEventListener('click', (e) => {
+    if (e.target === customerOverlay) customerOverlay.classList.remove('open');
+  });
+
+  // Cerrar con tecla Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      closeSettings();
+      customerOverlay.classList.remove('open');
+    }
+  });
+
+  settingsForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    settingsError.textContent = '';
+
+    try {
+      await saveSettings(readSettingsForm());
+      await saveServices();
+      await refreshDashboard();
+      closeSettings();
+    } catch (error) {
+      settingsError.textContent = error.message;
+    }
+  });
+  customerList.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-customer-id]');
+    if (item) showCustomer(Number(item.dataset.customerId)).catch((error) => { customerDetail.textContent = error.message; });
+  });
+  createCustomer.addEventListener('click', () => openCustomerEditor());
+  customerSearch.addEventListener('input', () => {
+    const query = customerSearch.value.trim().toLocaleLowerCase('es');
+    customerList.querySelectorAll('.customer-item').forEach((item) => { item.hidden = !item.dataset.customerSearch.includes(query); });
+  });
+  customerDetail.addEventListener('click', (event) => {
+    if (event.target.closest('[data-edit-customer]')) openCustomerEditor(currentSelectedCustomer);
+    if (event.target.closest('[data-delete-customer]')) removeCustomer(currentSelectedCustomer).catch((error) => { customerDetail.textContent = error.message; });
+  });
+  document.getElementById('customerClose').addEventListener('click', () => customerOverlay.classList.remove('open'));
+  document.getElementById('customerCancel').addEventListener('click', () => customerOverlay.classList.remove('open'));
+  customerForm.addEventListener('submit', async (event) => {
+    event.preventDefault(); customerFormError.textContent = '';
+    try { await saveCustomer(); } catch (error) { customerFormError.textContent = error.message; }
+  });
+
+  aiModeForm.addEventListener('change', (event) => {
+    if (event.target.name === 'aiMode') renderAiMode(event.target.value);
+    if (event.target.name === 'communicationStyle') renderCommunicationStylePreview(event.target.value);
+  });
+  window.addEventListener('focus', async () => {
+    if (activeView !== 'ai-settings' || document.body.classList.contains('logged-out')) return;
+    try {
+      await loadSettings();
+      renderSettingsForm(currentSettings);
+    } catch (error) {
+      aiModeMessage.textContent = error.message;
+    }
+  });
+  moderatorOnboardingEnabled.addEventListener('change', async () => {
+    const enabled = moderatorOnboardingEnabled.checked;
+    moderatorOnboardingEnabled.disabled = true;
+    moderatorAiMessage.textContent = enabled ? 'Activando modo onboarding...' : 'Desactivando modo onboarding...';
+    try {
+      const response = await apiFetch('/api/moderator/ai-settings', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ onboardingEnabled: enabled }),
+      });
+      await parseApiResponse(response, 'No se pudo actualizar la configuración de IA.');
+      moderatorAiMessage.textContent = enabled ? 'Modo onboarding activado.' : 'Modo onboarding desactivado.';
+    } catch (error) {
+      moderatorOnboardingEnabled.checked = !enabled;
+      moderatorAiMessage.textContent = error.message;
+    } finally {
+      moderatorOnboardingEnabled.disabled = false;
+    }
+  });
+  moderatorFirstStepsEnabled.addEventListener('change', async () => {
+    const enabled = moderatorFirstStepsEnabled.checked;
+    moderatorFirstStepsEnabled.disabled = true;
+    moderatorAiMessage.textContent = enabled ? 'Activando Primeros pasos...' : 'Desactivando Primeros pasos...';
+    try {
+      const response = await apiFetch('/api/moderator/ai-settings', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ firstStepsEnabled: enabled }),
+      });
+      await parseApiResponse(response, 'No se pudo actualizar Primeros pasos.');
+      moderatorAiMessage.textContent = enabled ? 'Primeros pasos activado.' : 'Primeros pasos desactivado.';
+    } catch (error) {
+      moderatorFirstStepsEnabled.checked = !enabled;
+      moderatorAiMessage.textContent = error.message;
+    } finally {
+      moderatorFirstStepsEnabled.disabled = false;
+    }
+  });
+  firstStepsNext.addEventListener('click', () => showFirstSteps(firstStepsIndex + 1));
+  firstStepsSkip.addEventListener('click', () => {
+    try { localStorage.setItem(`firstStepsSkipped:${currentUser.id}`, '1'); } catch {}
+    finishFirstSteps();
+  });
+  window.addEventListener('resize', () => {
+    if (!firstStepsTour.hidden) positionFirstStepsCard(firstStepsTarget, firstSteps[firstStepsIndex]?.mobilePosition);
+  });
+  aiModeForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    aiModeMessage.textContent = 'Guardando...';
+    try {
+      const mode = new FormData(aiModeForm).get('aiMode');
+      await saveSettings({
+        ...currentSettings,
+        aiMode: mode,
+        businessProfile: readBusinessProfileForm(),
+      });
+      renderAiMode();
+      aiModeMessage.textContent = 'Configuración de IA actualizada.';
+    } catch (error) {
+      aiModeMessage.textContent = error.message;
+    }
+  });
+  uploadKnowledge.addEventListener('click', async () => {
+    aiModeMessage.textContent = 'Subiendo documento...';
+    try {
+      await uploadKnowledgeDocument();
+      aiModeMessage.textContent = 'Documento disponible para el bot.';
+    } catch (error) {
+      aiModeMessage.textContent = error.message;
+    }
+  });
+  knowledgeList.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-knowledge-id]');
+    if (!button || !window.confirm('¿Eliminar este documento de referencia?')) return;
+    try {
+      await removeKnowledgeDocument(Number(button.dataset.knowledgeId));
+      aiModeMessage.textContent = 'Documento eliminado.';
+    } catch (error) {
+      aiModeMessage.textContent = error.message;
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const calendarEl = document.getElementById('calendar');
+    try {
+      const sessionResponse = await apiFetch('/api/auth/me');
+      if (!sessionResponse.ok) {
+        document.body.classList.add('logged-out');
+        return;
+      }
+      const sessionData = await sessionResponse.json();
+      currentUser = sessionData.user;
+      initialModeratorCompanies = Array.isArray(sessionData.companies) ? sessionData.companies : null;
+      document.body.classList.remove('logged-out');
+      adminSession.textContent = `Salir · ${currentUser.username}`;
+      if (currentUser.mustChangePassword) {
+        passwordChangeOverlay.classList.add('open');
+        passwordChangeForm.elements.password.focus();
+        return;
+      }
+      if (currentUser.role === 'super_admin') {
+        moderatorNav.hidden = false;
+        for (const item of navigationItems) item.hidden = item !== moderatorNav;
+        activeView = 'moderator';
+        pageTitle.textContent = 'Moderador';
+        for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== 'moderator';
+        moderatorNav.classList.add('active');
+        moderatorNav.setAttribute('aria-current', 'page');
+        refreshAppointments.hidden = true;
+        renderCompanies(initialModeratorCompanies || []);
+        initialModeratorCompanies = null;
+        await loadModeratorAiSettings();
+        refreshStatus.textContent = 'Super administrador';
+        return;
+      }
+      if (currentUser.companyName) document.getElementById('brandName').textContent = currentUser.companyName;
+      const [settings, appointments] = await Promise.all([loadSettings(), loadAppointments(), loadServices()]);
+      if (settings.businessProfile?.businessName) {
+        document.getElementById('brandName').textContent = settings.businessProfile.businessName;
+      }
+      expenseDate.value = businessToday();
+      updateExpenseTransferFields();
+
+    if (appointments.length === 0) {
+      // Igual inicializamos el calendario vacío, solo informativo
+    }
+
+    const events = appointments.map(mapAppointmentToEvent);
+
+    calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: window.matchMedia('(max-width: 640px)').matches ? 'listWeek' : 'dayGridMonth',
+      locale: 'es',
+      height: 'auto',
+      timeZone: settings.businessTimezone || 'America/Guayaquil',
+      businessHours: getCalendarBusinessHours(settings),
+      slotDuration: formatDuration(settings.appointmentDurationMinutes),
+      slotLabelInterval: '01:00:00',
+      nowIndicator: true,
+      allDaySlot: false,
+      slotEventOverlap: false,
+      scrollTime: '08:00:00',
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'dayGridMonth,listWeek,listDay',
+      },
+      views: {
+        listWeek: { buttonText: 'Semana', noEventsContent: 'No hay citas esta semana' },
+        listDay: { buttonText: 'Día', noEventsContent: 'No hay citas para este día' },
+      },
+      buttonText: {
+        today: 'Hoy',
+        month: 'Mes',
+        week: 'Semana',
+        day: 'Día',
+      },
+      events: events,
+      eventTimeFormat: {
+        hour: '2-digit',
+        minute: '2-digit',
+        meridiem: 'short',
+      },
+      eventDidMount: function (info) {
+        if (!info.view.type.startsWith('list')) return;
+        const target = info.el.querySelector('.fc-list-event-title');
+        if (!target) return;
+        const appointment = info.event.extendedProps;
+        const container = document.createElement('div');
+        container.className = 'calendar-list-appointment';
+        const title = document.createElement('div');
+        title.className = 'calendar-list-title';
+        title.textContent = `${appointment.customer_name || appointment.patient_name || 'Cliente'} · ${appointment.service_name || appointment.service || 'Servicio'}`;
+        const meta = document.createElement('div');
+        meta.className = 'calendar-list-meta';
+        const contact = appointment.phone ? String(appointment.phone).replace('@c.us', '') : appointment.telegram_username ? `@${appointment.telegram_username}` : 'Sin contacto';
+        const paymentLabels = { paid: 'Pagado', partial: 'Pago parcial', unpaid: 'Sin pagar' };
+        const details = [
+          { text: contact },
+          { text: appointment.status === 'cancelled' ? 'Cita cancelada' : 'Cita confirmada' },
+          { text: paymentLabels[appointment.payment_status] || 'Sin pagar', className: `payment-${appointment.payment_status || 'unpaid'}` },
+          appointment.price_cents == null ? null : { text: `${formatMoney(appointment.paid_cents || 0)} de ${formatMoney(appointment.price_cents)}` },
+          appointment.origin ? { text: `Origen: ${appointment.origin}` } : null,
+        ].filter(Boolean);
+        for (const detail of details) {
+          const chip = document.createElement('span');
+          chip.className = `calendar-list-chip ${detail.className || ''}`;
+          chip.textContent = detail.text;
+          meta.append(chip);
+        }
+        container.append(title, meta);
+        target.replaceChildren(container);
+      },
+      eventClick: function (info) {
+        openModal(info.event.extendedProps);
+      },
+    });
+
+    calendar.render();
+    try {
+      if (sessionStorage.getItem('startFirstStepsTour') === '1') {
+        sessionStorage.removeItem('startFirstStepsTour');
+        let skipped = false;
+        try { skipped = localStorage.getItem(`firstStepsSkipped:${currentUser.id}`) === '1'; } catch {}
+        if (!skipped) showFirstSteps(0);
+      }
+    } catch {}
+    refreshStatus.textContent = 'Conectado';
+    window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        refreshDashboard().catch(() => { refreshStatus.textContent = 'No se pudo actualizar'; });
+      }
+    }, 30_000);
+    } catch (error) {
+      calendarEl.innerHTML = '<div class="empty-state"></div>';
+      calendarEl.querySelector('.empty-state').textContent = error.message;
+    }
+  });
+</script>
 
 </body>
 </html>
