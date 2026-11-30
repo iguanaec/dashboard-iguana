@@ -26,12 +26,12 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 
 ## Navegación
 
-- **Encabezado**: sin nombre de pantalla; flecha **Volver** (a Inicio, o a Ajustes desde sus páginas), Actualizar y Salir como iconos.
+- **Encabezado**: sin logo ni nombre de pantalla; solo flecha **Volver** y Actualizar. En Inicio no hay encabezado: el saludo trae Personalizar, Ajustes y Actualizar.
 - **Inicio**: 6 atajos en rejilla de 3 (Registrar gasto, Cobros, Calendario, Clientes, Días cerrados, Facturar), resumen del mes compacto, gráficos plegables (dona, evolución diaria con curvas y explicación, servicios) y Pagos pendientes ordenables (prioridad, más antiguos, más recientes, monto).
 - **Listas compactas**: Ingresos, Gastos y Pagos pendientes muestran máximo 5 tarjetas con "Ver más"; al abrir una se ve toda la información. Ingresos se filtra con chips de estado y "Más filtros".
 - **Clientes**: el detalle se abre como popup, con historial de 3 servicios y filtros de hasta 3 servicios.
 - **Calendario**: tarjetas compactas (nombre, servicio y estado de pago grande), días separados en la vista Semana, y máximo 3 citas por día en Mes (2 en celular).
-- **Barra inferior** en el celular (en el escritorio, el mismo menú a la izquierda): Inicio · Calendario · Clientes · Dinero · Ajustes. Dinero tiene las pestañas Ingresos y Gastos.
+- **Barra inferior** (en escritorio, menú a la izquierda): Inicio · Calendario · Clientes · Dinero. **Ajustes** se abre desde el saludo de Inicio y ahí está **Cerrar sesión**.
 - **Ajustes** es una lista de botones, cada uno con su página: Datos del negocio, Reservas, Horario de atención, Días cerrados, Servicios, Configuración de IA y Configuración con WhatsApp.
 - Cada pantalla tiene su dirección (`#/ajustes`...) y el botón "atrás" del teléfono funciona.
 
@@ -66,3 +66,11 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 
 Quita la línea `<script src="demo-api.js">` de `index.html`. El panel ya llama a los endpoints `/api/...` del Worker;
 fuera de `*.workers.dev` apunta a `http://127.0.0.1:8787` o a lo que definas en `window.APPOINTMENTS_API_BASE_URL`.
+
+## Inicio personalizable
+
+Botón del lápiz en el saludo: aparecen asas y flechas en cada bloque para ordenarlos. También se puede **mantener pulsado** un bloque y arrastrarlo; mientras se mueve, el resto se difumina. El orden se guarda en el navegador (`Restablecer` vuelve al original).
+
+## Calendario
+
+Mes y Semana muestran solo **cuántas citas** tiene cada día; al tocar un día se abre la vista Día con el detalle de cada cita.

@@ -23,8 +23,7 @@
 <div class="auth-page" id="authPage">
   <div class="auth-shell">
     <div class="auth-intro">
-      <img class="brand-logo" src="images/logo-iguana.webp" alt="Iguana" width="140" height="40" />
-      <h1>Tu negocio, organizado en un solo lugar.</h1>
+          <h1>Tu negocio, organizado en un solo lugar.</h1>
       <p>Administra citas, clientes, servicios, pagos y gastos. Crea la cuenta de tu negocio para comenzar.</p>
     </div>
     <div class="auth-panel">
@@ -65,12 +64,12 @@
 
 <header>
   <button class="back-nav" id="navBack" type="button" aria-label="Volver" title="Volver" hidden><svg class="ig-icon" aria-hidden="true"><use href="#i-back"/></svg><span>Volver</span></button>
-  <img class="brand-logo" src="images/logo-iguana.webp" alt="Iguana" width="86" height="30" /><img class="brand-mark" src="images/apple-touch-icon.png" alt="Iguana" width="36" height="36" />
+  <img class="brand-logo" src="images/logo-iguana.webp" alt="Iguana" width="86" height="30" />
   <h1 id="pageTitle" class="sr-only">Inicio</h1>
   <div class="header-spacer"></div>
   <span class="header-status" id="refreshStatus" aria-live="polite"></span>
   <button class="icon-button" id="refreshAppointments" type="button" title="Volver a cargar" aria-label="Actualizar"><svg class="ig-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
-  <button class="icon-button" id="mobileLogout" type="button" title="Cerrar la sesión" aria-label="Salir"><svg class="ig-icon" aria-hidden="true"><use href="#i-logout"/></svg></button>
+  <button class="icon-button" id="mobileLogout" type="button" title="Cerrar la sesión" aria-label="Salir" hidden><svg class="ig-icon" aria-hidden="true"><use href="#i-logout"/></svg></button>
   <button class="text-button sr-only" id="adminSession" type="button" title="Cerrar la sesión">Sesión</button>
   <button class="icon-button" id="settingsOpen" aria-label="Ajustes" title="Ajustes" hidden><svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg></button>
 </header>
@@ -90,9 +89,6 @@
       </button>
       <button class="nav-item" type="button" data-view="income" data-views="income expenses">
         <svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg><span>Dinero</span>
-      </button>
-      <button class="nav-item" type="button" data-view="settings" data-views="settings ai-settings whatsapp-settings">
-        <svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg><span>Ajustes</span>
       </button>
       <button class="nav-item" id="moderatorNav" type="button" data-view="moderator" data-views="moderator" hidden>
         <svg class="ig-icon" aria-hidden="true"><use href="#i-building"/></svg><span>Moderador</span>
@@ -208,6 +204,7 @@
         </form>
         </div>
       </details>
+      <div class="search-bar"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="expenseSearch" type="search" placeholder="Buscar gasto o proveedor" aria-label="Buscar gasto" autocomplete="off" /></div>
       <div class="list-bar"><label class="select-chip"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-sliders"/></svg><select id="expenseCategoryFilter" aria-label="Filtrar gastos por categoría"><option value="">Todas las categorías</option></select></label></div>
       <div id="expenseCards"></div>
       <div class="table-wrap" hidden>
@@ -229,6 +226,7 @@
         <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg><div><span class="stat-label">Por cobrar</span><b class="stat-value" id="incomeOutstanding">$0,00</b></div></div>
         <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><span class="stat-label">Citas</span><b class="stat-value" id="incomeCount">0</b></div></div>
       </div>
+      <div class="search-bar"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="incomeSearch" type="search" placeholder="Buscar cliente" aria-label="Buscar cliente" autocomplete="off" /></div>
       <div class="chips" id="incomeChips" role="group" aria-label="Estado de pago">
         <button class="chip" type="button" data-status="">Todos</button>
         <button class="chip" type="button" data-status="paid">Pagado</button>
@@ -264,12 +262,15 @@
       <div class="greeting" id="profileCard">
         <div class="greeting-text"><span class="greeting-hello" id="profileHello">Buenas noches,</span><strong class="greeting-name" id="profileName">Mi negocio</strong></div>
         <div class="greeting-actions">
+          <button class="icon-button" type="button" id="homeEdit" title="Personalizar Inicio" aria-label="Personalizar Inicio" aria-pressed="false"><svg class="ig-icon" aria-hidden="true"><use href="#i-edit"/></svg></button>
           <button class="icon-button" type="button" data-go="settings" title="Ajustes" aria-label="Ajustes"><svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg></button>
           <button class="icon-button" type="button" id="homeRefresh" title="Volver a cargar" aria-label="Actualizar"><svg class="ig-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
-          <button class="icon-button" type="button" id="homeLogout" title="Cerrar la sesión" aria-label="Salir"><svg class="ig-icon" aria-hidden="true"><use href="#i-logout"/></svg></button>
         </div>
       </div>
-      <div class="banner" id="homeBanner" role="region" aria-roledescription="carrusel" aria-label="Novedades">
+      <div class="search-bar home-search" id="homeSearchWrap"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="homeSearch" type="search" placeholder="Buscar cliente" aria-label="Buscar cliente" autocomplete="off" /><div class="search-results" id="homeSearchResults" hidden></div></div>
+      <div class="edit-bar" id="homeEditBar" hidden><span><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-edit"/></svg>Arrastra un bloque o usa las flechas para ordenarlo</span><div><button class="text-button" type="button" id="homeEditReset">Restablecer</button><button class="primary-button" type="button" id="homeEditDone">Listo</button></div></div>
+      <div class="home-blocks" id="homeBlocks">
+      <div class="home-block" data-block="banner" data-label="Banner"><div class="banner" id="homeBanner" role="region" aria-roledescription="carrusel" aria-label="Novedades">
         <div class="banner-track" id="bannerTrack">
           <button class="banner-slide" type="button" data-go="customers"><img src="images/banner-1.jpg" alt="Salón de belleza" /><span class="banner-cap"><b>Tus clientes, en un solo lugar</b><small>Historial y contacto al instante</small></span></button>
           <button class="banner-slide" type="button" data-go="income"><img src="images/banner-2.jpg" alt="Atención y cobro en el mostrador" /><span class="banner-cap"><b>Cobra sin complicaciones</b><small>Pagos, saldos y ganancia del mes</small></span></button>
@@ -277,27 +278,40 @@
         </div>
         <div class="banner-dots" id="bannerDots"></div>
       </div>
-      <div class="quick-grid" role="group" aria-label="Acciones rápidas">
-        <button class="quick-tile quick-tile--main" type="button" data-go="expenses" data-focus="expenseDescription">
-          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-wallet"/></svg><span>Registrar gasto</span>
+      </div>
+      <div class="home-block" data-block="quick" data-label="Accesos rápidos"><div class="quick-grid" role="group" aria-label="Acciones rápidas">
+        <button class="quick-tile" type="button" data-go="expenses" data-focus="expenseDescription">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-wallet"/></svg><span class="quick-label"><strong>Registrar gasto</strong><small>Anota un egreso</small></span>
         </button>
-        <button class="quick-tile quick-tile--main" type="button" data-go="income">
-          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-trend"/></svg><span>Cobros</span>
+        <button class="quick-tile" type="button" data-go="income">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-trend"/></svg><span class="quick-label"><strong>Cobros</strong><small>Pagos y saldos</small></span>
         </button>
-        <button class="quick-tile quick-tile--main" type="button" data-go="calendar">
-          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-calendar"/></svg><span>Ver calendario</span>
+        <button class="quick-tile" type="button" data-go="calendar">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-calendar"/></svg><span class="quick-label"><strong>Ver calendario</strong><small>Tus citas</small></span>
         </button>
-        <button class="quick-tile quick-tile--main" type="button" data-go="customers">
-          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-users"/></svg><span>Clientes</span>
+        <button class="quick-tile" type="button" data-go="customers">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-users"/></svg><span class="quick-label"><strong>Clientes</strong><small>Tu directorio</small></span>
         </button>
         <button class="quick-tile" type="button" data-go="settings" data-settings-page="cerrados">
-          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-clock"/></svg><span>Días cerrados</span>
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-clock"/></svg><span class="quick-label"><strong>Días cerrados</strong><small>Cuándo no agendas</small></span>
         </button>
         <button class="quick-tile" type="button" data-go="invoices">
-          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-receipt"/></svg><span>Facturar</span><em class="tag">Pronto</em>
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-receipt"/></svg><span class="quick-label"><strong>Facturar</strong><small>Próximamente</small></span><em class="tag">Pronto</em>
         </button>
       </div>
-      <div class="home-bar">
+      </div>
+      <div class="home-block" data-block="unpaid" data-label="Pagos pendientes"><div class="content-card unpaid-card">
+        <div class="section-bar">
+          <h3 class="dashboard-section-title"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg>Pagos pendientes</h3>
+          <label class="select-chip"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-sliders"/></svg><select id="unpaidSort" aria-label="Ordenar pagos pendientes">
+            <option value="priority">Prioridad</option><option value="oldest">Más antiguos</option><option value="newest">Más recientes</option><option value="high">Mayor monto</option><option value="low">Menor monto</option>
+          </select></label>
+        </div>
+        <div id="unpaidCards"></div>
+        <div class="table-wrap" hidden><table class="dashboard-table"><thead><tr><th>Cliente</th><th>Servicio</th><th>Fecha</th><th>Pagado</th><th>Pendiente</th></tr></thead><tbody id="dashboardUnpaidBody"></tbody></table></div>
+      </div>
+      </div>
+      <div class="home-block" data-block="summary" data-label="Resumen del mes"><div class="home-bar">
         <h2 class="home-title"><svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg>Resumen del mes</h2>
         <form class="dashboard-filters" id="dashboardFilters">
           <label class="sr-only" for="dashboardMonth">Período</label><input id="dashboardMonth" type="month" required />
@@ -312,31 +326,19 @@
         <div class="dashboard-card" title="Servicios realizados o agendados"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><div class="summary-label">Servicios</div><div class="dashboard-value" id="dashboardServices">0</div></div></div>
         <div class="dashboard-card warning" title="Personas con pagos pendientes"><svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg><div><div class="summary-label">Con deuda</div><div class="dashboard-value" id="dashboardUnpaidPeople">0</div></div></div>
       </div>
-      <div class="dashboard-charts">
-        <details class="drop chart-card" open>
-          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg><span>Ingresos vs. gastos</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="drop-body"><div class="chart-canvas" id="dashboardPieChart"></div><div class="chart-legend chart-legend--rich" id="dashboardPieLegend"></div></div>
-        </details>
-        <details class="drop chart-card" open>
-          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg><span>Evolución diaria</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="drop-body"><div class="chart-canvas" id="dashboardLineChart"></div>
-            <div class="chart-legend"><span><i style="background:#2F7DF6"></i>Ingresos</span><span><i style="background:#F59E0B"></i>Gastos</span></div>
-            <p class="chart-caption" id="dashboardLineCaption"></p></div>
-        </details>
-        <details class="drop chart-card">
+      </div>
+      <div class="home-block" data-block="pie" data-label="Ingresos vs. gastos"><div class="content-card chart-card plain">
+        <h3 class="dashboard-section-title"><svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg>Ingresos vs. gastos</h3>
+        <div class="chart-canvas" id="dashboardPieChart"></div><div class="chart-legend chart-legend--rich" id="dashboardPieLegend"></div></div></div>
+      <div class="home-block" data-block="line" data-label="Evolución diaria"><div class="content-card chart-card plain">
+        <h3 class="dashboard-section-title"><svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg>Evolución diaria</h3>
+        <div class="chart-canvas" id="dashboardLineChart"></div>
+        <div class="chart-legend"><span><i style="background:#5B6770"></i>Ingresos</span><span><i style="background:#E0A458"></i>Gastos</span></div>
+        <p class="chart-caption" id="dashboardLineCaption"></p></div></div>
+      <div class="home-block" data-block="bar" data-label="Servicios más solicitados"><details class="drop chart-card">
           <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg><span>Servicios más solicitados</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
           <div class="drop-body"><div class="chart-canvas" id="dashboardBarChart"></div></div>
-        </details>
-      </div>
-      <div class="content-card unpaid-card">
-        <div class="section-bar">
-          <h3 class="dashboard-section-title"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg>Pagos pendientes</h3>
-          <label class="select-chip"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-sliders"/></svg><select id="unpaidSort" aria-label="Ordenar pagos pendientes">
-            <option value="priority">Prioridad</option><option value="oldest">Más antiguos</option><option value="newest">Más recientes</option><option value="high">Mayor monto</option><option value="low">Menor monto</option>
-          </select></label>
-        </div>
-        <div id="unpaidCards"></div>
-        <div class="table-wrap" hidden><table class="dashboard-table"><thead><tr><th>Cliente</th><th>Servicio</th><th>Fecha</th><th>Pagado</th><th>Pendiente</th></tr></thead><tbody id="dashboardUnpaidBody"></tbody></table></div>
+        </details></div>
       </div>
     </section>
 
@@ -471,6 +473,9 @@
           <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><strong>Configuración con WhatsApp</strong><span class="hub-desc">Conecta tu número de WhatsApp Business</span>
         </button>
         </div>
+        <button class="hub-tile hub-tile--logout" type="button" id="settingsLogout">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-logout"/></svg></span><strong>Cerrar sesión</strong><span class="hub-desc">Salir de este panel</span>
+        </button>
       </div>
       <form class="content-card settings-form" id="settingsForm" hidden>
         <div class="subpage-head">
@@ -575,8 +580,8 @@
       <div><label class="field-label" for="customerFirstName">Nombre</label><input class="wide-input" id="customerFirstName" name="first_name" type="text" minlength="2" maxlength="80" required /></div>
       <div><label class="field-label" for="customerLastName">Apellido</label><input class="wide-input" id="customerLastName" name="last_name" type="text" minlength="2" maxlength="80" required /></div>
       <div><label class="field-label" for="customerCedulaRuc">Cédula/RUC</label><input class="wide-input" id="customerCedulaRuc" name="cedula_ruc" type="text" maxlength="20" /></div>
-      <div><label class="field-label" for="customerAddress">Dirección</label><input class="wide-input" id="customerAddress" name="address" type="text" maxlength="300" /></div>
       <div><label class="field-label" for="customerPhone">Teléfono</label><input class="wide-input" id="customerPhone" name="phone" type="tel" maxlength="32" /></div>
+      <div class="full"><label class="field-label" for="customerAddress">Dirección</label><input class="wide-input" id="customerAddress" name="address" type="text" maxlength="300" /></div>
       <div class="settings-error" id="customerFormError" role="alert"></div>
       <div class="settings-actions"><button class="text-button" id="customerCancel" type="button">Cancelar</button><button class="primary-button" type="submit">Guardar cliente</button></div>
     </form>
@@ -1412,6 +1417,39 @@
     return end.toISOString();
   }
 
+  /* Calendario: Mes y Semana muestran solo cuántas citas hay por día; el detalle está en la vista Día */
+  function paintCalendarCounts() {
+    const calEl = document.getElementById('calendar');
+    if (!calendar || !calEl) return;
+    const counts = {};
+    for (const event of calendar.getEvents()) {
+      if (event.extendedProps.status === 'cancelled') continue;
+      const key = event.startStr.slice(0, 10);
+      counts[key] = (counts[key] || 0) + 1;
+    }
+    calEl.querySelectorAll('.day-count').forEach((node) => node.remove());
+    const label = (n) => `${n} ${n === 1 ? 'cita' : 'citas'}`;
+    calEl.querySelectorAll('.fc-daygrid-day[data-date]').forEach((cell) => {
+      const n = counts[cell.dataset.date];
+      if (!n) return;
+      const badge = document.createElement('span');
+      badge.className = 'day-count';
+      badge.innerHTML = '<b></b><small></small>';
+      badge.querySelector('b').textContent = String(n);
+      badge.querySelector('small').textContent = n === 1 ? 'cita' : 'citas';
+      cell.querySelector('.fc-daygrid-day-frame')?.append(badge);
+    });
+    calEl.querySelectorAll('.fc-list-day[data-date]').forEach((row) => {
+      const n = counts[row.dataset.date] || 0;
+      const target = row.querySelector('.fc-list-day-cushion');
+      if (!target) return;
+      const badge = document.createElement('span');
+      badge.className = 'day-count day-count--row';
+      badge.textContent = label(n);
+      target.append(badge);
+    });
+  }
+
   function mapAppointmentToEvent(a) {
     const patientName = a.customer_name || a.patient_name || 'Cliente';
     const serviceName = a.service_name || a.service || 'Servicio';
@@ -1662,7 +1700,7 @@
     document.getElementById('profileHello').textContent = `${hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches'},`;
   }
   document.getElementById('homeRefresh').addEventListener('click', () => refreshAppointments.click());
-  document.getElementById('homeLogout').addEventListener('click', () => mobileLogout.click());
+  document.getElementById('settingsLogout').addEventListener('click', () => mobileLogout.click());
   (function setupBanner() {
     const track = document.getElementById('bannerTrack');
     const dots = document.getElementById('bannerDots');
@@ -1676,6 +1714,142 @@
     function show(i) { index = (i + slides) % slides; track.style.transform = `translateX(-${index * 100}%)`; [...dots.children].forEach((d, n) => d.setAttribute('aria-current', String(n === index))); }
     function start() { window.clearInterval(timer); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => { if (document.visibilityState === 'visible') show(index + 1); }, 5000); }
     show(0); start();
+  })();
+
+
+  /* Buscadores con lupa: Inicio, Ingresos y Gastos (Clientes ya tenía el suyo) */
+  document.getElementById('expenseSearch').addEventListener('input', () => paintExpenses());
+  document.getElementById('incomeSearch').addEventListener('input', (event) => {
+    const field = document.getElementById('incomeCustomer');
+    field.value = event.target.value;
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  const homeSearch = document.getElementById('homeSearch');
+  const homeSearchResults = document.getElementById('homeSearchResults');
+  homeSearch.addEventListener('input', async () => {
+    const query = homeSearch.value.trim().toLocaleLowerCase('es');
+    homeSearchResults.replaceChildren();
+    if (!query) { homeSearchResults.hidden = true; return; }
+    if (!currentCustomers.length) { try { await loadCustomers(); } catch { /* sin clientes */ } }
+    const found = currentCustomers.filter((c) => [c.full_name, c.phone, c.telegram_username].filter(Boolean).join(' ').toLocaleLowerCase('es').includes(query)).slice(0, 5);
+    if (!found.length) {
+      const empty = document.createElement('div'); empty.className = 'search-empty'; empty.textContent = 'No encontré clientes con ese nombre.'; homeSearchResults.append(empty);
+    }
+    for (const customer of found) {
+      const item = document.createElement('button'); item.type = 'button'; item.className = 'search-item'; item.dataset.customerId = customer.id;
+      item.innerHTML = `<span class="customer-avatar"></span><span class="search-item-copy"><strong></strong><small></small></span>${ICON('chevron-right', 'ig-icon--sm')}`;
+      item.querySelector('.customer-avatar').textContent = customer.full_name.split(/\s+/).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+      item.querySelector('strong').textContent = customer.full_name;
+      item.querySelector('small').textContent = `${customer.appointment_count} servicio${Number(customer.appointment_count) === 1 ? '' : 's'}`;
+      homeSearchResults.append(item);
+    }
+    homeSearchResults.hidden = false;
+  });
+  homeSearchResults.addEventListener('click', (event) => {
+    const item = event.target.closest('[data-customer-id]'); if (!item) return;
+    homeSearchResults.hidden = true; homeSearch.value = '';
+    showCustomer(Number(item.dataset.customerId)).catch((error) => { refreshStatus.textContent = error.message; });
+  });
+  document.addEventListener('click', (event) => { if (!event.target.closest('#homeSearchWrap')) homeSearchResults.hidden = true; });
+
+  /* Semana: tocar un día abre ese día */
+  document.getElementById('calendar').addEventListener('click', (event) => {
+    const row = event.target.closest('.fc-list-day[data-date]');
+    if (row && calendar && calendar.view.type === 'listWeek') calendar.changeView('listDay', row.dataset.date);
+  });
+
+  /* Inicio personalizable: edita, arrastra (o mantén pulsado) y ordena los bloques; lo demás se difumina */
+  const homeBlocks = document.getElementById('homeBlocks');
+  const HOME_KEY = 'iguanaHomeOrder';
+  const HOME_DEFAULT = [...homeBlocks.children].map((el) => el.dataset.block);
+  function saveHomeOrder() { try { localStorage.setItem(HOME_KEY, JSON.stringify([...homeBlocks.children].map((el) => el.dataset.block))); } catch { /* sin almacenamiento */ } }
+  function applyHomeOrder(order) { for (const id of order) { const el = homeBlocks.querySelector(`[data-block="${id}"]`); if (el) homeBlocks.append(el); } }
+  try { const saved = JSON.parse(localStorage.getItem(HOME_KEY) || 'null'); if (Array.isArray(saved)) applyHomeOrder(saved); } catch { /* orden por defecto */ }
+  for (const block of homeBlocks.children) {
+    const tools = document.createElement('div');
+    tools.className = 'block-tools';
+    tools.innerHTML = `<button type="button" class="block-grip" aria-label="Mover bloque">${ICON('more', 'ig-icon--sm')}</button><span class="block-name"></span><button type="button" class="block-up" aria-label="Subir">${ICON('up', 'ig-icon--sm')}</button><button type="button" class="block-down" aria-label="Bajar">${ICON('down', 'ig-icon--sm')}</button>`;
+    tools.querySelector('.block-name').textContent = block.dataset.label;
+    block.prepend(tools);
+  }
+  const homeEdit = document.getElementById('homeEdit');
+  const homeEditBar = document.getElementById('homeEditBar');
+  function setHomeEditing(on) {
+    document.body.classList.toggle('home-editing', on);
+    homeEditBar.hidden = !on;
+    homeEdit.setAttribute('aria-pressed', String(on));
+  }
+  homeEdit.addEventListener('click', () => setHomeEditing(!document.body.classList.contains('home-editing')));
+  document.getElementById('homeEditDone').addEventListener('click', () => setHomeEditing(false));
+  document.getElementById('homeEditReset').addEventListener('click', () => { applyHomeOrder(HOME_DEFAULT); saveHomeOrder(); });
+  homeBlocks.addEventListener('click', (event) => {
+    const block = event.target.closest('.home-block'); if (!block) return;
+    if (event.target.closest('.block-up') && block.previousElementSibling) block.previousElementSibling.before(block);
+    if (event.target.closest('.block-down') && block.nextElementSibling) block.nextElementSibling.after(block);
+    if (event.target.closest('.block-up, .block-down')) { saveHomeOrder(); block.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  });
+  homeBlocks.addEventListener('contextmenu', (event) => { if (event.target.closest('.home-block')) event.preventDefault(); });
+
+  /* Arrastre: pulsación larga en cualquier bloque (o el asa en modo edición) */
+  (function setupHomeDrag() {
+    let timer = null; let drag = null; let pending = null;
+    const blockTop = (el) => { el.style.transform = 'none'; return el.getBoundingClientRect().top; };
+    function begin(block, pointerY) {
+      const top = block.getBoundingClientRect().top;
+      drag = { block, grab: pointerY - top, y: pointerY };
+      homeBlocks.classList.add('home-dragging');
+      block.classList.add('is-dragging');
+      if (navigator.vibrate) navigator.vibrate(15);
+      document.addEventListener('touchmove', stopScroll, { passive: false });
+    }
+    function stopScroll(event) { if (drag) event.preventDefault(); }
+    function move(pointerY) {
+      if (!drag) return;
+      drag.y = pointerY;
+      const { block } = drag;
+      const natural = blockTop(block);
+      const siblings = [...homeBlocks.children].filter((el) => el !== block);
+      for (const other of siblings) {
+        const rect = other.getBoundingClientRect();
+        const mid = rect.top + rect.height / 2;
+        const draggedMid = pointerY - drag.grab + block.offsetHeight / 2;
+        if (other.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING && draggedMid > mid) { other.after(block); }
+        else if (other.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_PRECEDING && draggedMid < mid) { other.before(block); }
+      }
+      const base = blockTop(block);
+      block.style.transform = `translateY(${pointerY - drag.grab - base}px)`;
+      void natural;
+      if (pointerY < 90) window.scrollBy(0, -14); else if (pointerY > window.innerHeight - 90) window.scrollBy(0, 14);
+    }
+    function end() {
+      window.clearTimeout(timer); timer = null; pending = null;
+      if (!drag) return;
+      drag.block.style.transform = '';
+      drag.block.classList.remove('is-dragging');
+      homeBlocks.classList.remove('home-dragging');
+      document.removeEventListener('touchmove', stopScroll);
+      drag = null;
+      saveHomeOrder();
+      homeBlocks.dataset.justDragged = '1';
+      window.setTimeout(() => { delete homeBlocks.dataset.justDragged; }, 80);
+    }
+    homeBlocks.addEventListener('pointerdown', (event) => {
+      const block = event.target.closest('.home-block');
+      if (!block || event.button > 0) return;
+      if (event.target.closest('.block-grip')) { event.preventDefault(); begin(block, event.clientY); return; }
+      if (event.target.closest('input, select, textarea, .block-up, .block-down')) return;
+      pending = { x: event.clientX, y: event.clientY };
+      timer = window.setTimeout(() => { timer = null; begin(block, pending.y); }, 480);
+    });
+    window.addEventListener('pointermove', (event) => {
+      if (drag) { event.preventDefault(); move(event.clientY); return; }
+      if (pending) { pending.lastX = event.clientX; pending.lastY = event.clientY; if (Math.hypot(event.clientX - pending.x, event.clientY - pending.y) > 8) { window.clearTimeout(timer); timer = null; pending = null; } else { pending.y = event.clientY; } }
+    }, { passive: false });
+    window.addEventListener('pointerup', end);
+    window.addEventListener('pointercancel', end);
+    window.addEventListener('blur', end);
+    // Un arrastre largo no debe abrir el acceso que está debajo del dedo
+    homeBlocks.addEventListener('click', (event) => { if (homeBlocks.dataset.justDragged) { event.stopPropagation(); event.preventDefault(); } }, true);
   })();
 
   /* Botón "Volver" del encabezado: reemplaza al nombre de la pantalla */
@@ -1736,7 +1910,9 @@
   expenseCategoryFilter.addEventListener('change', () => paintExpenses());
   function paintExpenses() {
     const category = expenseCategoryFilter.value;
-    expenseList.set(category ? currentExpenses.filter((item) => item.category === category) : currentExpenses);
+    const query = (document.getElementById('expenseSearch')?.value || '').trim().toLocaleLowerCase('es');
+    expenseList.set(currentExpenses.filter((item) => (!category || item.category === category)
+      && (!query || [item.description, item.supplier, item.category, item.notes].filter(Boolean).join(' ').toLocaleLowerCase('es').includes(query))));
   }
 
   function renderCustomers(customers) {
@@ -2049,8 +2225,8 @@
     return svg;
   }
 
-  const C_INCOME = '#2F7DF6';
-  const C_EXPENSE = '#F59E0B';
+  const C_INCOME = '#5B6770';
+  const C_EXPENSE = '#E0A458';
 
   function renderPieChart(summary) {
     dashboardPieChart.replaceChildren();
@@ -2822,6 +2998,9 @@
         minute: '2-digit',
         meridiem: 'short',
       },
+      eventsSet: () => paintCalendarCounts(),
+      datesSet: () => window.setTimeout(paintCalendarCounts, 0),
+      dateClick: (info) => { calendar.changeView('listDay', info.dateStr); },
       eventDidMount: function (info) {
         if (!info.view.type.startsWith('list')) return;
         const target = info.el.querySelector('.fc-list-event-title');
