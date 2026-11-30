@@ -1309,3 +1309,24 @@ body[data-view="dashboard"] { --header-h: 0px; }
 .fc .fc-list-event:hover { background: transparent !important; }
 .day-count--row { flex: none; white-space: nowrap; }
 .fc .fc-list-day-cushion a { white-space: nowrap; }
+
+/* Primeros pasos y Tutoriales */
+.tour-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 12px; border-radius: 16px; background: var(--ig-green-100); }
+.tour-icon:empty { display: none; }
+.tour-icon .ig-icon { width: 24px; height: 24px; }
+.tour-card { border-radius: 24px; }
+@media (max-width: 800px) {
+  .tour-card[data-position="top"] { top: max(12px, env(safe-area-inset-top)) !important; bottom: auto !important; }
+}
+.tuto-hero { display: flex; align-items: center; gap: 14px; width: 100%; margin-bottom: 14px; padding: 14px; border: 1px solid #E6E6E6; border-radius: 22px; background: #fff; box-shadow: var(--shadow-soft); text-align: left; cursor: pointer; }
+.tuto-hero .hub-icon { margin: 0; flex: none; background: var(--ig-green-400); }
+.tuto-hero .hub-icon .ig-icon { --ic: var(--ig-green-900); }
+.tuto-hero-copy { display: grid; flex: 1; min-width: 0; }
+.tuto-hero-copy strong { font-size: 16px; font-weight: 800; }
+.tuto-hero-copy small { color: var(--ig-gray-500); font-size: 13px; }
+.tuto-list { display: grid; gap: 10px; }
+.tuto { margin: 0; }
+.tuto-steps { display: grid; gap: 10px; margin: 6px 0 14px; padding: 0; list-style: none; counter-reset: paso; }
+.tuto-steps li { position: relative; padding-left: 38px; font-size: 14px; line-height: 1.5; color: var(--ig-gray-700); counter-increment: paso; }
+.tuto-steps li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ig-green-100); color: var(--ig-green-800); font-weight: 800; font-size: 13px; }
+.tuto-steps b { color: var(--ig-gray-900); }

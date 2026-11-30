@@ -22,7 +22,7 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 | `index.html?demo=acceso` | Pantalla de entrar / registrar negocio |
 | `index.html?demo=moderador` | Vista del super administrador (Moderador) |
 | `index.html?demo=password` | Cambio de contraseña obligatorio |
-| `index.html?demo=tour` | Tour de "Primeros pasos" |
+| `index.html?demo=tour` | Onboarding de 5 pasos (Inicio, accesos rápidos, Calendario, Dinero, Ajustes) |
 
 ## Navegación
 
@@ -74,3 +74,8 @@ Botón del lápiz en el saludo: aparecen asas y flechas en cada bloque para orde
 ## Calendario
 
 Mes y Semana muestran solo **cuántas citas** tiene cada día; al tocar un día se abre la vista Día con el detalle de cada cita.
+
+## Onboarding y tutoriales
+
+- **Primeros pasos**: 5 pasos con lo esencial; se puede omitir y repetir.
+- **Ajustes → Tutoriales**: guía de primeros pasos y tutoriales paso a paso (registrar un gasto, cobros, calendario, clientes, personalizar el Inicio, IA y WhatsApp, días cerrados), cada uno con un botón para ir a esa pantalla.

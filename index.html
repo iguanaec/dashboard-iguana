@@ -445,6 +445,42 @@
         </div>
       </div>
     </section>
+    <section class="app-view" id="tutorialsView" data-view-panel="tutorials" hidden>
+      <div class="view-header"><div><h2>Tutoriales</h2><p>Aprende a usar la app paso a paso.</p></div></div>
+      <button class="tuto-hero" type="button" id="replayTour">
+        <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="tuto-hero-copy"><strong>Guía de primeros pasos</strong><small>Un recorrido de 5 pasos por lo más importante</small></span><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </button>
+      <div class="tuto-list">
+        <details class="drop tuto" open>
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Registrar un gasto</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><ol class="tuto-steps"><li>Toca <b>Registrar gasto</b> en Inicio.</li><li>Abre <b>Registrar un gasto</b>, completa fecha, descripción, monto, categoría y método de pago.</li><li>Toca <b>Guardar gasto</b>: aparece en la lista, que puedes buscar y filtrar por categoría.</li></ol><button class="text-button" type="button" data-go="expenses">Ir a Gastos<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+        </details>
+        <details class="drop tuto">
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg><span>Revisar cobros y pagos pendientes</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><ol class="tuto-steps"><li>En <b>Dinero → Ingresos</b> ves el valor de las citas, lo pagado y lo que falta.</li><li>Filtra con los chips <b>Pagado, Parcial o Sin pagar</b> y busca a un cliente con la lupa.</li><li>Toca una tarjeta para ver todo el detalle. En Inicio, <b>Pagos pendientes</b> se ordena por prioridad o antigüedad.</li></ol><button class="text-button" type="button" data-go="income">Ir a Ingresos<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+        </details>
+        <details class="drop tuto">
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Usar el calendario</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><ol class="tuto-steps"><li><b>Mes</b> y <b>Semana</b> muestran cuántas citas hay cada día.</li><li>Toca un día para abrir la vista <b>Día</b> con todas las citas.</li><li>Toca una cita para ver sus datos, registrar un pago o reprogramarla.</li></ol><button class="text-button" type="button" data-go="calendar">Abrir calendario<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+        </details>
+        <details class="drop tuto">
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg><span>Buscar y ver un cliente</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><ol class="tuto-steps"><li>Usa la lupa en Inicio o entra a <b>Clientes</b>.</li><li>Toca un cliente para ver su ficha completa y su historial de servicios.</li><li>Desde ahí puedes editarlo o eliminarlo.</li></ol><button class="text-button" type="button" data-go="customers">Ir a Clientes<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+        </details>
+        <details class="drop tuto">
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Personalizar tu Inicio</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><ol class="tuto-steps"><li>Mantén pulsado un bloque (Pagos pendientes, Resumen, gráficos) por casi medio segundo.</li><li>Arrástralo a su nuevo lugar: el menú de la izquierda te muestra dónde queda.</li><li>Si quieres volver al orden original, usa <b>Restablecer orden</b> al final de Inicio.</li></ol><button class="text-button" type="button" data-go="dashboard">Ir al Inicio<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+        </details>
+        <details class="drop tuto">
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-bot"/></svg><span>Configurar la IA y WhatsApp</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><ol class="tuto-steps"><li>En <b>Ajustes</b> abre <b>Configuración de IA</b> y elige cómo atiende tu asistente.</li><li>Define su personalidad y sube documentos para que conozca tu negocio.</li><li>En <b>Configuración con WhatsApp</b> conecta tu número de WhatsApp Business.</li></ol><button class="text-button" type="button" data-go="ai-settings">Configurar IA<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+        </details>
+        <details class="drop tuto">
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Cerrar días y fijar horarios</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><ol class="tuto-steps"><li>En Ajustes entra a <b>Horario de atención</b> para definir días y horas.</li><li>En <b>Días cerrados</b> marca las fechas en que no agendas (también desde el atajo de Inicio).</li><li>Guarda los cambios al terminar.</li></ol><button class="text-button" type="button" data-go="settings" data-settings-page="cerrados">Ir a Ajustes<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+        </details>
+      </div>
+    </section>
     <section class="app-view" id="settingsView" data-view-panel="settings" hidden>
       <div id="settingsHub">
         <div class="view-header"><div><h2>Ajustes</h2><p>Elige qué quieres configurar.</p></div></div>
@@ -469,6 +505,9 @@
         </button>
         <button class="hub-tile" type="button" data-go="whatsapp-settings">
           <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><strong>Configuración con WhatsApp</strong><span class="hub-desc">Conecta tu número de WhatsApp Business</span>
+        </button>
+        <button class="hub-tile" type="button" data-go="tutorials">
+          <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-info"/></svg></span><strong>Tutoriales</strong><span class="hub-desc">Aprende a usar la app paso a paso</span>
         </button>
         </div>
         <button class="hub-tile hub-tile--logout" type="button" id="settingsLogout">
@@ -680,6 +719,7 @@
 <div class="tour-layer" id="firstStepsTour" hidden>
   <div class="tour-backdrop" aria-hidden="true"></div>
   <section class="tour-card" id="firstStepsCard" role="dialog" aria-modal="true" aria-labelledby="firstStepsTitle">
+    <div class="tour-icon" id="firstStepsIcon" aria-hidden="true"></div>
     <h2 id="firstStepsTitle"></h2>
     <p id="firstStepsText"></p>
     <div class="tour-actions"><span class="tour-progress" id="firstStepsProgress"></span><button class="text-button" id="firstStepsSkip" type="button">Omitir</button><button class="primary-button" id="firstStepsNext" type="button"></button></div>
@@ -800,7 +840,7 @@
   const customerFormTitle = document.getElementById('customerFormTitle');
 
   const dayLabels = ['Domingo', 'Lunes', 'Martes', 'Miercoles', 'Jueves', 'Viernes', 'Sabado'];
-  const viewTitles = { invoices: 'Facturar', expenses: 'Gastos', income: 'Ingresos', calendar: 'Calendario', dashboard: 'Inicio', customers: 'Clientes', settings: 'Ajustes', 'ai-settings': 'Configuración de IA', 'whatsapp-settings': 'Configuración con WhatsApp', moderator: 'Moderador' };
+  const viewTitles = { invoices: 'Facturar', expenses: 'Gastos', income: 'Ingresos', calendar: 'Calendario', dashboard: 'Inicio', customers: 'Clientes', settings: 'Ajustes', tutorials: 'Tutoriales', 'ai-settings': 'Configuración de IA', 'whatsapp-settings': 'Configuración con WhatsApp', moderator: 'Moderador' };
   const settingsPageTitles = { negocio: 'Datos del negocio', reservas: 'Reservas', horario: 'Horario de atención', cerrados: 'Días cerrados', servicios: 'Servicios' };
   let currentSettings = null;
   let currentServices = [];
@@ -950,19 +990,13 @@
     moderatorFirstStepsEnabled.checked = data.firstStepsEnabled === true;
   }
 
-  const mobileFirstSteps = window.matchMedia('(max-width: 640px)').matches;
+  /* Primeros pasos: solo lo más importante, en 5 pasos */
   const firstSteps = [
-    { title: '¡Bienvenido!', text: 'Esta es la página principal. Aquí ves el resumen de tu negocio y accesos rápidos para registrar gastos, revisar cobros y abrir el calendario.', button: 'Comenzar' },
-    { title: 'Ajustes', text: 'Aquí configuras tu negocio, tus horarios, los servicios, tu asistente de IA y WhatsApp.', target: () => document.querySelector('.nav-item[data-view="settings"]'), clickView: 'settings', button: 'Haz clic en Ajustes' },
-    { title: 'Configuración de IA', text: 'Haz clic aquí para conocer cómo puedes configurar el comportamiento de tu asistente.', target: () => document.querySelector('.hub-tile[data-go="ai-settings"]'), clickView: 'ai-settings', button: 'Haz clic en Configuración de IA' },
-    ...(mobileFirstSteps ? [
-      { title: 'Rol del asistente', text: 'La IA tiene dos modos: en uno atenderá a tus clientes y en el otro funcionará como asistente del dueño con más funciones como registro de gastos e ingresos.', target: () => document.getElementById('aiRoleSection'), button: 'Siguiente' },
-      { title: 'Personalidad del bot', text: 'Aquí puedes definir el tono de conversación y la información que compartirá tu asistente.', target: () => document.getElementById('aiPersonalityHeading'), button: 'Siguiente' },
-    ] : [
-      { title: 'Elige cómo trabaja tu IA', text: 'En modo cliente, la IA se comporta como la ve tu cliente al agendar citas por WhatsApp. En modo dueño también puede agendar citas, registrar gastos e ingresos.', target: () => aiModeForm, button: 'Siguiente' },
-    ]),
-    { title: 'Dinero', text: 'Haz clic en Dinero para ver dónde puedes registrar y consultar los gastos y los cobros de tu negocio.', target: () => document.querySelector('.nav-item[data-view="income"]'), clickView: 'expenses', resetScroll: true, button: 'Haz clic en Dinero' },
-    { title: 'Control de gastos', text: 'Aquí encontrarás todos los gastos registrados y podrás agregar nuevos egresos. ¡Terminaste tus primeros pasos!', button: 'Finalizar' },
+    { icon: 'home', title: '¡Bienvenido!', text: 'Este es tu Inicio: aquí ves cómo va el mes y llegas rápido a lo que más usas. Te mostramos lo esencial en 5 pasos.', button: 'Comenzar' },
+    { icon: 'plus', title: 'Accesos rápidos', text: 'Registra un gasto, revisa cobros, abre el calendario o tus clientes con un toque. Debajo tienes un buscador para encontrar a un cliente al instante.', target: () => document.querySelector('.quick-grid'), mobilePosition: 'bottom', button: 'Siguiente' },
+    { icon: 'calendar', title: 'Calendario', text: 'Mira tus citas por mes, semana o día. En Mes y Semana ves cuántas citas hay cada día; toca un día para ver el detalle.', target: () => document.querySelector('.nav-item[data-view="calendar"]'), mobilePosition: 'top', button: 'Siguiente' },
+    { icon: 'wallet', title: 'Dinero', text: 'En Dinero registras gastos y consultas los ingresos y lo que te deben. Usa los filtros y la lupa para encontrar cualquier movimiento.', target: () => document.querySelector('.nav-item[data-view="income"]'), mobilePosition: 'top', button: 'Siguiente' },
+    { icon: 'cog', title: 'Ajustes y ayuda', text: 'Desde Ajustes configuras tu negocio, la IA y WhatsApp. Ahí también encuentras Tutoriales, paso a paso, para cuando los necesites.', target: () => document.querySelector('.greeting-actions [data-go="settings"]'), mobilePosition: 'bottom', button: 'Finalizar' },
   ];
 
   function clearFirstStepsTarget() {
@@ -1006,10 +1040,12 @@
 
   function showFirstSteps(index) {
     clearFirstStepsTarget();
+    if (index === 0 && activeView !== 'dashboard') switchView('dashboard');
     if (index >= firstSteps.length) return finishFirstSteps();
     firstStepsIndex = index;
     const step = firstSteps[index];
     firstStepsTitle.textContent = step.title;
+    document.getElementById('firstStepsIcon').innerHTML = step.icon ? ICON(step.icon) : '';
     firstStepsText.textContent = step.text;
     firstStepsProgress.textContent = `${index + 1} de ${firstSteps.length}`;
     firstStepsNext.textContent = step.button;
@@ -1018,7 +1054,7 @@
     firstStepsTarget = step.target?.() || null;
     if (firstStepsTarget) {
       firstStepsTarget.classList.add('tour-target');
-      firstStepsTarget.scrollIntoView({ block: 'nearest' });
+      firstStepsTarget.scrollIntoView({ block: 'center' });
     }
     if (step.clickView && firstStepsTarget) {
       firstStepsTarget.classList.add('tour-clickable');
@@ -1848,9 +1884,10 @@
   function backTarget() {
     if (activeView === 'dashboard') return null;
     if (activeView === 'settings' && settingsPage) return 'settings-hub';
-    if (activeView === 'ai-settings' || activeView === 'whatsapp-settings') return 'settings';
+    if (activeView === 'ai-settings' || activeView === 'whatsapp-settings' || activeView === 'tutorials') return 'settings';
     return 'dashboard';
   }
+  document.getElementById('replayTour').addEventListener('click', async () => { await switchView('dashboard'); showFirstSteps(0); });
   function updateBack() { navBack.hidden = !backTarget(); }
   navBack.addEventListener('click', async () => {
     const target = backTarget();
