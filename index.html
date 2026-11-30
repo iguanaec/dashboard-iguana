@@ -204,7 +204,7 @@
         </form>
         </div>
       </details>
-      <div class="search-bar"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="expenseSearch" type="search" placeholder="Buscar gasto o proveedor" aria-label="Buscar gasto" autocomplete="off" /></div>
+      <div class="search-bar"><input id="expenseSearch" type="search" placeholder="Buscar gasto o proveedor" aria-label="Buscar gasto" autocomplete="off" /><button class="search-go" type="button" aria-label="Buscar"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg></button></div>
       <div class="list-bar"><label class="select-chip"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-sliders"/></svg><select id="expenseCategoryFilter" aria-label="Filtrar gastos por categoría"><option value="">Todas las categorías</option></select></label></div>
       <div id="expenseCards"></div>
       <div class="table-wrap" hidden>
@@ -226,7 +226,7 @@
         <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg><div><span class="stat-label">Por cobrar</span><b class="stat-value" id="incomeOutstanding">$0,00</b></div></div>
         <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><span class="stat-label">Citas</span><b class="stat-value" id="incomeCount">0</b></div></div>
       </div>
-      <div class="search-bar"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="incomeSearch" type="search" placeholder="Buscar cliente" aria-label="Buscar cliente" autocomplete="off" /></div>
+      <div class="search-bar"><input id="incomeSearch" type="search" placeholder="Buscar cliente" aria-label="Buscar cliente" autocomplete="off" /><button class="search-go" type="button" aria-label="Buscar"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg></button></div>
       <div class="chips" id="incomeChips" role="group" aria-label="Estado de pago">
         <button class="chip" type="button" data-status="">Todos</button>
         <button class="chip" type="button" data-status="paid">Pagado</button>
@@ -267,7 +267,6 @@
           <button class="icon-button" type="button" id="homeRefresh" title="Volver a cargar" aria-label="Actualizar"><svg class="ig-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
         </div>
       </div>
-      <div class="search-bar home-search" id="homeSearchWrap"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="homeSearch" type="search" placeholder="Buscar cliente" aria-label="Buscar cliente" autocomplete="off" /><div class="search-results" id="homeSearchResults" hidden></div></div>
       <div class="edit-bar" id="homeEditBar" hidden><span><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-edit"/></svg>Arrastra un bloque o usa las flechas para ordenarlo</span><div><button class="text-button" type="button" id="homeEditReset">Restablecer</button><button class="primary-button" type="button" id="homeEditDone">Listo</button></div></div>
       <div class="home-blocks" id="homeBlocks">
       <div class="home-block" data-block="banner" data-label="Banner"><div class="banner" id="homeBanner" role="region" aria-roledescription="carrusel" aria-label="Novedades">
@@ -299,6 +298,7 @@
           <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-receipt"/></svg><span class="quick-label"><strong>Facturar</strong><small>Próximamente</small></span><em class="tag">Pronto</em>
         </button>
       </div>
+        <div class="search-bar home-search" id="homeSearchWrap"><input id="homeSearch" type="search" placeholder="Buscar cliente" aria-label="Buscar cliente" autocomplete="off" /><button class="search-go" type="button" aria-label="Buscar"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg></button><div class="search-results" id="homeSearchResults" hidden></div></div>
       </div>
       <div class="home-block" data-block="unpaid" data-label="Pagos pendientes"><div class="content-card unpaid-card">
         <div class="section-bar">
@@ -1718,6 +1718,11 @@
 
 
   /* Buscadores con lupa: Inicio, Ingresos y Gastos (Clientes ya tenía el suyo) */
+  document.querySelectorAll('.search-go').forEach((button) => button.addEventListener('click', () => {
+    const field = button.parentElement.querySelector('input');
+    field.focus();
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+  }));
   document.getElementById('expenseSearch').addEventListener('input', () => paintExpenses());
   document.getElementById('incomeSearch').addEventListener('input', (event) => {
     const field = document.getElementById('incomeCustomer');

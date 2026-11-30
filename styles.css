@@ -1183,3 +1183,50 @@ body[data-view="dashboard"] { --header-h: 0px; }
 .fc .fc-button-group > .fc-button:first-child { border-radius: 12px 0 0 12px; }
 .fc .fc-button-group > .fc-button:last-child { border-radius: 0 12px 12px 0; }
 .fc .fc-button-group { background: transparent; }
+
+/* Retoque v4.1: banner más bajo y esquinas más suaves */
+:root { --ig-radius-pill: 16px; }
+.banner-slide, .banner-slide { aspect-ratio: 12 / 5; }
+.banner { border-radius: 22px; }
+.banner-cap { bottom: 28px; }
+.banner-cap b { font-size: 17px; }
+.content-card, #calendar-card, .unpaid-card, .chart-card, .chart-card.plain { border-radius: 22px; }
+.quick-tile, .hub-tile, .stat, .dashboard-card, .ccard, .drop, .clist-empty, .customer-item, .search-bar, .edit-bar, .search-results { border-radius: 18px; }
+.drop > summary, .ccard > summary { border-radius: 18px; }
+.back-nav, .text-button, .more-btn, .chip, .select-chip, .primary-button, .danger-button, .delete-expense, .nav-item, .icon-button, .greeting-actions .icon-button, .money-tabs .segmented-btn { border-radius: 14px; }
+.money-tabs { border-radius: 18px; }
+.fc .fc-button-primary { border-radius: 14px; }
+.fc .fc-button-group > .fc-button:first-child { border-radius: 14px 0 0 14px; }
+.fc .fc-button-group > .fc-button:last-child { border-radius: 0 14px 14px 0; }
+.fc .fc-list-day-cushion { border-radius: 14px; }
+.day-count { border-radius: 12px; }
+.ccard-ico, .dashboard-card > .ig-icon, .stat > .ig-icon, .quick-tile .ig-icon, .hub-icon { border-radius: 14px; }
+.form-field input, .form-field select, .form-field textarea, .wide-input { border-radius: 14px; }
+@media (max-width: 800px) { .banner-slide { aspect-ratio: 12 / 5; } }
+
+/* v5 · esquinas más suaves, banner más bajo, buscador con bolita */
+:root { --ig-radius-pill: 20px; }
+.content-card, #calendar-card, .unpaid-card, .chart-card, .drop, .stat, .dashboard-card, .ccard, .quick-tile, .hub-tile, .customer-item, .banner, .edit-bar, .clist-empty { border-radius: 22px; }
+.drop > summary, .ccard > summary { border-radius: 22px; }
+.ccard-body { border-radius: 0 0 22px 22px; }
+.back-nav, .text-button, .more-btn, .chip, .select-chip, .primary-button, .danger-button, .delete-expense, .nav-item, .icon-button, .greeting-actions .icon-button, .fc .fc-button-primary { border-radius: 16px; }
+.fc .fc-button-group > .fc-button:first-child { border-radius: 16px 0 0 16px; }
+.fc .fc-button-group > .fc-button:last-child { border-radius: 0 16px 16px 0; }
+.money-tabs { border-radius: 18px; }
+.money-tabs .segmented-btn { border-radius: 14px; }
+.ccard-ico, .quick-tile .ig-icon, .hub-icon, .dashboard-card > .ig-icon, .stat > .ig-icon { border-radius: 16px; }
+.day-count, .fc .fc-daygrid-day-frame { border-radius: 16px; }
+.fc .fc-list-day-cushion { border-radius: 16px; }
+.form-field input, .form-field select, .form-field textarea, .wide-input { border-radius: 16px; }
+.banner-slide { aspect-ratio: 20 / 9; }
+.banner-cap { bottom: 28px; }
+.banner-cap b { font-size: 17px; }
+.search-bar { gap: 8px; min-height: 52px; padding: 4px 4px 4px 18px; border-radius: 999px; background: #fff; }
+.search-go { display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0; border: 1px solid var(--btn-bd); border-radius: 50%; background: var(--btn-bg); cursor: pointer; transition: background var(--ig-dur-fast) var(--ease), transform var(--ig-dur-fast) var(--ease); }
+.search-go:hover { background: var(--ig-green-400); border-color: var(--ig-green-500); }
+.search-go:active { transform: scale(.92); }
+.search-go .ig-icon { --ic: var(--ig-gray-700); }
+.search-go:hover .ig-icon { --ic: var(--ig-green-900); }
+.home-search { margin: 14px 0 0; }
+.search-results { border-radius: 20px; }
+.search-bar input::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }
