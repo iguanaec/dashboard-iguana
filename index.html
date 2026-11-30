@@ -64,16 +64,15 @@
 </div>
 
 <header>
+  <button class="back-nav" id="navBack" type="button" aria-label="Volver" title="Volver" hidden><svg class="ig-icon" aria-hidden="true"><use href="#i-back"/></svg><span>Volver</span></button>
   <img class="brand-logo" src="images/logo-iguana.webp" alt="Iguana" width="86" height="30" /><img class="brand-mark" src="images/apple-touch-icon.png" alt="Iguana" width="36" height="36" />
-  <h1 id="pageTitle">Inicio</h1>
+  <h1 id="pageTitle" class="sr-only">Inicio</h1>
   <div class="header-spacer"></div>
   <span class="header-status" id="refreshStatus" aria-live="polite"></span>
-  <button class="text-button" id="refreshAppointments" type="button" title="Volver a cargar las citas">Actualizar</button>
-  <button class="text-button" id="mobileLogout" type="button" title="Cerrar la sesión">Salir</button>
-  <button class="text-button" id="adminSession" type="button" title="Cerrar la sesión">Sesión</button>
-  <button class="icon-button" id="settingsOpen" aria-label="Ajustes" title="Ajustes" hidden>
-    <svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg>
-  </button>
+  <button class="icon-button" id="refreshAppointments" type="button" title="Volver a cargar" aria-label="Actualizar"><svg class="ig-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+  <button class="icon-button" id="mobileLogout" type="button" title="Cerrar la sesión" aria-label="Salir"><svg class="ig-icon" aria-hidden="true"><use href="#i-logout"/></svg></button>
+  <button class="text-button sr-only" id="adminSession" type="button" title="Cerrar la sesión">Sesión</button>
+  <button class="icon-button" id="settingsOpen" aria-label="Ajustes" title="Ajustes" hidden><svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg></button>
 </header>
 
 <div class="app-shell">
@@ -129,36 +128,18 @@
 
     <section class="app-view" id="expensesView" data-view-panel="expenses" hidden>
       <div class="segmented money-tabs" role="tablist" aria-label="Dinero">
-        <button class="segmented-btn" type="button" role="tab" data-go="income">Ingresos</button>
-        <button class="segmented-btn" type="button" role="tab" data-go="expenses">Gastos</button>
+        <button class="segmented-btn" type="button" role="tab" data-go="income"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-trend"/></svg>Ingresos</button>
+        <button class="segmented-btn" type="button" role="tab" data-go="expenses"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-wallet"/></svg>Gastos</button>
       </div>
-      <div class="view-header">
-        <div>
-          <h2>Gastos</h2>
-          <p>Registra y consulta todos los egresos del negocio.</p>
-        </div>
+      <div class="stat-strip stat-strip--2">
+        <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg><div><span class="stat-label">Total registrado</span><b class="stat-value" id="expenseTotal">$0,00</b></div></div>
+        <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-receipt"/></svg><div><span class="stat-label">Gastos</span><b class="stat-value" id="expenseCount">0</b></div></div>
       </div>
-      <div class="content-card">
-        <div class="expense-summary">
-          <div class="summary-card">
-            <div class="summary-label">Total registrado</div>
-            <div class="summary-value" id="expenseTotal">$0,00</div>
-          </div>
-          <div class="summary-card">
-            <div class="summary-label">Cantidad de gastos</div>
-            <div class="summary-value" id="expenseCount">0</div>
-          </div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="expense-table">
-            <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Proveedor</th><th>Pago</th><th>Comprobante</th><th>Monto</th><th></th></tr></thead>
-            <tbody id="expensesTableBody"><tr><td class="expenses-empty" colspan="8">Cargando gastos...</td></tr></tbody>
-          </table>
-        </div>
-
-        <form class="expense-form" id="expenseForm">
-          <h3>Registrar un gasto</h3>
+      <details class="drop drop--action" id="expenseFormDrop">
+        <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Registrar un gasto</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <div class="drop-body">
+<form class="expense-form" id="expenseForm">
+          
           <div class="form-field">
             <label class="field-label" for="expenseDate">Fecha</label>
             <input id="expenseDate" name="expense_date" type="date" required />
@@ -225,35 +206,52 @@
             <button class="primary-button" type="submit">Guardar gasto</button>
           </div>
         </form>
-
+        </div>
+      </details>
+      <div class="list-bar"><label class="select-chip"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-sliders"/></svg><select id="expenseCategoryFilter" aria-label="Filtrar gastos por categoría"><option value="">Todas las categorías</option></select></label></div>
+      <div id="expenseCards"></div>
+      <div class="table-wrap" hidden>
+        <table class="expense-table">
+          <thead><tr><th>Fecha</th><th>Descripción</th><th>Categoría</th><th>Proveedor</th><th>Pago</th><th>Comprobante</th><th>Monto</th><th></th></tr></thead>
+          <tbody id="expensesTableBody"></tbody>
+        </table>
       </div>
     </section>
 
     <section class="app-view" id="incomeView" data-view-panel="income" hidden>
       <div class="segmented money-tabs" role="tablist" aria-label="Dinero">
-        <button class="segmented-btn" type="button" role="tab" data-go="income">Ingresos</button>
-        <button class="segmented-btn" type="button" role="tab" data-go="expenses">Gastos</button>
+        <button class="segmented-btn" type="button" role="tab" data-go="income"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-trend"/></svg>Ingresos</button>
+        <button class="segmented-btn" type="button" role="tab" data-go="expenses"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-wallet"/></svg>Gastos</button>
       </div>
-      <div class="view-header"><div><h2>Ingresos</h2><p>Consulta el estado de pago de todas las citas.</p></div></div>
-      <div class="content-card">
-        <div class="income-summary">
-          <div class="summary-card"><div class="summary-label">Valor de citas</div><div class="summary-value" id="incomeExpected">$0,00</div></div>
-          <div class="summary-card"><div class="summary-label">Total pagado</div><div class="summary-value" id="incomePaid">$0,00</div></div>
-          <div class="summary-card"><div class="summary-label">Por cobrar</div><div class="summary-value" id="incomeOutstanding">$0,00</div></div>
-          <div class="summary-card"><div class="summary-label">Citas</div><div class="summary-value" id="incomeCount">0</div></div>
-        </div>
-        <form class="income-filters" id="incomeFilters">
+      <div class="stat-strip stat-strip--4">
+        <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-receipt"/></svg><div><span class="stat-label">Valor de citas</span><b class="stat-value" id="incomeExpected">$0,00</b></div></div>
+        <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-check"/></svg><div><span class="stat-label">Total pagado</span><b class="stat-value" id="incomePaid">$0,00</b></div></div>
+        <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg><div><span class="stat-label">Por cobrar</span><b class="stat-value" id="incomeOutstanding">$0,00</b></div></div>
+        <div class="stat"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><span class="stat-label">Citas</span><b class="stat-value" id="incomeCount">0</b></div></div>
+      </div>
+      <div class="chips" id="incomeChips" role="group" aria-label="Estado de pago">
+        <button class="chip" type="button" data-status="">Todos</button>
+        <button class="chip" type="button" data-status="paid">Pagado</button>
+        <button class="chip" type="button" data-status="partial">Parcial</button>
+        <button class="chip" type="button" data-status="unpaid">Sin pagar</button>
+      </div>
+      <details class="drop">
+        <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Más filtros</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <div class="drop-body">
+<form class="income-filters" id="incomeFilters">
           <div class="form-field"><label class="field-label" for="incomeFrom">Desde</label><input id="incomeFrom" name="from" type="date"></div>
           <div class="form-field"><label class="field-label" for="incomeTo">Hasta</label><input id="incomeTo" name="to" type="date"></div>
           <div class="form-field"><label class="field-label" for="incomeCustomer">Cliente</label><input id="incomeCustomer" name="customer" type="search" maxlength="120" placeholder="Buscar cliente"></div>
           <div class="form-field"><label class="field-label" for="incomeService">Servicio</label><select id="incomeService" name="service"><option value="">Todos los servicios</option></select></div>
-          <div class="form-field"><label class="field-label" for="incomeStatus">Estado de pago</label><select id="incomeStatus" name="status"><option value="">Todos</option><option value="paid">Pagado</option><option value="partial">Pago parcial</option><option value="unpaid">Sin pagar</option></select></div>
+          <div class="form-field" hidden><label class="field-label" for="incomeStatus">Estado de pago</label><select id="incomeStatus" name="status"><option value="">Todos</option><option value="paid">Pagado</option><option value="partial">Pago parcial</option><option value="unpaid">Sin pagar</option></select></div>
         </form>
-        <div class="table-wrap"><table class="expense-table">
-          <thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Estado de cita</th><th>Estado de pago</th><th>Valor</th><th>Pagado</th><th>Por cobrar</th></tr></thead>
-          <tbody id="incomeTableBody"><tr><td class="expenses-empty" colspan="8">Cargando ingresos...</td></tr></tbody>
-        </table></div>
-      </div>
+        </div>
+      </details>
+      <div id="incomeCards"></div>
+      <div class="table-wrap" hidden><table class="expense-table">
+        <thead><tr><th>Fecha</th><th>Cliente</th><th>Servicio</th><th>Estado de cita</th><th>Estado de pago</th><th>Valor</th><th>Pagado</th><th>Por cobrar</th></tr></thead>
+        <tbody id="incomeTableBody"></tbody>
+      </table></div>
     </section>
 
     <section class="app-view" id="calendarView" data-view-panel="calendar" hidden>
@@ -273,6 +271,9 @@
         <button class="quick-tile quick-tile--main" type="button" data-go="calendar">
           <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-calendar"/></svg><span>Ver calendario</span>
         </button>
+        <button class="quick-tile quick-tile--main" type="button" data-go="customers">
+          <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-users"/></svg><span>Clientes</span>
+        </button>
         <button class="quick-tile" type="button" data-go="settings" data-settings-page="cerrados">
           <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-clock"/></svg><span>Días cerrados</span>
         </button>
@@ -280,40 +281,46 @@
           <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-receipt"/></svg><span>Facturar</span><em class="tag">Pronto</em>
         </button>
       </div>
-      <div class="view-header home-header">
-        <div><h2>Resumen del mes</h2><p>Ingresos, gastos, ganancia y pagos pendientes.</p></div>
+      <div class="home-bar">
+        <h2 class="home-title"><svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg>Resumen del mes</h2>
         <form class="dashboard-filters" id="dashboardFilters">
-          <div><label class="field-label" for="dashboardMonth">Período</label><input id="dashboardMonth" type="month" required /></div>
-          <button class="text-button" type="submit">Consultar</button>
+          <label class="sr-only" for="dashboardMonth">Período</label><input id="dashboardMonth" type="month" required />
+          <button class="icon-button" type="submit" title="Consultar" aria-label="Consultar"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg></button>
         </form>
       </div>
       <div class="dashboard-grid">
-        <div class="dashboard-card income"><div class="summary-label">Ingresos cobrados</div><div class="dashboard-value" id="dashboardIncome">$0,00</div></div>
-        <div class="dashboard-card expense"><div class="summary-label">Gastos</div><div class="dashboard-value" id="dashboardExpenses">$0,00</div></div>
-        <div class="dashboard-card profit"><div class="summary-label">Ganancia neta</div><div class="dashboard-value" id="dashboardProfit">$0,00</div></div>
-        <div class="dashboard-card warning"><div class="summary-label">Saldo por cobrar</div><div class="dashboard-value" id="dashboardOutstanding">$0,00</div></div>
-        <div class="dashboard-card"><div class="summary-label">Servicios realizados/agendados</div><div class="dashboard-value" id="dashboardServices">0</div></div>
-        <div class="dashboard-card warning"><div class="summary-label">Personas con pagos pendientes</div><div class="dashboard-value" id="dashboardUnpaidPeople">0</div></div>
+        <div class="dashboard-card income" title="Ingresos cobrados"><svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg><div><div class="summary-label">Ingresos</div><div class="dashboard-value" id="dashboardIncome">$0,00</div></div></div>
+        <div class="dashboard-card expense" title="Gastos"><svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg><div><div class="summary-label">Gastos</div><div class="dashboard-value" id="dashboardExpenses">$0,00</div></div></div>
+        <div class="dashboard-card profit" title="Ganancia neta"><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg><div><div class="summary-label">Ganancia</div><div class="dashboard-value" id="dashboardProfit">$0,00</div></div></div>
+        <div class="dashboard-card warning" title="Saldo por cobrar"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg><div><div class="summary-label">Por cobrar</div><div class="dashboard-value" id="dashboardOutstanding">$0,00</div></div></div>
+        <div class="dashboard-card" title="Servicios realizados o agendados"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg><div><div class="summary-label">Servicios</div><div class="dashboard-value" id="dashboardServices">0</div></div></div>
+        <div class="dashboard-card warning" title="Personas con pagos pendientes"><svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg><div><div class="summary-label">Con deuda</div><div class="dashboard-value" id="dashboardUnpaidPeople">0</div></div></div>
       </div>
       <div class="dashboard-charts">
-        <div class="content-card chart-card">
-          <h3 class="dashboard-section-title">Ingresos vs. gastos</h3>
-          <div class="chart-canvas" id="dashboardPieChart"></div>
-          <div class="chart-legend"><span><i style="background:#4EA11A"></i>Ingresos</span><span><i style="background:#222A1E"></i>Gastos</span></div>
-        </div>
-        <div class="content-card chart-card">
-          <h3 class="dashboard-section-title">Servicios más solicitados</h3>
-          <div class="chart-canvas" id="dashboardBarChart"></div>
-        </div>
-        <div class="content-card chart-card">
-          <h3 class="dashboard-section-title">Evolución diaria</h3>
-          <div class="chart-canvas" id="dashboardLineChart"></div>
-          <div class="chart-legend"><span><i style="background:#4EA11A"></i>Ingresos</span><span><i style="background:#222A1E"></i>Gastos</span></div>
-        </div>
+        <details class="drop chart-card" open>
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-wallet"/></svg><span>Ingresos vs. gastos</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><div class="chart-canvas" id="dashboardPieChart"></div><div class="chart-legend chart-legend--rich" id="dashboardPieLegend"></div></div>
+        </details>
+        <details class="drop chart-card" open>
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg><span>Evolución diaria</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><div class="chart-canvas" id="dashboardLineChart"></div>
+            <div class="chart-legend"><span><i style="background:#2F7DF6"></i>Ingresos</span><span><i style="background:#F59E0B"></i>Gastos</span></div>
+            <p class="chart-caption" id="dashboardLineCaption"></p></div>
+        </details>
+        <details class="drop chart-card">
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg><span>Servicios más solicitados</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><div class="chart-canvas" id="dashboardBarChart"></div></div>
+        </details>
       </div>
-      <div class="content-card">
-        <h3 class="dashboard-section-title">Pagos pendientes</h3>
-        <div class="table-wrap"><table class="dashboard-table"><thead><tr><th>Cliente</th><th>Servicio</th><th>Fecha</th><th>Pagado</th><th>Pendiente</th></tr></thead><tbody id="dashboardUnpaidBody"></tbody></table></div>
+      <div class="content-card unpaid-card">
+        <div class="section-bar">
+          <h3 class="dashboard-section-title"><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg>Pagos pendientes</h3>
+          <label class="select-chip"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-sliders"/></svg><select id="unpaidSort" aria-label="Ordenar pagos pendientes">
+            <option value="priority">Prioridad</option><option value="oldest">Más antiguos</option><option value="newest">Más recientes</option><option value="high">Mayor monto</option><option value="low">Menor monto</option>
+          </select></label>
+        </div>
+        <div id="unpaidCards"></div>
+        <div class="table-wrap" hidden><table class="dashboard-table"><thead><tr><th>Cliente</th><th>Servicio</th><th>Fecha</th><th>Pagado</th><th>Pendiente</th></tr></thead><tbody id="dashboardUnpaidBody"></tbody></table></div>
       </div>
     </section>
 
@@ -323,9 +330,8 @@
         <button class="primary-button" id="createCustomer" type="button">+ Crear cliente</button>
       </div>
       <div class="customers-layout">
-        <div class="content-card customer-directory"><div class="customer-directory-header"><h3 class="customer-directory-title">Directorio</h3><div class="customer-search-wrap"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="customer-search" id="customerSearch" type="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar clientes" /></div></div><div class="customer-list" id="customerList"><div class="customer-empty">Cargando clientes...</div></div></div>
-        <div class="content-card customer-detail" id="customerDetail"><div class="customer-empty">Selecciona un cliente para consultar su historial.</div></div>
-      </div>
+        <div class="content-card customer-directory"><div class="customer-directory-header"><h3 class="customer-directory-title">Directorio</h3><label class="select-chip"><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-sliders"/></svg><select id="customerSort" aria-label="Ordenar clientes"><option value="name">A–Z</option><option value="services">Más servicios</option></select></label><div class="customer-search-wrap"><svg class="ig-icon" aria-hidden="true"><use href="#i-search"/></svg><input class="customer-search" id="customerSearch" type="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar clientes" /></div></div><div class="customer-list" id="customerList"><div class="customer-empty">Cargando clientes...</div></div></div>
+              </div>
     </section>
 
     <section class="app-view" id="aiSettingsView" data-view-panel="ai-settings" hidden>
@@ -539,6 +545,12 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="customerDetailOverlay" role="dialog" aria-modal="true" aria-label="Detalle del cliente">
+  <div class="modal-card customer-modal">
+    <div class="modal-header"><button class="modal-close" id="customerDetailClose" type="button" aria-label="Cerrar" title="Cerrar"><svg class="ig-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="customer-detail" id="customerDetail"></div>
+  </div>
+</div>
 <div class="modal-overlay" id="customerOverlay" role="dialog" aria-modal="true" aria-labelledby="customerFormTitle">
   <div class="modal-card">
     <div class="modal-header"><button class="modal-close" id="customerClose" type="button" aria-label="Cerrar" title="Cerrar"><svg class="ig-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -758,6 +770,7 @@
   const customerList = document.getElementById('customerList');
   const customerSearch = document.getElementById('customerSearch');
   const customerDetail = document.getElementById('customerDetail');
+  const customerDetailOverlay = document.getElementById('customerDetailOverlay');
   const customerOverlay = document.getElementById('customerOverlay');
   const customerForm = document.getElementById('customerForm');
   const customerFormError = document.getElementById('customerFormError');
@@ -1128,6 +1141,7 @@
     for (const section of settingsForm.querySelectorAll('.settings-page')) section.hidden = section.dataset.settingsPage !== settingsPage;
     document.getElementById('settingsPageTitle').textContent = settingsPageTitles[settingsPage] || '';
     pageTitle.textContent = settingsPageTitles[settingsPage] || viewTitles.settings;
+    updateBack();
   }
 
   async function openSettings(page) {
@@ -1473,6 +1487,217 @@
     await refreshDashboard();
   }
 
+
+  /* ---------- Listas compactas: máximo 5 tarjetas, se abren para ver todo ---------- */
+  const ICON = (name, cls = '') => `<svg class="ig-icon ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+  function ccard({ icon, title, sub, amount, chip, chipClass = '', rows = [], extra = null }) {
+    const card = document.createElement('details');
+    card.className = 'ccard';
+    const head = document.createElement('summary');
+    head.innerHTML = `<span class="ccard-ico">${ICON(icon)}</span><span class="ccard-main"><strong></strong><small></small></span><span class="ccard-side"><b></b><em></em></span>${ICON('chevron-down', 'ig-icon--sm ccard-chev')}`;
+    head.querySelector('strong').textContent = title;
+    head.querySelector('small').textContent = sub;
+    head.querySelector('b').textContent = amount || '';
+    const chipEl = head.querySelector('em');
+    if (chip) { chipEl.textContent = chip; chipEl.className = chipClass; } else chipEl.remove();
+    const body = document.createElement('div');
+    body.className = 'ccard-body';
+    const list = document.createElement('dl');
+    for (const [label, value] of rows) {
+      if (value == null || value === '') continue;
+      const dt = document.createElement('dt'); dt.textContent = label;
+      const dd = document.createElement('dd'); dd.textContent = value;
+      list.append(dt, dd);
+    }
+    body.append(list);
+    if (extra) body.append(extra);
+    card.append(head, body);
+    return card;
+  }
+
+  function makeCompactList(host, renderItem, emptyText, pageSize = 5) {
+    let items = [];
+    let shown = pageSize;
+    const list = document.createElement('div');
+    list.className = 'clist';
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more-btn';
+    host.replaceChildren(list, more);
+    function paint() {
+      list.replaceChildren();
+      if (!items.length) {
+        const empty = document.createElement('div');
+        empty.className = 'clist-empty';
+        empty.innerHTML = `${ICON('info')}<span></span>`;
+        empty.querySelector('span').textContent = emptyText;
+        list.append(empty);
+        more.hidden = true;
+        return;
+      }
+      for (const item of items.slice(0, shown)) list.append(renderItem(item));
+      const rest = items.length - shown;
+      more.hidden = items.length <= pageSize;
+      more.innerHTML = rest > 0 ? `Ver ${Math.min(rest, pageSize)} más ${ICON('chevron-down', 'ig-icon--sm')}` : `Ver menos ${ICON('up', 'ig-icon--sm')}`;
+    }
+    more.addEventListener('click', () => {
+      shown = items.length - shown > 0 ? shown + pageSize : pageSize;
+      paint();
+    });
+    return { set(next) { items = next; shown = pageSize; paint(); } };
+  }
+
+  const shortDate = (value, tz) => new Date(value).toLocaleDateString('es-EC', { day: '2-digit', month: 'short', timeZone: tz });
+
+  const incomeList = makeCompactList(document.getElementById('incomeCards'), (a) => {
+    const paymentLabels = { paid: 'Pagado', partial: 'Parcial', unpaid: 'Sin pagar' };
+    const appointmentLabels = { confirmed: 'Confirmada', completed: 'Completada', cancelled: 'Cancelada', no_show: 'No asistió' };
+    const tz = currentSettings?.businessTimezone;
+    return ccard({
+      icon: 'wallet',
+      title: a.customer_name,
+      sub: `${a.service_name} · ${shortDate(a.start_at, tz)}`,
+      amount: a.price_cents == null ? 'Sin precio' : formatMoney(a.price_cents),
+      chip: paymentLabels[a.payment_status] || a.payment_status,
+      chipClass: `income-status ${a.payment_status}`,
+      rows: [
+        ['Fecha', new Date(a.start_at).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short', timeZone: tz })],
+        ['Servicio', a.service_name],
+        ['Cita', appointmentLabels[a.appointment_status] || a.appointment_status],
+        ['Valor', a.price_cents == null ? 'Sin precio' : formatMoney(a.price_cents)],
+        ['Pagado', formatMoney(a.paid_cents)],
+        ['Por cobrar', formatMoney(a.outstanding_cents)],
+      ],
+    });
+  }, 'No hay citas que coincidan con los filtros.');
+
+  const expenseList = makeCompactList(document.getElementById('expenseCards'), (e) => {
+    const del = document.createElement('button');
+    del.type = 'button'; del.className = 'delete-expense'; del.dataset.expenseId = e.id;
+    del.setAttribute('aria-label', `Eliminar gasto ${e.description}`);
+    del.innerHTML = `${ICON('trash', 'ig-icon--sm')}Eliminar`;
+    const extra = document.createElement('div');
+    extra.className = 'ccard-actions';
+    if (e.receipt_url) {
+      const link = document.createElement('a'); link.href = e.receipt_url; link.target = '_blank'; link.rel = 'noopener';
+      link.className = 'text-button'; link.innerHTML = `${ICON('file', 'ig-icon--sm')}Ver archivo`;
+      extra.append(link);
+    }
+    extra.append(del);
+    return ccard({
+      icon: 'receipt',
+      title: e.description,
+      sub: `${e.category} · ${new Date(`${e.expense_date}T12:00:00`).toLocaleDateString('es-EC', { day: '2-digit', month: 'short' })}`,
+      amount: formatCurrency(e.amount),
+      rows: [
+        ['Fecha', new Date(`${e.expense_date}T12:00:00`).toLocaleDateString('es-EC', { dateStyle: 'medium' })],
+        ['Categoría', e.category],
+        ['Proveedor', e.supplier],
+        ['Pago', [e.payment_method, e.bank].filter(Boolean).join(' · ')],
+        ['Comprobante', [e.document_type, e.document_number].filter(Boolean).join(' · ')],
+        ['Notas', e.notes],
+      ],
+      extra,
+    });
+  }, 'Todavía no hay gastos registrados.');
+
+  let unpaidItems = [];
+  const unpaidList = makeCompactList(document.getElementById('unpaidCards'), (u) => {
+    const tz = currentSettings?.businessTimezone;
+    return ccard({
+      icon: 'clock',
+      title: u.customer_name,
+      sub: `${u.service_name}${u.start_at ? ` · ${shortDate(u.start_at, tz)}` : ''}`,
+      amount: formatCurrency(Number(u.outstanding_cents) / 100),
+      chip: 'Pendiente',
+      chipClass: 'income-status unpaid',
+      rows: [
+        ['Cliente', u.customer_name],
+        ['Servicio', u.service_name],
+        ['Fecha', u.start_at ? new Date(u.start_at).toLocaleDateString('es-EC', { dateStyle: 'medium', timeZone: tz }) : '—'],
+        ['Pagado', formatCurrency(Number(u.paid_cents) / 100)],
+        ['Pendiente', formatCurrency(Number(u.outstanding_cents) / 100)],
+      ],
+    });
+  }, 'No hay pagos pendientes en este período.');
+
+  function paintUnpaid() {
+    const mode = document.getElementById('unpaidSort').value;
+    const time = (u) => (u.start_at ? new Date(u.start_at).getTime() : 0);
+    const out = (u) => Number(u.outstanding_cents);
+    const sorters = {
+      priority: (a, b) => out(b) - out(a) || time(a) - time(b),
+      oldest: (a, b) => time(a) - time(b),
+      newest: (a, b) => time(b) - time(a),
+      high: (a, b) => out(b) - out(a),
+      low: (a, b) => out(a) - out(b),
+    };
+    unpaidList.set([...unpaidItems].sort(sorters[mode]));
+  }
+  document.getElementById('unpaidSort').addEventListener('change', paintUnpaid);
+
+  /* Botón "Volver" del encabezado: reemplaza al nombre de la pantalla */
+  const navBack = document.getElementById('navBack');
+  function backTarget() {
+    if (activeView === 'dashboard') return null;
+    if (activeView === 'settings' && settingsPage) return 'settings-hub';
+    if (activeView === 'ai-settings' || activeView === 'whatsapp-settings') return 'settings';
+    return 'dashboard';
+  }
+  function updateBack() { navBack.hidden = !backTarget(); }
+  navBack.addEventListener('click', async () => {
+    const target = backTarget();
+    if (target === 'settings-hub') closeSettings();
+    else if (target === 'settings') await openSettings();
+    else if (target) await switchView(target);
+  });
+
+  /* Dropdowns: cada bloque de IA y WhatsApp se pliega para no hacer scroll de más */
+  function collapsify(root, selector, openFirst) {
+    root.querySelectorAll(selector).forEach((section, index) => {
+      const heading = section.querySelector('h3');
+      if (!heading || section.closest('details.drop')) return;
+      const iconSrc = section.querySelector('.ai-section-icon use')?.getAttribute('href') || '#i-sliders';
+      const details = document.createElement('details');
+      details.className = 'drop drop--section';
+      if (openFirst && index === 0) details.open = true;
+      const summary = document.createElement('summary');
+      summary.innerHTML = `<svg class="ig-icon" aria-hidden="true"><use href="${iconSrc}"/></svg><span></span>${ICON('chevron-down', 'ig-icon--sm drop-chev')}`;
+      summary.querySelector('span').textContent = heading.textContent;
+      const body = document.createElement('div');
+      body.className = 'drop-body';
+      while (section.firstChild) body.append(section.firstChild);
+      details.append(summary, body);
+      section.append(details);
+      section.classList.add('is-collapsible');
+    });
+  }
+  collapsify(document.getElementById('aiModeForm'), '.ai-mode-section, .ai-settings-section', true);
+  collapsify(document.getElementById('whatsappSettingsView'), '.ai-settings-section', true);
+
+  /* Chips de estado de pago: controlan el filtro "Estado de pago" que ya existía */
+  const incomeChips = document.getElementById('incomeChips');
+  function syncIncomeChips() {
+    for (const chip of incomeChips.querySelectorAll('.chip')) chip.setAttribute('aria-pressed', String(chip.dataset.status === incomeStatus.value));
+  }
+  incomeChips.addEventListener('click', (event) => {
+    const chip = event.target.closest('.chip');
+    if (!chip) return;
+    incomeStatus.value = chip.dataset.status;
+    syncIncomeChips();
+    incomeStatus.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  syncIncomeChips();
+
+  /* Filtro de categoría en gastos */
+  const expenseCategoryFilter = document.getElementById('expenseCategoryFilter');
+  expenseCategoryFilter.addEventListener('change', () => paintExpenses());
+  function paintExpenses() {
+    const category = expenseCategoryFilter.value;
+    expenseList.set(category ? currentExpenses.filter((item) => item.category === category) : currentExpenses);
+  }
+
   function renderCustomers(customers) {
     currentCustomers = customers;
     customerList.replaceChildren();
@@ -1538,29 +1763,62 @@
         : 'Canal de chat: No registrado',
     ];
     for (const value of contactItems) { const chip = document.createElement('span'); chip.className = 'customer-contact-chip'; chip.textContent = value; contact.append(chip); }
-    const historyTitle = document.createElement('h4'); historyTitle.textContent = `Historial de servicios (${customer.appointments.length})`;
+    const historyTitle = document.createElement('h4'); historyTitle.innerHTML = `${ICON('calendar')}<span></span>`; historyTitle.querySelector('span').textContent = `Historial de servicios (${customer.appointments.length})`;
     const history = document.createElement('div'); history.className = 'history-list';
-    if (!customer.appointments.length) {
-      const empty = document.createElement('div'); empty.className = 'customer-empty'; empty.textContent = 'Este cliente todavía no tiene servicios registrados.'; history.append(empty);
+    const serviceName = (appointment) => appointment.service_name || appointment.service || 'Servicio';
+    const topServices = Object.entries(customer.appointments.reduce((acc, appointment) => { acc[serviceName(appointment)] = (acc[serviceName(appointment)] || 0) + 1; return acc; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([name]) => name);
+    const filters = document.createElement('div'); filters.className = 'chips chips--compact';
+    let serviceFilter = '';
+    let historyShown = 3;
+    const historyMore = document.createElement('button'); historyMore.type = 'button'; historyMore.className = 'more-btn';
+    function paintHistory() {
+      history.replaceChildren();
+      const list = serviceFilter ? customer.appointments.filter((appointment) => serviceName(appointment) === serviceFilter) : customer.appointments;
+      if (!list.length) {
+        const empty = document.createElement('div'); empty.className = 'customer-empty'; empty.textContent = 'Este cliente todavía no tiene servicios registrados.'; history.append(empty);
+      }
+      for (const appointment of list.slice(0, historyShown)) {
+        const item = document.createElement('div'); item.className = 'history-item';
+        const service = document.createElement('div'); service.className = 'history-service'; service.textContent = serviceName(appointment);
+        const status = document.createElement('div'); status.className = 'history-status';
+        const appointmentLabel = appointment.status === 'cancelled' ? 'Cita cancelada' : 'Cita confirmada';
+        const paymentLabel = Number(appointment.paid_cents || 0) <= 0
+          ? 'Sin pagar'
+          : appointment.price_cents != null && Number(appointment.paid_cents) >= Number(appointment.price_cents)
+            ? 'Pagado'
+            : 'Parcialmente pagado';
+        status.textContent = `${appointmentLabel} · ${paymentLabel}`;
+        if (appointment.status === 'cancelled') status.classList.add('cancelled');
+        else if (Number(appointment.paid_cents || 0) <= 0) status.classList.add('unpaid');
+        const date = document.createElement('div'); date.className = 'history-date';
+        date.textContent = appointment.start_at ? new Date(appointment.start_at).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short', timeZone: currentSettings.businessTimezone }) : 'Fecha no disponible';
+        item.append(service, status, date); history.append(item);
+      }
+      const rest = list.length - historyShown;
+      historyMore.hidden = list.length <= 3;
+      historyMore.innerHTML = rest > 0 ? `Ver ${Math.min(rest, 3)} más ${ICON('chevron-down', 'ig-icon--sm')}` : `Ver menos ${ICON('up', 'ig-icon--sm')}`;
     }
-    for (const appointment of customer.appointments) {
-      const item = document.createElement('div'); item.className = 'history-item';
-      const service = document.createElement('div'); service.className = 'history-service'; service.textContent = appointment.service_name || appointment.service || 'Servicio';
-      const status = document.createElement('div'); status.className = 'history-status';
-      const appointmentLabel = appointment.status === 'cancelled' ? 'Cita cancelada' : 'Cita confirmada';
-      const paymentLabel = Number(appointment.paid_cents || 0) <= 0
-        ? 'Sin pagar'
-        : appointment.price_cents != null && Number(appointment.paid_cents) >= Number(appointment.price_cents)
-          ? 'Pagado'
-          : 'Parcialmente pagado';
-      status.textContent = `${appointmentLabel} · ${paymentLabel}`;
-      if (appointment.status === 'cancelled') status.classList.add('cancelled');
-      else if (Number(appointment.paid_cents || 0) <= 0) status.classList.add('unpaid');
-      const date = document.createElement('div'); date.className = 'history-date';
-      date.textContent = appointment.start_at ? new Date(appointment.start_at).toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short', timeZone: currentSettings.businessTimezone }) : 'Fecha no disponible';
-      item.append(service, status, date); history.append(item);
+    historyMore.addEventListener('click', () => {
+      const list = serviceFilter ? customer.appointments.filter((appointment) => serviceName(appointment) === serviceFilter) : customer.appointments;
+      historyShown = list.length - historyShown > 0 ? historyShown + 3 : 3;
+      paintHistory();
+    });
+    if (topServices.length > 1) {
+      for (const name of ['', ...topServices]) {
+        const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'chip'; chip.dataset.service = name; chip.textContent = name || 'Todos';
+        chip.setAttribute('aria-pressed', String(name === ''));
+        filters.append(chip);
+      }
+      filters.addEventListener('click', (event) => {
+        const chip = event.target.closest('.chip'); if (!chip) return;
+        serviceFilter = chip.dataset.service; historyShown = 3;
+        for (const other of filters.querySelectorAll('.chip')) other.setAttribute('aria-pressed', String(other === chip));
+        paintHistory();
+      });
     }
-    customerDetail.append(header, contact, historyTitle, history);
+    paintHistory();
+    customerDetail.append(header, contact, historyTitle, ...(topServices.length > 1 ? [filters] : []), history, historyMore);
+    customerDetailOverlay.classList.add('open');
   }
 
   async function saveCustomer() {
@@ -1590,6 +1848,7 @@
     const response = await apiFetch(`/api/customers/${customer.id}`, { method: 'DELETE' });
     await parseApiResponse(response, 'No se pudo eliminar el cliente.');
     currentSelectedCustomer = null;
+    customerDetailOverlay.classList.remove('open');
     customerDetail.innerHTML = '<div class="customer-empty">Selecciona un cliente para consultar su historial.</div>';
     await loadCustomers();
   }
@@ -1598,6 +1857,11 @@
     currentExpenses = expenses;
     expenseTotal.textContent = formatCurrency(expenses.reduce((sum, expense) => sum + expense.amount, 0));
     expenseCount.textContent = String(expenses.length);
+    const chosenCategory = expenseCategoryFilter.value;
+    const categories = [...new Set(expenses.map((item) => item.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+    expenseCategoryFilter.replaceChildren(new Option('Todas las categorías', ''), ...categories.map((name) => new Option(name, name)));
+    expenseCategoryFilter.value = categories.includes(chosenCategory) ? chosenCategory : '';
+    paintExpenses();
     expensesTableBody.replaceChildren();
     if (expenses.length === 0) {
       const row = document.createElement('tr');
@@ -1662,6 +1926,8 @@
     document.getElementById('incomePaid').textContent = formatMoney(data.summary.paid_cents);
     document.getElementById('incomeOutstanding').textContent = formatMoney(data.summary.outstanding_cents);
     document.getElementById('incomeCount').textContent = String(data.summary.appointments);
+    incomeList.set(data.appointments);
+    syncIncomeChips();
     incomeTableBody.replaceChildren();
     if (!data.appointments.length) {
       const row = document.createElement('tr');
@@ -1742,31 +2008,39 @@
     return svg;
   }
 
+  const C_INCOME = '#2F7DF6';
+  const C_EXPENSE = '#F59E0B';
+
   function renderPieChart(summary) {
     dashboardPieChart.replaceChildren();
     const income = Math.max(0, Number(summary.income_cents));
     const expenses = Math.max(0, Number(summary.expenses_cents));
     const total = income + expenses;
-    const svg = chartSvg('Gráfico pastel de ingresos y gastos');
+    const svg = chartSvg('Gráfico de dona de ingresos y gastos');
     const radius = 72;
     const circumference = 2 * Math.PI * radius;
-    svg.append(svgElement('circle', { cx: 180, cy: 112, r: radius, fill: 'none', stroke: '#D6DFCB', 'stroke-width': 34 }));
+    const gap = total > 0 && income > 0 && expenses > 0 ? 4 : 0;
+    svg.append(svgElement('circle', { cx: 180, cy: 112, r: radius, fill: 'none', stroke: '#EEEEEE', 'stroke-width': 30 }));
     if (total > 0) {
       const incomeLength = (income / total) * circumference;
       svg.append(svgElement('circle', {
-        cx: 180, cy: 112, r: radius, fill: 'none', stroke: '#4EA11A', 'stroke-width': 34,
-        'stroke-dasharray': `${incomeLength} ${circumference - incomeLength}`,
+        cx: 180, cy: 112, r: radius, fill: 'none', stroke: C_INCOME, 'stroke-width': 30, 'stroke-linecap': gap ? 'butt' : 'butt',
+        'stroke-dasharray': `${Math.max(incomeLength - gap, 0)} ${circumference - Math.max(incomeLength - gap, 0)}`,
         transform: 'rotate(-90 180 112)',
       }));
       svg.append(svgElement('circle', {
-        cx: 180, cy: 112, r: radius, fill: 'none', stroke: '#222A1E', 'stroke-width': 34,
-        'stroke-dasharray': `${circumference - incomeLength} ${incomeLength}`,
+        cx: 180, cy: 112, r: radius, fill: 'none', stroke: C_EXPENSE, 'stroke-width': 30,
+        'stroke-dasharray': `${Math.max(circumference - incomeLength - gap, 0)} ${incomeLength + gap}`,
         'stroke-dashoffset': -incomeLength, transform: 'rotate(-90 180 112)',
       }));
     }
-    svg.append(svgElement('text', { x: 180, y: 108, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 12 }, 'Movimiento total'));
-    svg.append(svgElement('text', { x: 180, y: 130, 'text-anchor': 'middle', fill: '#151B12', 'font-size': 17, 'font-weight': 700 }, formatCurrency(total / 100)));
+    svg.append(svgElement('text', { x: 180, y: 108, 'text-anchor': 'middle', fill: '#6B6B6B', 'font-size': 12 }, 'Movimiento total'));
+    svg.append(svgElement('text', { x: 180, y: 130, 'text-anchor': 'middle', fill: '#171717', 'font-size': 17, 'font-weight': 700 }, formatCurrency(total / 100)));
     dashboardPieChart.append(svg);
+    const pct = (value) => (total > 0 ? Math.round(value / total * 100) : 0);
+    document.getElementById('dashboardPieLegend').innerHTML = `
+      <span><i style="background:${C_INCOME}"></i><b>Ingresos</b> ${formatCurrency(income / 100)} · ${pct(income)}%</span>
+      <span><i style="background:${C_EXPENSE}"></i><b>Gastos</b> ${formatCurrency(expenses / 100)} · ${pct(expenses)}%</span>`;
   }
 
   function renderBarChart(services) {
@@ -1787,7 +2061,7 @@
       const height = (value / max) * chartHeight;
       const x = 35 + (index * slotWidth) + 8;
       const width = Math.max(18, slotWidth - 16);
-      svg.append(svgElement('rect', { x, y: chartBottom - height, width, height, rx: 5, fill: '#4EA11A' }));
+      svg.append(svgElement('rect', { x, y: chartBottom - height, width, height, rx: 5, fill: C_INCOME }));
       svg.append(svgElement('text', { x: x + width / 2, y: chartBottom - height - 8, 'text-anchor': 'middle', fill: '#151B12', 'font-size': 12, 'font-weight': 700 }, value));
       const label = String(service.service_name).length > 11 ? `${String(service.service_name).slice(0, 10)}…` : service.service_name;
       svg.append(svgElement('text', { x: x + width / 2, y: 225, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 10 }, label));
@@ -1796,43 +2070,92 @@
     dashboardBarChart.append(svg);
   }
 
+  function smoothPath(points) {
+    if (points.length < 2) return '';
+    let d = `M${points[0].x},${points[0].y}`;
+    for (let i = 0; i < points.length - 1; i += 1) {
+      const p0 = points[i - 1] || points[i];
+      const p1 = points[i];
+      const p2 = points[i + 1];
+      const p3 = points[i + 2] || p2;
+      const c1x = p1.x + (p2.x - p0.x) / 6;
+      const c1y = p1.y + (p2.y - p0.y) / 6;
+      const c2x = p2.x - (p3.x - p1.x) / 6;
+      const c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
   function renderLineChart(activity) {
     dashboardLineChart.replaceChildren();
-    const svg = chartSvg('Gráfico de líneas de ingresos y gastos diarios');
+    const caption = document.getElementById('dashboardLineCaption');
+    const svg = chartSvg('Evolución diaria de ingresos y gastos');
     if (!activity.length) {
-      svg.append(svgElement('text', { x: 180, y: 125, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 13 }, 'Sin movimientos en este período'));
+      svg.append(svgElement('text', { x: 180, y: 125, 'text-anchor': 'middle', fill: '#6B6B6B', 'font-size': 13 }, 'Sin movimientos en este período'));
       dashboardLineChart.append(svg);
+      caption.textContent = '';
       return;
     }
     const max = Math.max(...activity.flatMap((item) => [Number(item.income_cents), Number(item.expenses_cents)]), 1);
-    const left = 36;
-    const top = 20;
+    const left = 40;
+    const top = 16;
     const width = 300;
-    const height = 175;
-    for (let line = 0; line <= 4; line += 1) {
-      const y = top + (height * line / 4);
-      svg.append(svgElement('line', { x1: left, y1: y, x2: left + width, y2: y, stroke: '#E7EDDF' }));
+    const height = 170;
+    const defs = svgElement('defs');
+    for (const [id, color] of [['gi', C_INCOME], ['ge', C_EXPENSE]]) {
+      const gradient = svgElement('linearGradient', { id: `${id}-area`, x1: 0, y1: 0, x2: 0, y2: 1 });
+      gradient.append(svgElement('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': 0.28 }), svgElement('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': 0 }));
+      defs.append(gradient);
+    }
+    svg.append(defs);
+    for (let line = 0; line <= 3; line += 1) {
+      const y = top + (height * line / 3);
+      svg.append(svgElement('line', { x1: left, y1: y, x2: left + width, y2: y, stroke: '#EDEDED', 'stroke-dasharray': line === 3 ? '' : '3 4' }));
+      const value = Math.round((max * (3 - line) / 3) / 100);
+      svg.append(svgElement('text', { x: left - 6, y: y + 3.5, 'text-anchor': 'end', fill: '#8A8A8A', 'font-size': 9.5 }, `$${value}`));
     }
     const point = (item, index, field) => {
       const x = activity.length === 1 ? left + width / 2 : left + (index * width / (activity.length - 1));
       const y = top + height - (Number(item[field]) / max * height);
       return { x, y };
     };
-    for (const [field, color] of [['income_cents', '#4EA11A'], ['expenses_cents', '#222A1E']]) {
+    const base = top + height;
+    for (const [field, color, grad] of [['expenses_cents', C_EXPENSE, 'ge'], ['income_cents', C_INCOME, 'gi']]) {
       const points = activity.map((item, index) => point(item, index, field));
-      svg.append(svgElement('polyline', {
-        points: points.map(({ x, y }) => `${x},${y}`).join(' '),
-        fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
-      }));
-      for (const { x, y } of points) svg.append(svgElement('circle', { cx: x, cy: y, r: 3.5, fill: color, stroke: '#fff', 'stroke-width': 2 }));
+      if (points.length > 1) {
+        const path = smoothPath(points);
+        svg.append(svgElement('path', { d: `${path} L${points[points.length - 1].x},${base} L${points[0].x},${base} Z`, fill: `url(#${grad}-area)`, stroke: 'none' }));
+        svg.append(svgElement('path', { d: path, fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+      }
+      if (activity.length <= 12 || points.length === 1) for (const { x, y } of points) svg.append(svgElement('circle', { cx: x, cy: y, r: 3.2, fill: '#fff', stroke: color, 'stroke-width': 2 }));
     }
-    const labelIndexes = [...new Set([0, Math.floor((activity.length - 1) / 2), activity.length - 1])];
+    // Mejor día de ingresos, marcado con una etiqueta
+    const bestIndex = activity.reduce((best, item, index) => (Number(item.income_cents) > Number(activity[best].income_cents) ? index : best), 0);
+    const best = activity[bestIndex];
+    if (Number(best.income_cents) > 0) {
+      const { x, y } = point(best, bestIndex, 'income_cents');
+      svg.append(svgElement('circle', { cx: x, cy: y, r: 6, fill: C_INCOME, stroke: '#fff', 'stroke-width': 2.5 }));
+      const label = formatCurrency(Number(best.income_cents) / 100);
+      const boxW = 8 + label.length * 6.2;
+      const boxX = Math.min(Math.max(x - boxW / 2, left), left + width - boxW);
+      const boxY = Math.max(y - 30, 2);
+      svg.append(svgElement('rect', { x: boxX, y: boxY, width: boxW, height: 20, rx: 10, fill: '#171717' }));
+      svg.append(svgElement('text', { x: boxX + boxW / 2, y: boxY + 13.5, 'text-anchor': 'middle', fill: '#fff', 'font-size': 10.5, 'font-weight': 700 }, label));
+    }
+    const labelIndexes = [...new Set([0, Math.floor((activity.length - 1) / 3), Math.floor((activity.length - 1) * 2 / 3), activity.length - 1])];
     for (const index of labelIndexes) {
       const date = activity[index].date.slice(8, 10);
       const { x } = point(activity[index], index, 'income_cents');
-      svg.append(svgElement('text', { x, y: 220, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 10 }, `Día ${Number(date)}`));
+      svg.append(svgElement('text', { x, y: 212, 'text-anchor': 'middle', fill: '#8A8A8A', 'font-size': 10 }, `Día ${Number(date)}`));
     }
     dashboardLineChart.append(svg);
+    const totalIncome = activity.reduce((sum, item) => sum + Number(item.income_cents), 0);
+    const totalExpenses = activity.reduce((sum, item) => sum + Number(item.expenses_cents), 0);
+    const parts = [];
+    if (Number(best.income_cents) > 0) parts.push(`Tu mejor día fue el ${Number(best.date.slice(8, 10))}, con ${formatCurrency(Number(best.income_cents) / 100)} cobrados.`);
+    parts.push(`En total entraron ${formatCurrency(totalIncome / 100)} y salieron ${formatCurrency(totalExpenses / 100)}.`);
+    caption.textContent = parts.join(' ');
   }
 
   function renderDashboard(data) {
@@ -1850,6 +2173,8 @@
     renderBarChart(data.service_breakdown);
     renderLineChart(data.daily_activity);
 
+    unpaidItems = data.unpaid;
+    paintUnpaid();
     dashboardUnpaidBody.replaceChildren();
     if (!data.unpaid.length) {
       const row = document.createElement('tr');
@@ -1945,6 +2270,8 @@
     else await switchView(go.dataset.go);
     if (go.dataset.focus) {
       const field = document.getElementById(go.dataset.focus);
+      const drop = field?.closest('details');
+      if (drop) drop.open = true;
       field?.scrollIntoView({ block: 'center' });
       field?.focus({ preventScroll: true });
     }
@@ -1963,6 +2290,7 @@
     for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
     for (const tab of document.querySelectorAll('.money-tabs [data-go]')) tab.setAttribute('aria-selected', String(tab.dataset.go === view));
     refreshAppointments.hidden = view === 'invoices';
+    updateBack();
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     if (view === 'settings') {
       await loadSettingsPage();
@@ -2114,6 +2442,11 @@
       setExpenseMessage(error.message, 'error');
     }
   });
+  document.getElementById('expenseCards').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-expense-id]');
+    if (!button) return;
+    removeExpense(Number(button.dataset.expenseId)).catch((error) => setExpenseMessage(error.message, 'error'));
+  });
   expensesTableBody.addEventListener('click', (event) => {
     const button = event.target.closest('[data-expense-id]');
     if (!button) return;
@@ -2212,6 +2545,10 @@
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeModal();
   });
+  customerDetailOverlay.addEventListener('click', (e) => {
+    if (e.target === customerDetailOverlay) customerDetailOverlay.classList.remove('open');
+  });
+  document.getElementById('customerDetailClose').addEventListener('click', () => customerDetailOverlay.classList.remove('open'));
   customerOverlay.addEventListener('click', (e) => {
     if (e.target === customerOverlay) customerOverlay.classList.remove('open');
   });
@@ -2220,7 +2557,8 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeModal();
-      customerOverlay.classList.remove('open');
+      if (customerOverlay.classList.contains('open')) customerOverlay.classList.remove('open');
+      else customerDetailOverlay.classList.remove('open');
     }
   });
 
@@ -2244,6 +2582,13 @@
     if (item) showCustomer(Number(item.dataset.customerId)).catch((error) => { customerDetail.textContent = error.message; });
   });
   createCustomer.addEventListener('click', () => openCustomerEditor());
+  document.getElementById('customerSort').addEventListener('change', (event) => {
+    const sorted = [...currentCustomers];
+    if (event.target.value === 'services') sorted.sort((a, b) => Number(b.appointment_count) - Number(a.appointment_count) || a.full_name.localeCompare(b.full_name, 'es'));
+    else sorted.sort((a, b) => a.full_name.localeCompare(b.full_name, 'es'));
+    renderCustomers(sorted);
+    customerSearch.dispatchEvent(new Event('input'));
+  });
   customerSearch.addEventListener('input', () => {
     const query = customerSearch.value.trim().toLocaleLowerCase('es');
     customerList.querySelectorAll('.customer-item').forEach((item) => { item.hidden = !item.dataset.customerSearch.includes(query); });
@@ -2408,6 +2753,8 @@
       slotDuration: formatDuration(settings.appointmentDurationMinutes),
       slotLabelInterval: '01:00:00',
       nowIndicator: true,
+      dayMaxEvents: window.matchMedia('(max-width: 640px)').matches ? 2 : 3,
+      moreLinkText: (count) => `+${count} más`,
       allDaySlot: false,
       slotEventOverlap: false,
       scrollTime: '08:00:00',
@@ -2439,27 +2786,21 @@
         const appointment = info.event.extendedProps;
         const container = document.createElement('div');
         container.className = 'calendar-list-appointment';
+        const top = document.createElement('div');
+        top.className = 'calendar-list-top';
         const title = document.createElement('div');
         title.className = 'calendar-list-title';
-        title.textContent = `${appointment.customer_name || appointment.patient_name || 'Cliente'} · ${appointment.service_name || appointment.service || 'Servicio'}`;
-        const meta = document.createElement('div');
-        meta.className = 'calendar-list-meta';
-        const contact = appointment.phone ? String(appointment.phone).replace('@c.us', '') : appointment.telegram_username ? `@${appointment.telegram_username}` : 'Sin contacto';
+        title.textContent = appointment.customer_name || appointment.patient_name || 'Cliente';
         const paymentLabels = { paid: 'Pagado', partial: 'Pago parcial', unpaid: 'Sin pagar' };
-        const details = [
-          { text: contact },
-          { text: appointment.status === 'cancelled' ? 'Cita cancelada' : 'Cita confirmada' },
-          { text: paymentLabels[appointment.payment_status] || 'Sin pagar', className: `payment-${appointment.payment_status || 'unpaid'}` },
-          appointment.price_cents == null ? null : { text: `${formatMoney(appointment.paid_cents || 0)} de ${formatMoney(appointment.price_cents)}` },
-          appointment.origin ? { text: `Origen: ${appointment.origin}` } : null,
-        ].filter(Boolean);
-        for (const detail of details) {
-          const chip = document.createElement('span');
-          chip.className = `calendar-list-chip ${detail.className || ''}`;
-          chip.textContent = detail.text;
-          meta.append(chip);
-        }
-        container.append(title, meta);
+        const state = appointment.status === 'cancelled' ? 'cancelled' : (appointment.payment_status || 'unpaid');
+        const chip = document.createElement('span');
+        chip.className = `calendar-list-chip payment-${state}`;
+        chip.textContent = appointment.status === 'cancelled' ? 'Cancelada' : (paymentLabels[appointment.payment_status] || 'Sin pagar');
+        top.append(title, chip);
+        const service = document.createElement('div');
+        service.className = 'calendar-list-service';
+        service.textContent = appointment.service_name || appointment.service || 'Servicio';
+        container.append(top, service);
         target.replaceChildren(container);
       },
       eventClick: function (info) {

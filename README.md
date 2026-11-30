@@ -1,7 +1,7 @@
 # Citas Agendadas · diseño Iguana
 
 Diseño del panel de administración de https://cloudflare-worker.domenica-escobar-moyano.workers.dev/ con la identidad de
-Iguana (verde lima `#A8FF6C`, tarjetas redondeadas, iconos propios) sobre **fondo blanco**.
+Iguana: **fondo blanco**, botones en grises neutros y el verde `#A8FF6C` solo en los iconos.
 
 Las funciones son **las mismas del panel en vivo**: la lógica de `index.html` es la del original y no se tocó. Cambian el
 aspecto, la navegación y los textos de ayuda. No hay secciones ni elementos extra.
@@ -26,7 +26,11 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 
 ## Navegación
 
-- **Inicio** es lo primero que se ve: accesos rápidos cuadrados (Registrar gasto, Cobros, Ver calendario, Días cerrados, Facturar) y el resumen financiero del mes.
+- **Encabezado**: sin nombre de pantalla; flecha **Volver** (a Inicio, o a Ajustes desde sus páginas), Actualizar y Salir como iconos.
+- **Inicio**: 6 atajos en rejilla de 3 (Registrar gasto, Cobros, Calendario, Clientes, Días cerrados, Facturar), resumen del mes compacto, gráficos plegables (dona, evolución diaria con curvas y explicación, servicios) y Pagos pendientes ordenables (prioridad, más antiguos, más recientes, monto).
+- **Listas compactas**: Ingresos, Gastos y Pagos pendientes muestran máximo 5 tarjetas con "Ver más"; al abrir una se ve toda la información. Ingresos se filtra con chips de estado y "Más filtros".
+- **Clientes**: el detalle se abre como popup, con historial de 3 servicios y filtros de hasta 3 servicios.
+- **Calendario**: tarjetas compactas (nombre, servicio y estado de pago grande), días separados en la vista Semana, y máximo 3 citas por día en Mes (2 en celular).
 - **Barra inferior** en el celular (en el escritorio, el mismo menú a la izquierda): Inicio · Calendario · Clientes · Dinero · Ajustes. Dinero tiene las pestañas Ingresos y Gastos.
 - **Ajustes** es una lista de botones, cada uno con su página: Datos del negocio, Reservas, Horario de atención, Días cerrados, Servicios, Configuración de IA y Configuración con WhatsApp.
 - Cada pantalla tiene su dirección (`#/ajustes`...) y el botón "atrás" del teléfono funciona.
