@@ -1230,3 +1230,82 @@ body[data-view="dashboard"] { --header-h: 0px; }
 .home-search { margin: 14px 0 0; }
 .search-results { border-radius: 20px; }
 .search-bar input::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }
+
+
+/* =========================================================
+   v6 · calendario sin marcos, mayúsculas, verde con medida
+   ========================================================= */
+.greeting { margin-bottom: 20px; }
+.banner { margin-bottom: 16px; }
+.home-search { margin: 14px 0 20px; }
+.home-blocks { margin-top: 0; }
+.home-reset { display: flex; margin: 18px auto 0; min-height: 36px; padding: 0 14px; font-size: 12px; color: var(--ig-gray-500); background: transparent; border-color: transparent; box-shadow: none; }
+
+/* Verde pálido solo en detalles: las superficies pasan a blanco / gris suave */
+.quick-tile, .dashboard-card, .stat, .drop, .ccard, .clist-empty, .chart-card, .unpaid-card, .search-bar { background: #fff; }
+.chart-card, .drop { background: #fff; }
+.ccard > summary:hover, .drop > summary:hover, .ccard[open] > summary { background: #F6F6F6; }
+.dashboard-card.profit { background: var(--ig-green-900); }
+.stat > .ig-icon, .ccard-ico { background: #F3F3F3; }
+.drop--action { background: var(--ig-green-400); }
+.drop--action .drop-body { background: #fff; }
+.ccard-body { background: #fff; }
+
+/* Mayúsculas donde ayudan a ordenar */
+.stat-label, .dashboard-card .summary-label, .ccard-body dt, .dashboard-section-title, .home-title, .money-tabs .segmented-btn,
+.fc .fc-col-header-cell-cushion, .chart-legend--rich b { text-transform: uppercase; letter-spacing: .05em; }
+.stat-label, .dashboard-card .summary-label { font-size: 10.5px; }
+.dashboard-section-title, .home-title { font-size: 15px; }
+.money-tabs .segmented-btn { font-size: 13px; }
+
+/* Mes: solo el número de citas, sin globo verde */
+.day-count { background: transparent; color: var(--ig-gray-900); padding: 0; min-width: 0; bottom: 10px; border-radius: 0; }
+.day-count b { font-size: 20px; font-weight: 800; }
+.day-count small { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ig-gray-500); }
+
+/* Semana y Día: sin marcos, solo jerarquía en negrita */
+.fc .fc-list { border: 0; }
+.fc .fc-list-table { border-spacing: 0; }
+.fc .fc-list-day th { padding: 26px 0 6px; border: 0; background: transparent; }
+.fc .fc-list-day-cushion { padding: 0 !important; background: transparent !important; border: 0 !important; border-radius: 0; display: flex; align-items: baseline; gap: 10px; }
+.fc .fc-list-day-text, .fc .fc-list-day-side-text { color: var(--ig-gray-900); font-size: 15px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.fc .fc-list-day-side-text { flex: 1; color: var(--ig-gray-500) !important; font-size: 12px; font-weight: 600; }
+.fc .fc-list-day-text::first-letter, .fc .fc-list-day-side-text::first-letter { text-transform: uppercase; }
+.day-count--row { margin-left: auto; padding: 0; background: transparent; border-radius: 0; font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--ig-gray-600); }
+.fc .fc-list-event { cursor: default; }
+.fc .fc-list-event td { background: transparent !important; border-bottom: 1px solid #EEE; padding: 10px 0; border-radius: 0 !important; }
+.fc .fc-list-event:hover td { background: transparent !important; }
+.fc-listWeek-view .fc-list-event, .fc-listWeek-view .fc-list-empty-cushion { display: table-row; }
+.fc-listWeek-view .fc-list-event-time, .fc-listWeek-view .fc-list-event-graphic { display: none; }
+.fc-listWeek-view .fc-list-day { cursor: default; }
+.fc-listDay-view .fc-list-event { cursor: pointer; }
+.fc-listDay-view .fc-list-day-text { font-size: 30px; letter-spacing: .02em; }
+.fc-listDay-view .fc-list-day-side-text { font-size: 14px; }
+.fc-listDay-view .fc-list-day th { padding: 14px 0 12px; }
+.fc-listDay-view .fc-list-event-time { width: 96px; font: 800 15px var(--ig-font-sans); color: var(--ig-gray-900); }
+.fc .fc-list-event-dot { display: none; }
+.calendar-list-chip { padding: 0; background: transparent !important; border-radius: 0; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ig-gray-600); }
+.calendar-list-chip.payment-paid { color: var(--ig-green-700); }
+.calendar-list-chip.payment-partial { color: #9A6B00; }
+.calendar-list-chip.payment-unpaid { color: #B4540A; }
+.calendar-list-title { font-size: 16px; font-weight: 800; }
+.calendar-list-service { font-size: 14px; color: var(--ig-gray-600); }
+.fc .fc-list-event.appointment-cancelled td { opacity: .55; }
+
+/* Menú pequeño a la izquierda mientras se mueve un bloque */
+.home-rail { position: fixed; left: 4px; top: 50%; z-index: 50; display: none; flex-direction: column; gap: 3px; max-width: 112px; padding: 6px 7px; transform: translateY(-50%); border-radius: 10px; background: rgba(255, 255, 255, .82); box-shadow: 0 2px 10px rgba(0, 0, 0, .12); pointer-events: none; }
+.home-dragging-body .home-rail { display: flex; }
+.rail-item { position: relative; padding-left: 9px; font-size: 9.5px; line-height: 1.5; color: var(--ig-gray-400); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail-item::before { content: ""; position: absolute; left: 0; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--ig-gray-300); }
+.rail-item.is-current { color: var(--ig-gray-900); font-weight: 800; }
+.rail-item.is-current::before { background: var(--ig-green-600); width: 5px; height: 5px; margin-top: -2.5px; }
+/* El resto se difumina con suavidad */
+.home-dragging .home-block:not(.is-dragging) { filter: blur(1.5px); opacity: .7; }
+.home-editing .home-block { padding: 0; border: 0; }
+
+/* Semana y Día: filas sin marco, separadas por una línea fina */
+.fc .fc-list-event, .fc .fc-list-event.appointment-cancelled { background: transparent !important; border-radius: 0 !important; padding: 12px 0 !important; box-shadow: none !important; border-bottom: 1px solid #EDEDED; }
+.fc .fc-list-event td { border-bottom: 0 !important; padding: 0 !important; }
+.fc .fc-list-event:hover { background: transparent !important; }
+.day-count--row { flex: none; white-space: nowrap; }
+.fc .fc-list-day-cushion a { white-space: nowrap; }
