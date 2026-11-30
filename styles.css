@@ -1330,3 +1330,15 @@ body[data-view="dashboard"] { --header-h: 0px; }
 .tuto-steps li { position: relative; padding-left: 38px; font-size: 14px; line-height: 1.5; color: var(--ig-gray-700); counter-increment: paso; }
 .tuto-steps li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ig-green-100); color: var(--ig-green-800); font-weight: 800; font-size: 13px; }
 .tuto-steps b { color: var(--ig-gray-900); }
+
+/* Tour: resalte con borde verde redondo y flecha hacia el elemento */
+.tour-card::before { display: none !important; }
+.tour-card[data-arrow]::after { content: ""; position: absolute; left: var(--arrow-x, 50%); width: 18px; height: 18px; margin-left: -9px; background: #fff; border-radius: 4px; transform: rotate(45deg); }
+.tour-card[data-arrow="up"]::after { top: -8px; }
+.tour-card[data-arrow="down"]::after { bottom: -8px; }
+.tour-card { overflow: visible; }
+.tour-card > * { position: relative; }
+.tour-target { outline: 0 !important; border-radius: 20px; box-shadow: 0 0 0 3px var(--ig-green-400), 0 0 0 7px rgba(168, 255, 108, .35) !important; }
+.nav-item.tour-target, .greeting-actions .tour-target { border-radius: 16px; }
+.quick-grid.tour-target { border-radius: 24px; box-shadow: 0 0 0 3px var(--ig-green-400), 0 0 0 7px rgba(168, 255, 108, .35) !important; outline: 8px solid transparent !important; }
+@media (max-width: 800px) { .tour-actions { position: static; margin: 18px 0 0; padding: 0; } }

@@ -1572,6 +1572,18 @@ body[data-view="dashboard"] { --header-h: 0px; }
 .tuto-steps li::before { content: counter(paso); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ig-green-100); color: var(--ig-green-800); font-weight: 800; font-size: 13px; }
 .tuto-steps b { color: var(--ig-gray-900); }
 
+/* Tour: resalte con borde verde redondo y flecha hacia el elemento */
+.tour-card::before { display: none !important; }
+.tour-card[data-arrow]::after { content: ""; position: absolute; left: var(--arrow-x, 50%); width: 18px; height: 18px; margin-left: -9px; background: #fff; border-radius: 4px; transform: rotate(45deg); }
+.tour-card[data-arrow="up"]::after { top: -8px; }
+.tour-card[data-arrow="down"]::after { bottom: -8px; }
+.tour-card { overflow: visible; }
+.tour-card > * { position: relative; }
+.tour-target { outline: 0 !important; border-radius: 20px; box-shadow: 0 0 0 3px var(--ig-green-400), 0 0 0 7px rgba(168, 255, 108, .35) !important; }
+.nav-item.tour-target, .greeting-actions .tour-target { border-radius: 16px; }
+.quick-grid.tour-target { border-radius: 24px; box-shadow: 0 0 0 3px var(--ig-green-400), 0 0 0 7px rgba(168, 255, 108, .35) !important; outline: 8px solid transparent !important; }
+@media (max-width: 800px) { .tour-actions { position: static; margin: 18px 0 0; padding: 0; } }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
@@ -2108,7 +2120,7 @@ body[data-view="dashboard"] { --header-h: 0px; }
     <section class="app-view" id="tutorialsView" data-view-panel="tutorials" hidden>
       <div class="view-header"><div><h2>Tutoriales</h2><p>Aprende a usar la app paso a paso.</p></div></div>
       <button class="tuto-hero" type="button" id="replayTour">
-        <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="tuto-hero-copy"><strong>Guía de primeros pasos</strong><small>Un recorrido de 5 pasos por lo más importante</small></span><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        <span class="hub-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg></span><span class="tuto-hero-copy"><strong>Guía de primeros pasos</strong><small>Un recorrido de 6 pasos por lo más importante</small></span><svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg>
       </button>
       <div class="tuto-list">
         <details class="drop tuto" open>
@@ -2124,8 +2136,8 @@ body[data-view="dashboard"] { --header-h: 0px; }
           <div class="drop-body"><ol class="tuto-steps"><li><b>Mes</b> y <b>Semana</b> muestran cuántas citas hay cada día.</li><li>Toca un día para abrir la vista <b>Día</b> con todas las citas.</li><li>Toca una cita para ver sus datos, registrar un pago o reprogramarla.</li></ol><button class="text-button" type="button" data-go="calendar">Abrir calendario<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
         </details>
         <details class="drop tuto">
-          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg><span>Buscar y ver un cliente</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="drop-body"><ol class="tuto-steps"><li>Usa la lupa en Inicio o entra a <b>Clientes</b>.</li><li>Toca un cliente para ver su ficha completa y su historial de servicios.</li><li>Desde ahí puedes editarlo o eliminarlo.</li></ol><button class="text-button" type="button" data-go="customers">Ir a Clientes<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+          <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-users"/></svg><span>Gestionar clientes</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="drop-body"><ol class="tuto-steps"><li>Entra a <b>Clientes</b> (barra inferior) o usa la lupa del Inicio para encontrar a alguien rápido.</li><li>Para agregar uno nuevo, toca <b>+ Crear cliente</b>, completa nombre, apellido y teléfono y guarda.</li><li>Toca un cliente para abrir su ficha: datos de contacto e historial de servicios (filtra por servicio y usa <b>Ver más</b>).</li><li>En la ficha, el lápiz <b>edita</b> sus datos y la papelera lo <b>elimina</b>; sus citas siguen en el calendario.</li></ol><button class="text-button" type="button" data-go="customers">Ir a Clientes<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
         </details>
         <details class="drop tuto">
           <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Personalizar tu Inicio</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
@@ -3199,11 +3211,12 @@ window.createWhatsAppSettings = function ({ apiFetch, parseApiResponse }) {
     moderatorFirstStepsEnabled.checked = data.firstStepsEnabled === true;
   }
 
-  /* Primeros pasos: solo lo más importante, en 5 pasos */
+  /* Primeros pasos: solo lo más importante, en 6 pasos */
   const firstSteps = [
-    { icon: 'home', title: '¡Bienvenido!', text: 'Este es tu Inicio: aquí ves cómo va el mes y llegas rápido a lo que más usas. Te mostramos lo esencial en 5 pasos.', button: 'Comenzar' },
+    { icon: 'home', title: '¡Bienvenido!', text: 'Este es tu Inicio: aquí ves cómo va el mes y llegas rápido a lo que más usas. Te mostramos lo esencial en 6 pasos.', button: 'Comenzar' },
     { icon: 'plus', title: 'Accesos rápidos', text: 'Registra un gasto, revisa cobros, abre el calendario o tus clientes con un toque. Debajo tienes un buscador para encontrar a un cliente al instante.', target: () => document.querySelector('.quick-grid'), mobilePosition: 'bottom', button: 'Siguiente' },
     { icon: 'calendar', title: 'Calendario', text: 'Mira tus citas por mes, semana o día. En Mes y Semana ves cuántas citas hay cada día; toca un día para ver el detalle.', target: () => document.querySelector('.nav-item[data-view="calendar"]'), mobilePosition: 'top', button: 'Siguiente' },
+    { icon: 'users', title: 'Gestionar clientes', text: 'Crea, busca, edita o elimina clientes. Toca uno para abrir su ficha completa con sus datos y su historial de servicios.', target: () => document.querySelector('.nav-item[data-view="customers"]'), button: 'Siguiente' },
     { icon: 'wallet', title: 'Dinero', text: 'En Dinero registras gastos y consultas los ingresos y lo que te deben. Usa los filtros y la lupa para encontrar cualquier movimiento.', target: () => document.querySelector('.nav-item[data-view="income"]'), mobilePosition: 'top', button: 'Siguiente' },
     { icon: 'cog', title: 'Ajustes y ayuda', text: 'Desde Ajustes configuras tu negocio, la IA y WhatsApp. Ahí también encuentras Tutoriales, paso a paso, para cuando los necesites.', target: () => document.querySelector('.greeting-actions [data-go="settings"]'), mobilePosition: 'bottom', button: 'Finalizar' },
   ];
@@ -3216,29 +3229,33 @@ window.createWhatsAppSettings = function ({ apiFetch, parseApiResponse }) {
     firstStepsTargetHandler = null;
   }
 
-  function positionFirstStepsCard(target, mobilePosition) {
+  function positionFirstStepsCard(target) {
+    const card = firstStepsCard;
+    const put = (prop, value) => card.style.setProperty(prop, value, 'important');
+    const margin = 12;
+    const width = Math.min(380, window.innerWidth - margin * 2);
+    put('width', `${width}px`); put('right', 'auto'); put('bottom', 'auto'); put('max-height', `${window.innerHeight - margin * 2}px`);
     if (!target) {
-      firstStepsCard.dataset.position = 'center';
-      delete firstStepsCard.dataset.arrow;
-      firstStepsCard.style.left = '50%';
-      firstStepsCard.style.top = '50%';
-      firstStepsCard.style.transform = 'translate(-50%,-50%)';
+      card.dataset.position = 'center';
+      delete card.dataset.arrow;
+      put('left', '50%'); put('top', '50%'); put('transform', 'translate(-50%, -50%)');
       return;
     }
-    if (mobilePosition) firstStepsCard.dataset.position = mobilePosition;
-    else delete firstStepsCard.dataset.position;
-    firstStepsCard.style.transform = '';
+    delete card.dataset.position;
+    put('transform', 'none');
     const rect = target.getBoundingClientRect();
-    const width = Math.min(360, window.innerWidth - 32);
-    const fitsRight = rect.right + 22 + width <= window.innerWidth - 16;
-    const left = fitsRight
-      ? rect.right + 22
-      : Math.max(16, rect.left - width - 22);
-    firstStepsCard.dataset.arrow = fitsRight ? 'left' : 'right';
-    const cardHeight = firstStepsCard.offsetHeight || 210;
-    const top = Math.max(16, Math.min(window.innerHeight - cardHeight - 16, rect.top + rect.height / 2 - cardHeight / 2));
-    firstStepsCard.style.left = `${left}px`;
-    firstStepsCard.style.top = `${top}px`;
+    const height = card.offsetHeight || 230;
+    const gap = 20;
+    const below = window.innerHeight - rect.bottom - margin;
+    const above = rect.top - margin;
+    const placeBelow = below >= height + gap || below >= above;
+    let top = placeBelow ? rect.bottom + gap : rect.top - gap - height;
+    top = Math.max(margin, Math.min(window.innerHeight - height - margin, top));
+    const left = Math.max(margin, Math.min(window.innerWidth - width - margin, rect.left + rect.width / 2 - width / 2));
+    const arrowX = Math.max(28, Math.min(width - 28, rect.left + rect.width / 2 - left));
+    card.dataset.arrow = placeBelow ? 'up' : 'down';
+    card.style.setProperty('--arrow-x', `${arrowX}px`);
+    put('left', `${left}px`); put('top', `${top}px`);
   }
 
   function finishFirstSteps() {
@@ -3263,7 +3280,8 @@ window.createWhatsAppSettings = function ({ apiFetch, parseApiResponse }) {
     firstStepsTarget = step.target?.() || null;
     if (firstStepsTarget) {
       firstStepsTarget.classList.add('tour-target');
-      firstStepsTarget.scrollIntoView({ block: 'center' });
+      const tall = firstStepsTarget.getBoundingClientRect().height > window.innerHeight * 0.4;
+      firstStepsTarget.scrollIntoView({ block: tall ? 'start' : 'center', behavior: 'instant' });
     }
     if (step.clickView && firstStepsTarget) {
       firstStepsTarget.classList.add('tour-clickable');
@@ -3281,7 +3299,8 @@ window.createWhatsAppSettings = function ({ apiFetch, parseApiResponse }) {
       };
       firstStepsTarget.addEventListener('click', firstStepsTargetHandler, true);
     }
-    window.requestAnimationFrame(() => positionFirstStepsCard(firstStepsTarget, step.mobilePosition));
+    window.requestAnimationFrame(() => positionFirstStepsCard(firstStepsTarget));
+    window.setTimeout(() => { if (firstStepsIndex === index) positionFirstStepsCard(firstStepsTarget); }, 250);
   }
 
   async function parseApiResponse(response, fallbackMessage) {
@@ -5114,7 +5133,7 @@ window.createWhatsAppSettings = function ({ apiFetch, parseApiResponse }) {
     finishFirstSteps();
   });
   window.addEventListener('resize', () => {
-    if (!firstStepsTour.hidden) positionFirstStepsCard(firstStepsTarget, firstSteps[firstStepsIndex]?.mobilePosition);
+    if (!firstStepsTour.hidden) positionFirstStepsCard(firstStepsTarget);
   });
   aiModeForm.addEventListener('submit', async (e) => {
     e.preventDefault();
