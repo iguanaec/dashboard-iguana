@@ -260,12 +260,6 @@
    ========================================================= */
 
 :root {
-  /* Grises neutros (sin tono verdoso): el blanco predomina; el verde queda solo en los iconos */
-  --ig-gray-25: #FAFAFA; --ig-gray-50: #F5F5F5; --ig-gray-100: #EEEEEE; --ig-gray-200: #E0E0E0; --ig-gray-300: #C7C7C7;
-  --ig-gray-400: #8A8A8A; --ig-gray-500: #6B6B6B; --ig-gray-600: #525252; --ig-gray-700: #3A3A3A; --ig-gray-800: #262626; --ig-gray-900: #171717;
-  --ig-color-bg: #ffffff; --ig-color-surface-tonal: var(--ig-gray-100); --ig-color-surface-soft: var(--ig-gray-25); --ig-color-surface-brand: var(--ig-gray-50);
-  --ig-color-action: #262626; --ig-color-action-hover: #3A3A3A; --ig-color-action-text: #ffffff;
-  --ig-data-track: var(--ig-gray-200);
   --bg: #ffffff;
   --card: #ffffff;
   --tone: var(--ig-gray-25);          /* bloques dentro de una tarjeta */
@@ -318,8 +312,8 @@ a { color: var(--ig-color-link); }
 .primary-button:hover, .text-button:hover, .danger-button:hover, .delete-expense:hover, .company-delete:hover { background: var(--_hover); transform: translateY(-1px); }
 .primary-button:active, .text-button:active, .danger-button:active { transform: scale(.97); transition-duration: var(--ig-dur-instant); }
 .primary-button:disabled, .text-button:disabled, .danger-button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-.primary-button { --_bg: var(--ig-color-action); --_fg: var(--ig-color-action-text); --_hover: var(--ig-color-action-hover); box-shadow: 0 6px 16px rgba(0, 0, 0, .14); --ig-icon-tint: rgba(23, 51, 11, .2); }
-.primary-button:hover { box-shadow: 0 10px 22px rgba(0, 0, 0, .14); }
+.primary-button { --_bg: var(--ig-color-action); --_fg: var(--ig-color-action-text); --_hover: var(--ig-color-action-hover); box-shadow: 0 6px 16px rgba(78, 161, 26, .26); --ig-icon-tint: rgba(23, 51, 11, .2); }
+.primary-button:hover { box-shadow: 0 10px 22px rgba(78, 161, 26, .26); }
 a.primary-button { text-decoration: none; }
 /* Lo destructivo va en rojo y separado de lo principal (5) */
 .danger-button, .delete-expense, .company-delete { --_bg: var(--ig-red-50); --_fg: var(--ig-red-700); --_hover: var(--ig-red-100); }
@@ -420,7 +414,7 @@ header .text-button { --_bg: transparent; --_fg: var(--ig-color-text-muted); --_
   transition: background var(--ig-dur-fast) var(--ease), color var(--ig-dur-fast) var(--ease), transform var(--ig-dur-base) var(--ig-ease-spring);
 }
 .nav-item:hover { background: var(--ig-color-surface); color: var(--ig-color-text); transform: translateX(2px); }
-.nav-item.active { background: var(--ig-color-action); color: var(--ig-color-action-text); box-shadow: 0 6px 16px rgba(0, 0, 0, .14); --ig-icon-tint: rgba(23, 51, 11, .2); }
+.nav-item.active { background: var(--ig-color-action); color: var(--ig-color-action-text); box-shadow: 0 6px 16px rgba(78, 161, 26, .26); --ig-icon-tint: rgba(23, 51, 11, .2); }
 .nav-item .tag { margin-left: auto; padding: 2px 9px; border-radius: var(--ig-radius-pill); background: var(--ig-color-surface-tonal); color: var(--ig-color-text-muted); font: var(--ig-weight-medium) 10.5px var(--ig-font-mono); text-transform: uppercase; }
 .nav-item.active .tag { background: rgba(255, 255, 255, .55); color: var(--ig-gray-900); }
 
@@ -448,7 +442,7 @@ main { flex: 1; min-width: 0; max-width: 1240px; margin: 0 auto; padding: 8px ma
   transition: transform var(--ig-dur-base) var(--ig-ease-spring), box-shadow var(--ig-dur-fast) var(--ease), background var(--ig-dur-fast) var(--ease);
 }
 .quick-tile .ig-icon { width: 40px; height: 40px; padding: 8px; box-sizing: content-box; border-radius: var(--ig-radius-md); background: #fff; }
-.quick-tile--main { background: var(--ig-color-action); box-shadow: 0 8px 20px rgba(0, 0, 0, .14); --ig-icon-tint: rgba(23, 51, 11, .2); }
+.quick-tile--main { background: var(--ig-color-action); box-shadow: 0 8px 20px rgba(78, 161, 26, .26); --ig-icon-tint: rgba(23, 51, 11, .2); }
 .quick-tile:hover { transform: translateY(-3px); box-shadow: var(--ig-shadow-2); }
 .quick-tile:active { transform: scale(.96); }
 .quick-tile .tag { position: absolute; top: 12px; right: 12px; margin: 0; padding: 2px 9px; border-radius: var(--ig-radius-pill); background: #fff; color: var(--ig-color-text-muted); font: var(--ig-weight-medium) 10px var(--ig-font-mono); text-transform: uppercase; font-style: normal; }
@@ -492,7 +486,7 @@ main { flex: 1; min-width: 0; max-width: 1240px; margin: 0 auto; padding: 8px ma
 .fc .fc-toolbar-title::first-letter { text-transform: uppercase; }
 .fc .fc-button { min-height: 44px; padding: 0 var(--ig-space-4); font-weight: var(--ig-weight-semibold); text-transform: capitalize; box-shadow: none !important; border-radius: var(--ig-radius-pill); }
 .fc .fc-button:focus-visible { box-shadow: var(--ig-shadow-focus) !important; }
-.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { color: var(--ig-gray-900); box-shadow: 0 4px 12px rgba(0, 0, 0, .14) !important; }
+.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { color: var(--ig-gray-900); box-shadow: 0 4px 12px rgba(78, 161, 26, .26) !important; }
 .fc .fc-button-primary:disabled { opacity: .45; }
 .fc .fc-button-group > .fc-button { border-radius: 0; }
 .fc .fc-button-group > .fc-button:first-child { border-radius: var(--ig-radius-pill) 0 0 var(--ig-radius-pill); }
@@ -798,7 +792,7 @@ body:not(.logged-out) > .auth-page { display: none; }
 .auth-panel { padding: 44px; max-height: calc(100vh - 64px); overflow: auto; }
 .auth-tabs { display: flex; gap: 2px; margin-bottom: 28px; padding: 4px; border-radius: var(--ig-radius-pill); background: var(--ig-color-surface-tonal); }
 .auth-tab { flex: 1; min-height: 44px; border: 0; border-radius: var(--ig-radius-pill); background: transparent; color: var(--ig-color-text-muted); font-weight: var(--ig-weight-semibold); cursor: pointer; transition: background var(--ig-dur-base) var(--ig-ease-spring), box-shadow var(--ig-dur-base) var(--ease); }
-.auth-tab.active { background: var(--ig-color-accent); color: var(--ig-gray-900); box-shadow: 0 4px 12px rgba(0, 0, 0, .14); }
+.auth-tab.active { background: var(--ig-color-accent); color: var(--ig-gray-900); box-shadow: 0 4px 12px rgba(78, 161, 26, .26); }
 .auth-form { display: grid; gap: var(--ig-space-4); }
 .auth-form h2 { font-size: 28px; font-weight: var(--ig-weight-extrabold); letter-spacing: var(--ig-tracking-display); }
 .auth-form > p { margin: -8px 0 4px; color: var(--ig-color-text-muted); }
@@ -1231,6 +1225,57 @@ header .brand-logo { margin-right: 2px; }
   .stat-strip { margin: 8px 0; gap: 6px; }
 }
 
+
+/* Color de marca: vuelve el verde lima en botones, selección y tarjetas destacadas (la dona sigue en azul y ámbar) */
+.primary-button { --ic: var(--ig-green-900); box-shadow: 0 6px 16px rgba(78, 161, 26, .30); --ig-icon-tint: rgba(23, 51, 11, .2); }
+.primary-button:hover { box-shadow: 0 10px 22px rgba(78, 161, 26, .38); }
+.nav-item.active { background: var(--ig-color-action); color: var(--ig-color-action-text); box-shadow: 0 6px 16px rgba(78, 161, 26, .26); --ic: var(--ig-green-900); --ig-icon-tint: rgba(23, 51, 11, .2); }
+@media (max-width: 800px) { .nav-item.active { background: transparent; box-shadow: none; } .nav-item.active svg { background: var(--ig-green-400); --ic: var(--ig-green-900); } }
+.quick-tile--main { background: var(--ig-green-400); box-shadow: 0 8px 20px rgba(78, 161, 26, .26); --ic: var(--ig-green-900); --ig-icon-tint: rgba(23, 51, 11, .22); }
+.chip[aria-pressed="true"] { background: var(--ig-green-400); color: var(--ig-green-900); }
+.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { background: var(--ig-green-400); color: var(--ig-green-900); }
+.drop--action { background: var(--ig-green-400); color: var(--ig-green-900); }
+.drop--action > summary { --ic: var(--ig-green-900); --ig-icon-tint: rgba(23, 51, 11, .2); }
+.drop--action > summary:hover { background: var(--ig-green-500); }
+.fc .fc-list-day-cushion { background: var(--ig-green-900) !important; }
+.fc .fc-list-day-text { color: #fff; }
+.fc .fc-list-day-side-text { color: var(--ig-green-400); opacity: 1; }
+.fc .fc-list-event:hover td { background: var(--ig-green-50); }
+.fc .fc-day-today .fc-daygrid-day-frame { background: var(--ig-green-100); box-shadow: inset 0 0 0 2px var(--ig-green-400); }
+.money-tabs .segmented-btn[aria-selected="true"] { background: var(--ig-green-400); color: var(--ig-green-900); box-shadow: none; }
+.quick-tile, .dashboard-card, .stat, .drop, .ccard, .clist-empty { background: var(--ig-green-50); }
+.dashboard-card > .ig-icon, .stat > .ig-icon { background: var(--ig-green-100); }
+.dashboard-card.profit { background: var(--ig-green-900); }
+.dashboard-card.profit .summary-label { color: var(--ig-green-200); }
+.dashboard-card.profit .dashboard-value { color: #fff; }
+.dashboard-card.profit > .ig-icon { background: var(--ig-green-400); --ic: var(--ig-green-900); }
+.chart-card, .ccard > summary:hover, .drop > summary:hover { background: var(--ig-green-100); }
+.chart-card { background: var(--ig-green-50); }
+.ccard-ico { background: #fff; }
+.ccard[open] > summary { background: var(--ig-green-100); }
+.back-nav, header .icon-button, .select-chip, .more-btn, .chip { background: var(--ig-green-100); }
+.back-nav:hover, header .icon-button:hover, .more-btn:hover, .chip:hover { background: var(--ig-green-200); }
+.chip[aria-pressed="true"] { background: var(--ig-green-400); }
+.fc .fc-button-primary:not(:disabled).fc-button-active { background: var(--ig-green-400); }
+
+/* Perfil y banner de Inicio */
+.profile-card { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 12px 14px; border-radius: var(--ig-radius-xl); background: var(--ig-green-900); color: #fff; }
+.profile-avatar { display: grid; place-items: center; width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--ig-green-400); color: var(--ig-green-900); font-size: 19px; font-weight: var(--ig-weight-extrabold); box-shadow: 0 0 0 3px rgba(168, 255, 108, .35); }
+.profile-info { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.profile-hello { font-size: 12px; color: var(--ig-green-200); }
+.profile-name { font-size: 18px; font-weight: var(--ig-weight-extrabold); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-meta { font-size: 12.5px; color: var(--ig-green-200); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--ig-radius-pill); background: rgba(168, 255, 108, .16); color: var(--ig-green-300); font-size: 12px; font-weight: var(--ig-weight-bold); flex: none; --ic: var(--ig-green-400); }
+.profile-badge .ig-icon { width: 16px; height: 16px; }
+.banner { position: relative; margin-bottom: 14px; border-radius: var(--ig-radius-xl); overflow: hidden; background: var(--ig-green-100); }
+.banner-track { display: flex; transition: transform .5s var(--ease); }
+.banner-slide { position: relative; flex: 0 0 100%; display: block; aspect-ratio: 8 / 3; border: 0; padding: 0; background: none; cursor: pointer; }
+.banner-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.banner-dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 6px; }
+.banner-dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .6); cursor: pointer; transition: width var(--ig-dur-fast) var(--ease), background var(--ig-dur-fast) var(--ease); }
+.banner-dot[aria-current="true"] { width: 20px; border-radius: 4px; background: #fff; }
+@media (max-width: 520px) { .profile-badge span { display: none; } }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
@@ -1580,6 +1625,19 @@ header .brand-logo { margin-right: 2px; }
     </section>
 
     <section class="app-view" id="dashboardView" data-view-panel="dashboard">
+      <div class="profile-card" id="profileCard">
+        <div class="profile-avatar" id="profileAvatar" aria-hidden="true">IG</div>
+        <div class="profile-info"><span class="profile-hello" id="profileHello">Hola</span><strong class="profile-name" id="profileName">Mi negocio</strong><span class="profile-meta" id="profileMeta"></span></div>
+        <span class="profile-badge" id="profileBadge"><svg class="ig-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cuenta activa</span></span>
+      </div>
+      <div class="banner" id="homeBanner" role="region" aria-roledescription="carrusel" aria-label="Novedades">
+        <div class="banner-track" id="bannerTrack">
+          <button class="banner-slide" type="button" data-go="whatsapp-settings"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMjQwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQThGRjZDIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN0ZEQjQxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjU2MCIgY3k9Ii0xMCIgcj0iMTIwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTIiLz48Y2lyY2xlIGN4PSI0NzAiIGN5PSIyNjAiIHI9IjExMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEwIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwMCw0MCkiPjxyZWN0IHg9IjAiIHk9IjEwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjY0IiByeD0iMjIiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMzAgNzQgMjIgOTYgNTQgNzRaIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTgiIHk9IjMwIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjkiIHJ4PSI0LjUiIGZpbGw9IiNBOEZGNkMiLz48cmVjdCB4PSIxOCIgeT0iNDgiIHdpZHRoPSI3MCIgaGVpZ2h0PSI5IiByeD0iNC41IiBmaWxsPSIjRDZERkNCIi8+CjxyZWN0IHg9IjYwIiB5PSIxMDQiIHdpZHRoPSIxNTAiIGhlaWdodD0iNTgiIHJ4PSIyMCIgZmlsbD0iIzE3MzMwQiIvPjxwYXRoIGQ9Ik0xOTAgMTYyIDIwMCAxODIgMTY4IDE2MloiIGZpbGw9IiMxNzMzMEIiLz48Y2lyY2xlIGN4PSI5NiIgY3k9IjEzMyIgcj0iNyIgZmlsbD0iI0E4RkY2QyIvPjxjaXJjbGUgY3g9IjEyNiIgY3k9IjEzMyIgcj0iNyIgZmlsbD0iI0E4RkY2QyIvPjxyZWN0IHg9IjE0NiIgeT0iMTI5IiB3aWR0aD0iNDIiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiNBOEZGNkMiIG9wYWNpdHk9Ii42Ii8+PC9nPgo8dGV4dCB4PSIzNiIgeT0iMTA0IiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MzMwQiI+VHUgYXNpc3RlbnRlIGRlIElBPC90ZXh0Pgo8dGV4dCB4PSIzNiIgeT0iMTQwIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MzMwQiI+YXRpZW5kZSBwb3IgV2hhdHNBcHA8L3RleHQ+Cjx0ZXh0IHg9IjM2IiB5PSIxNzYiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1IiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMjk1NjBDIj5SZXNwb25kZSB5IGFnZW5kYSBwb3IgdGksIDI0Lzc8L3RleHQ+Cjwvc3ZnPg==" alt="Tu asistente de IA atiende por WhatsApp" /></button>
+          <button class="banner-slide" type="button" data-go="income"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMjQwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQ0ZGRkE2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQThGRjZDIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjU2MCIgY3k9Ii0xMCIgcj0iMTIwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTIiLz48Y2lyY2xlIGN4PSI0NzAiIGN5PSIyNjAiIHI9IjExMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEwIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5NSwzMCkiPjxyZWN0IHg9IjAiIHk9IjUwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjEzMCIgcng9IjIyIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMCIgeT0iNzYiIHdpZHRoPSIxOTAiIGhlaWdodD0iMjIiIGZpbGw9IiMxNzMzMEIiLz48cmVjdCB4PSIxOCIgeT0iMTE2IiB3aWR0aD0iNzAiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjQThGRjZDIi8+PHJlY3QgeD0iMTgiIHk9IjEzNiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI0Q2REZDQiIvPgo8Y2lyY2xlIGN4PSIxNTAiIGN5PSIxNDAiIHI9IjI2IiBmaWxsPSIjQThGRjZDIi8+PHRleHQgeD0iMTUwIiB5PSIxNTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MzMwQiI+JDwvdGV4dD4KPHBhdGggZD0iTTIwIDM2IDcwIDE0IDExMCAyOCAxNzAgLTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MzMwQiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+Cjx0ZXh0IHg9IjM2IiB5PSIxMDQiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMTczMzBCIj5Db2JyYSB5IGNvbnRyb2xhPC90ZXh0Pgo8dGV4dCB4PSIzNiIgeT0iMTQwIiBmb250LWZhbWlseT0iUGx1cyBKYWthcnRhIFNhbnMsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzE3MzMwQiI+dHVzIGdhc3RvczwvdGV4dD4KPHRleHQgeD0iMzYiIHk9IjE3NiIgZm9udC1mYW1pbHk9IlBsdXMgSmFrYXJ0YSBTYW5zLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyOTU2MEMiPkluZ3Jlc29zLCBwYWdvcyBwZW5kaWVudGVzIHkgZ2FuYW5jaWE8L3RleHQ+Cjwvc3ZnPg==" alt="Cobra y controla tus gastos" /></button>
+          <button class="banner-slide" type="button" data-go="calendar"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgMjQwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQkRGRjg4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN0ZEQjQxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI2NDAiIGhlaWdodD0iMjQwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjU2MCIgY3k9Ii0xMCIgcj0iMTIwIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTIiLz48Y2lyY2xlIGN4PSI0NzAiIGN5PSIyNjAiIHI9IjExMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjEwIi8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQxMCwyNCkiPjxyZWN0IHg9IjAiIHk9IjIyIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE1NiIgcng9IjI0IiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMCIgeT0iMjIiIHdpZHRoPSIxNzAiIGhlaWdodD0iNDQiIHJ4PSIyNCIgZmlsbD0iIzE3MzMwQiIvPjxyZWN0IHg9IjAiIHk9IjQ2IiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjMTczMzBCIi8+PHJlY3QgeD0iMzgiIHk9IjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIzMCIgcng9IjUiIGZpbGw9IiNBOEZGNkMiLz48cmVjdCB4PSIxMjIiIHk9IjYiIHdpZHRoPSIxMCIgaGVpZ2h0PSIzMCIgcng9IjUiIGZpbGw9IiNBOEZGNkMiLz4KPGNpcmNsZSBjeD0iMzAiIGN5PSI5MiIgcj0iOSIgZmlsbD0iI0U3RURERiIvPjxjaXJjbGUgY3g9IjY3IiBjeT0iOTIiIHI9IjkiIGZpbGw9IiNBOEZGNkMiLz48Y2lyY2xlIGN4PSIxMDQiIGN5PSI5MiIgcj0iOSIgZmlsbD0iI0U3RURERiIvPjxjaXJjbGUgY3g9IjE0MSIgY3k9IjkyIiByPSI5IiBmaWxsPSIjRTdFRERGIi8+PGNpcmNsZSBjeD0iMzAiIGN5PSIxMjQiIHI9IjkiIGZpbGw9IiNFN0VEREYiLz48Y2lyY2xlIGN4PSI2NyIgY3k9IjEyNCIgcj0iOSIgZmlsbD0iI0U3RURERiIvPjxjaXJjbGUgY3g9IjEwNCIgY3k9IjEyNCIgcj0iOSIgZmlsbD0iI0U3RURERiIvPjxjaXJjbGUgY3g9IjE0MSIgY3k9IjEyNCIgcj0iOSIgZmlsbD0iI0E4RkY2QyIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iMTU2IiByPSI5IiBmaWxsPSIjRTdFRERGIi8+PGNpcmNsZSBjeD0iNjciIGN5PSIxNTYiIHI9IjkiIGZpbGw9IiNFN0VEREYiLz48Y2lyY2xlIGN4PSIxMDQiIGN5PSIxNTYiIHI9IjkiIGZpbGw9IiNBOEZGNkMiLz48Y2lyY2xlIGN4PSIxNDEiIGN5PSIxNTYiIHI9IjkiIGZpbGw9IiNFN0VEREYiLz48L2c+Cjx0ZXh0IHg9IjM2IiB5PSIxMDQiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMTczMzBCIj5BZ2VuZGEgc2luIGNydWNlcyw8L3RleHQ+Cjx0ZXh0IHg9IjM2IiB5PSIxNDAiIGZvbnQtZmFtaWx5PSJQbHVzIEpha2FydGEgU2FucyxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMwIiBmb250LXdlaWdodD0iODAwIiBmaWxsPSIjMTczMzBCIj5jb24gdHUgaG9yYXJpbzwvdGV4dD4KPHRleHQgeD0iMzYiIHk9IjE3NiIgZm9udC1mYW1pbHk9IlBsdXMgSmFrYXJ0YSBTYW5zLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMyOTU2MEMiPkNhbGVuZGFyaW8gcG9yIG1lcywgc2VtYW5hIHkgZMOtYTwvdGV4dD4KPC9zdmc+" alt="Agenda sin cruces, con tu horario" /></button>
+        </div>
+        <div class="banner-dots" id="bannerDots"></div>
+      </div>
       <div class="quick-grid" role="group" aria-label="Acciones rápidas">
         <button class="quick-tile quick-tile--main" type="button" data-go="expenses" data-focus="expenseDescription">
           <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-wallet"/></svg><span>Registrar gasto</span>
@@ -3505,6 +3563,32 @@ window.createWhatsAppSettings = function ({ apiFetch, parseApiResponse }) {
   }
   document.getElementById('unpaidSort').addEventListener('change', paintUnpaid);
 
+
+  /* Perfil y banner de Inicio */
+  function paintProfile() {
+    const name = document.getElementById('brandName').textContent.trim() || 'Mi negocio';
+    document.getElementById('profileName').textContent = name;
+    document.getElementById('profileAvatar').textContent = name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    const hour = new Date().getHours();
+    document.getElementById('profileHello').textContent = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
+    const roles = { super_admin: 'Super administrador', admin: 'Administrador' };
+    document.getElementById('profileMeta').textContent = [currentUser?.username, roles[currentUser?.role] || 'Administrador'].filter(Boolean).join(' · ');
+  }
+  (function setupBanner() {
+    const track = document.getElementById('bannerTrack');
+    const dots = document.getElementById('bannerDots');
+    const slides = track.children.length;
+    let index = 0; let timer;
+    for (let i = 0; i < slides; i += 1) {
+      const dot = document.createElement('button'); dot.type = 'button'; dot.className = 'banner-dot'; dot.setAttribute('aria-label', `Ver imagen ${i + 1}`);
+      dot.addEventListener('click', (event) => { event.stopPropagation(); show(i); start(); });
+      dots.append(dot);
+    }
+    function show(i) { index = (i + slides) % slides; track.style.transform = `translateX(-${index * 100}%)`; [...dots.children].forEach((d, n) => d.setAttribute('aria-current', String(n === index))); }
+    function start() { window.clearInterval(timer); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => { if (document.visibilityState === 'visible') show(index + 1); }, 5000); }
+    show(0); start();
+  })();
+
   /* Botón "Volver" del encabezado: reemplaza al nombre de la pantalla */
   const navBack = document.getElementById('navBack');
   function backTarget() {
@@ -4603,6 +4687,7 @@ window.createWhatsAppSettings = function ({ apiFetch, parseApiResponse }) {
       if (settings.businessProfile?.businessName) {
         document.getElementById('brandName').textContent = settings.businessProfile.businessName;
       }
+      paintProfile();
       expenseDate.value = businessToday();
       updateExpenseTransferFields();
 

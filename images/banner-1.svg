@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" preserveAspectRatio="xMidYMid meet">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8FF6C"/><stop offset="1" stop-color="#7FDB41"/></linearGradient></defs>
+<rect width="640" height="240" fill="url(#g)"/>
+<circle cx="560" cy="-10" r="120" fill="#fff" opacity=".12"/><circle cx="470" cy="260" r="110" fill="#fff" opacity=".10"/>
+<g transform="translate(400,40)"><rect x="0" y="10" width="170" height="64" rx="22" fill="#fff"/><path d="M30 74 22 96 54 74Z" fill="#fff"/><rect x="18" y="30" width="110" height="9" rx="4.5" fill="#A8FF6C"/><rect x="18" y="48" width="70" height="9" rx="4.5" fill="#D6DFCB"/>
+<rect x="60" y="104" width="150" height="58" rx="20" fill="#17330B"/><path d="M190 162 200 182 168 162Z" fill="#17330B"/><circle cx="96" cy="133" r="7" fill="#A8FF6C"/><circle cx="126" cy="133" r="7" fill="#A8FF6C"/><rect x="146" y="129" width="42" height="8" rx="4" fill="#A8FF6C" opacity=".6"/></g>
+<text x="36" y="104" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="30" font-weight="800" fill="#17330B">Tu asistente de IA</text>
+<text x="36" y="140" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="30" font-weight="800" fill="#17330B">atiende por WhatsApp</text>
+<text x="36" y="176" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="15" font-weight="500" fill="#29560C">Responde y agenda por ti, 24/7</text>
+</svg>

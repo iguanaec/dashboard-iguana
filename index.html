@@ -261,6 +261,19 @@
     </section>
 
     <section class="app-view" id="dashboardView" data-view-panel="dashboard">
+      <div class="profile-card" id="profileCard">
+        <div class="profile-avatar" id="profileAvatar" aria-hidden="true">IG</div>
+        <div class="profile-info"><span class="profile-hello" id="profileHello">Hola</span><strong class="profile-name" id="profileName">Mi negocio</strong><span class="profile-meta" id="profileMeta"></span></div>
+        <span class="profile-badge" id="profileBadge"><svg class="ig-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cuenta activa</span></span>
+      </div>
+      <div class="banner" id="homeBanner" role="region" aria-roledescription="carrusel" aria-label="Novedades">
+        <div class="banner-track" id="bannerTrack">
+          <button class="banner-slide" type="button" data-go="whatsapp-settings"><img src="images/banner-1.svg" alt="Tu asistente de IA atiende por WhatsApp" /></button>
+          <button class="banner-slide" type="button" data-go="income"><img src="images/banner-2.svg" alt="Cobra y controla tus gastos" /></button>
+          <button class="banner-slide" type="button" data-go="calendar"><img src="images/banner-3.svg" alt="Agenda sin cruces, con tu horario" /></button>
+        </div>
+        <div class="banner-dots" id="bannerDots"></div>
+      </div>
       <div class="quick-grid" role="group" aria-label="Acciones rápidas">
         <button class="quick-tile quick-tile--main" type="button" data-go="expenses" data-focus="expenseDescription">
           <svg class="ig-icon ig-icon--lg" aria-hidden="true"><use href="#i-wallet"/></svg><span>Registrar gasto</span>
@@ -1637,6 +1650,32 @@
   }
   document.getElementById('unpaidSort').addEventListener('change', paintUnpaid);
 
+
+  /* Perfil y banner de Inicio */
+  function paintProfile() {
+    const name = document.getElementById('brandName').textContent.trim() || 'Mi negocio';
+    document.getElementById('profileName').textContent = name;
+    document.getElementById('profileAvatar').textContent = name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    const hour = new Date().getHours();
+    document.getElementById('profileHello').textContent = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
+    const roles = { super_admin: 'Super administrador', admin: 'Administrador' };
+    document.getElementById('profileMeta').textContent = [currentUser?.username, roles[currentUser?.role] || 'Administrador'].filter(Boolean).join(' · ');
+  }
+  (function setupBanner() {
+    const track = document.getElementById('bannerTrack');
+    const dots = document.getElementById('bannerDots');
+    const slides = track.children.length;
+    let index = 0; let timer;
+    for (let i = 0; i < slides; i += 1) {
+      const dot = document.createElement('button'); dot.type = 'button'; dot.className = 'banner-dot'; dot.setAttribute('aria-label', `Ver imagen ${i + 1}`);
+      dot.addEventListener('click', (event) => { event.stopPropagation(); show(i); start(); });
+      dots.append(dot);
+    }
+    function show(i) { index = (i + slides) % slides; track.style.transform = `translateX(-${index * 100}%)`; [...dots.children].forEach((d, n) => d.setAttribute('aria-current', String(n === index))); }
+    function start() { window.clearInterval(timer); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => { if (document.visibilityState === 'visible') show(index + 1); }, 5000); }
+    show(0); start();
+  })();
+
   /* Botón "Volver" del encabezado: reemplaza al nombre de la pantalla */
   const navBack = document.getElementById('navBack');
   function backTarget() {
@@ -2735,6 +2774,7 @@
       if (settings.businessProfile?.businessName) {
         document.getElementById('brandName').textContent = settings.businessProfile.businessName;
       }
+      paintProfile();
       expenseDate.value = businessToday();
       updateExpenseTransferFields();
 
