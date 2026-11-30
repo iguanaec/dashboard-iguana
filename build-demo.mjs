@@ -19,7 +19,7 @@ let html = read('index.html')
   .replace(/href="images\/favicon-32\.png"/, () => `href="${b64('images/favicon-32.png', 'image/png')}"`)
   .replace(/href="images\/apple-touch-icon\.png"/, () => `href="${b64('images/apple-touch-icon.png', 'image/png')}"`)
   .replace(/src="images\/apple-touch-icon\.png"/g, () => `src="${b64('images/apple-touch-icon.png', 'image/png')}"`)
-  .replace(/src="images\/(banner-\d)\.svg"/g, (_m, n) => `src="${b64(`images/${n}.svg`, 'image/svg+xml')}"`)
+  .replace(/src="images\/(banner-\d)\.jpg"/g, (_m, n) => `src="${b64(`images/${n}.jpg`, 'image/jpeg')}"`)
   .replace(/src="images\/logo-iguana\.webp"/g, () => `src="${b64('images/logo-iguana.webp', 'image/webp')}"`);
 
 writeFileSync(join(here, 'panel-iguana.html'), html);

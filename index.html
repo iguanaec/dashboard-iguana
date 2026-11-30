@@ -261,16 +261,19 @@
     </section>
 
     <section class="app-view" id="dashboardView" data-view-panel="dashboard">
-      <div class="profile-card" id="profileCard">
-        <div class="profile-avatar" id="profileAvatar" aria-hidden="true">IG</div>
-        <div class="profile-info"><span class="profile-hello" id="profileHello">Hola</span><strong class="profile-name" id="profileName">Mi negocio</strong><span class="profile-meta" id="profileMeta"></span></div>
-        <span class="profile-badge" id="profileBadge"><svg class="ig-icon" aria-hidden="true"><use href="#i-check"/></svg><span>Cuenta activa</span></span>
+      <div class="greeting" id="profileCard">
+        <div class="greeting-text"><span class="greeting-hello" id="profileHello">Buenas noches,</span><strong class="greeting-name" id="profileName">Mi negocio</strong></div>
+        <div class="greeting-actions">
+          <button class="icon-button" type="button" data-go="settings" title="Ajustes" aria-label="Ajustes"><svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg></button>
+          <button class="icon-button" type="button" id="homeRefresh" title="Volver a cargar" aria-label="Actualizar"><svg class="ig-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+          <button class="icon-button" type="button" id="homeLogout" title="Cerrar la sesión" aria-label="Salir"><svg class="ig-icon" aria-hidden="true"><use href="#i-logout"/></svg></button>
+        </div>
       </div>
       <div class="banner" id="homeBanner" role="region" aria-roledescription="carrusel" aria-label="Novedades">
         <div class="banner-track" id="bannerTrack">
-          <button class="banner-slide" type="button" data-go="whatsapp-settings"><img src="images/banner-1.svg" alt="Tu asistente de IA atiende por WhatsApp" /></button>
-          <button class="banner-slide" type="button" data-go="income"><img src="images/banner-2.svg" alt="Cobra y controla tus gastos" /></button>
-          <button class="banner-slide" type="button" data-go="calendar"><img src="images/banner-3.svg" alt="Agenda sin cruces, con tu horario" /></button>
+          <button class="banner-slide" type="button" data-go="customers"><img src="images/banner-1.jpg" alt="Salón de belleza" /><span class="banner-cap"><b>Tus clientes, en un solo lugar</b><small>Historial y contacto al instante</small></span></button>
+          <button class="banner-slide" type="button" data-go="income"><img src="images/banner-2.jpg" alt="Atención y cobro en el mostrador" /><span class="banner-cap"><b>Cobra sin complicaciones</b><small>Pagos, saldos y ganancia del mes</small></span></button>
+          <button class="banner-slide" type="button" data-go="calendar"><img src="images/banner-3.jpg" alt="Agenda con calendario" /><span class="banner-cap"><b>Tu agenda, siempre al día</b><small>Mes, semana y día</small></span></button>
         </div>
         <div class="banner-dots" id="bannerDots"></div>
       </div>
@@ -1655,12 +1658,11 @@
   function paintProfile() {
     const name = document.getElementById('brandName').textContent.trim() || 'Mi negocio';
     document.getElementById('profileName').textContent = name;
-    document.getElementById('profileAvatar').textContent = name.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
     const hour = new Date().getHours();
-    document.getElementById('profileHello').textContent = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
-    const roles = { super_admin: 'Super administrador', admin: 'Administrador' };
-    document.getElementById('profileMeta').textContent = [currentUser?.username, roles[currentUser?.role] || 'Administrador'].filter(Boolean).join(' · ');
+    document.getElementById('profileHello').textContent = `${hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches'},`;
   }
+  document.getElementById('homeRefresh').addEventListener('click', () => refreshAppointments.click());
+  document.getElementById('homeLogout').addEventListener('click', () => mobileLogout.click());
   (function setupBanner() {
     const track = document.getElementById('bannerTrack');
     const dots = document.getElementById('bannerDots');
@@ -2329,6 +2331,7 @@
     for (const panel of viewPanels) panel.hidden = panel.dataset.viewPanel !== view;
     for (const tab of document.querySelectorAll('.money-tabs [data-go]')) tab.setAttribute('aria-selected', String(tab.dataset.go === view));
     refreshAppointments.hidden = view === 'invoices';
+    document.body.dataset.view = view;
     updateBack();
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     if (view === 'settings') {
