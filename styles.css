@@ -1342,3 +1342,90 @@ body[data-view="dashboard"] { --header-h: 0px; }
 .nav-item.tour-target, .greeting-actions .tour-target { border-radius: 16px; }
 .quick-grid.tour-target { border-radius: 24px; box-shadow: 0 0 0 3px var(--ig-green-400), 0 0 0 7px rgba(168, 255, 108, .35) !important; outline: 8px solid transparent !important; }
 @media (max-width: 800px) { .tour-actions { position: static; margin: 18px 0 0; padding: 0; } }
+
+
+/* =========================================================
+   v7 · identidad iguana.ec, con medida: cielo y nubes, títulos Anton,
+   tinta para lo seleccionado, iconos lima y la iguana en la bienvenida
+   ========================================================= */
+:root {
+  --ink: #1E1F1D;
+  --sky: linear-gradient(180deg, #2c63b4 0%, #4b8fdc 42%, #8cc4ef 68%, #dcf6b4 88%, #fff 100%);
+  --font-title: "Anton", "Impact", var(--ig-font-sans);
+  --ig-gray-900: #1E1F1D;
+  --ig-color-text: #1E1F1D;
+}
+
+/* Títulos como en el sitio */
+h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-title,
+.view-header h2, .customers-hero h2, .ai-hero h2, .auth-intro h1, .auth-form h2 {
+  font-family: var(--font-title); font-weight: 400; letter-spacing: .012em; text-transform: uppercase;
+}
+.dashboard-section-title, .home-title { font-size: 18px; }
+.fc .fc-toolbar-title { font-size: 24px; }
+
+/* Inicio: cielo con nubes detrás del saludo */
+.greeting { position: relative; isolation: isolate; align-items: flex-start; margin: 0 0 -54px; padding: 22px 18px 78px; border-radius: 24px; background: var(--sky); }
+.greeting::before, .greeting::after { content: ""; position: absolute; z-index: -1; background: center / contain no-repeat; pointer-events: none; }
+.greeting::before { width: 58px; height: 34px; top: 16px; right: 126px; background-image: url("images/nube-1.webp"); }
+.greeting::after { width: 40px; height: 26px; left: 46%; top: 66px; background-image: url("images/nube-3.webp"); }
+.greeting .greeting-hello { color: #fff; }
+.greeting .greeting-name { color: var(--ig-green-400); font-size: 32px; line-height: 1.15; letter-spacing: .012em; }
+.greeting .greeting-actions .icon-button { background: rgba(255, 255, 255, .94); border-color: transparent; }
+.banner { position: relative; }
+@media (max-width: 800px) {
+  .greeting { margin: -16px calc(-1 * max(16px, env(safe-area-inset-right))) -54px calc(-1 * max(16px, env(safe-area-inset-left))); padding: calc(20px + env(safe-area-inset-top)) 16px 78px; border-radius: 0; }
+}
+
+/* Iconos lima sobre tinta, como las tarjetas del sitio */
+.quick-tile .ig-icon, .hub-icon { background: var(--ink); --ig-icon-tint: rgba(168, 255, 108, .3); }
+.quick-tile .ig-icon, .hub-icon .ig-icon { --ic: var(--ig-green-400); }
+.dashboard-card.profit { background: var(--ink); }
+
+/* Lo seleccionado, en tinta */
+.nav-item.active { background: var(--ink); color: #fff; box-shadow: none; --ic: var(--ig-green-400); --ig-icon-tint: rgba(168, 255, 108, .3); }
+.nav-item.active .ig-icon { --ic: var(--ig-green-400); }
+@media (max-width: 800px) {
+  .nav-item.active { background: transparent; color: var(--ink); }
+  .nav-item.active svg { background: var(--ink); --ic: var(--ig-green-400); }
+}
+.chip[aria-pressed="true"],
+.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active,
+.auth-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none !important; }
+.money-tabs .segmented-btn[aria-selected="true"] { background: var(--ink); border-color: var(--ink) !important; color: #fff; box-shadow: none; --ic: var(--ig-green-400); }
+.money-tabs .segmented-btn[aria-selected="true"] .ig-icon { --ic: var(--ig-green-400); }
+
+/* Flecha en círculo del sitio, solo en las acciones de entrada */
+#loginForm .primary-button, #registerForm .primary-button, #firstStepsNext { display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
+#loginForm .primary-button::after, #registerForm .primary-button::after, #firstStepsNext::after { content: "↗"; display: grid; place-items: center; width: 28px; height: 28px; margin-right: -8px; border-radius: 50%; background: var(--ink); color: var(--ig-green-400); font: 700 15px/1 var(--ig-font-sans); }
+#firstStepsNext[hidden] { display: none; }
+
+/* Acceso: el cielo y la iguana en lugar del panel verde oscuro */
+.auth-intro { padding-bottom: 260px; background: url("images/iguana-roca.webp") center bottom 14px / min(430px, 96%) auto no-repeat, var(--sky); }
+.auth-intro::after { width: 58px; height: 34px; top: auto; right: 24px; bottom: 138px; background: url("images/nube-1.webp") center / contain no-repeat; clip-path: none; }
+.auth-intro h1 { color: var(--ig-green-400); }
+.auth-intro p { opacity: 1; color: #fff; }
+@media (max-width: 800px) {
+  .auth-intro { padding: 28px 24px 178px; background-size: 300px auto, auto; background-position: center bottom 6px, center; }
+  .auth-intro h1 { font-size: 30px; }
+  .auth-intro p { font-size: 15px; line-height: 1.5; }
+}
+
+/* Bienvenida: la iguana en el primer paso */
+.tour-welcome .tour-icon { width: 100%; height: 132px; margin-bottom: 14px; border-radius: 18px; background: url("images/iguana-roca.webp") center 62% / auto 100% no-repeat, linear-gradient(180deg, #4b8fdc 0%, #8cc4ef 60%, #dcf6b4 100%); }
+.tour-welcome .tour-icon .ig-icon { display: none; }
+.tour-card h2 { font-size: 24px; line-height: 1.2; }
+
+/* Tutoriales: tarjeta oscura con la iguana */
+.tuto-hero { position: relative; min-height: 112px; padding-right: 150px; overflow: hidden; border-color: var(--ink); background: url("images/iguana-roca.webp") right -8px center / 150px auto no-repeat, var(--ink); color: #fff; }
+.tuto-hero > .hub-icon, .tuto-hero > .ig-icon { display: none; }
+.tuto-hero-copy strong { font-family: var(--font-title); font-size: 21px; font-weight: 400; letter-spacing: .012em; line-height: 1.2; text-transform: uppercase; color: var(--ig-green-400); }
+.tuto-hero-copy small { color: rgba(255, 255, 255, .78); }
+.tuto-steps li::before { background: var(--ink); color: var(--ig-green-400); }
+
+/* En escritorio el banner no debe tapar el cielo */
+@media (min-width: 801px) { .banner-slide { aspect-ratio: auto; height: 240px; } .banner-slide img { width: 100%; height: 100%; object-fit: cover; } }
+
+/* Semana sin horas (una regla móvil anterior las volvía a mostrar) */
+.fc .fc-listWeek-view .fc-list-event td.fc-list-event-time,
+.fc .fc-listWeek-view .fc-list-event td.fc-list-event-graphic { display: none !important; }

@@ -9,7 +9,8 @@ const read = (f) => readFileSync(join(here, f), 'utf8');
 const b64 = (f, mime) => `data:${mime};base64,${readFileSync(join(here, f)).toString('base64')}`;
 const safe = (js) => js.replace(/<\/script/gi, '<\\/script');
 
-const css = ['design-system/tokens.css', 'styles.css'].map(read).join('\n');
+const css = ['design-system/tokens.css', 'styles.css'].map(read).join('\n')
+  .replace(/url\("images\/([\w-]+)\.webp"\)/g, (_m, n) => `url("${b64(`images/${n}.webp`, 'image/webp')}")`);
 
 let html = read('index.html')
   .replace(/<link href="design-system\/tokens\.css"[^>]*>\n<link href="styles\.css"[^>]*>/, () => `<style>\n${css}\n</style>`)

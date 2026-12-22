@@ -50,6 +50,12 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 | 9 | Recuperarse de errores | Mensajes en rojo con icono que dicen qué pasó y qué hacer |
 | 10 | Ayuda y documentación | Textos de ayuda bajo los campos delicados, tooltips en los botones, tour de primeros pasos |
 
+## Identidad de iguana.ec
+
+Tomado del sitio, con medida (bloque `v7` al final de `styles.css`): cielo con nubes en Inicio y en el acceso, títulos en
+Anton, tinta `#1E1F1D` para lo seleccionado, iconos lima sobre tinta y la iguana (`images/iguana-roca.webp`) en el acceso,
+la bienvenida y Tutoriales. Las nubes (`images/nube-*.webp`) y la iguana vienen de https://iguana.ec.
+
 ## Archivos
 
 | Archivo | Qué contiene |
