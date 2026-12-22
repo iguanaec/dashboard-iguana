@@ -266,13 +266,17 @@
           <button class="icon-button" type="button" id="homeRefresh" title="Volver a cargar" aria-label="Actualizar"><svg class="ig-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
         </div>
       </div>
-      <div class="banner" id="homeBanner" role="region" aria-roledescription="carrusel" aria-label="Novedades">
+      <div class="widget" id="homeWidget" role="region" aria-label="Widget de Inicio">
+      <div class="widget-card" id="widgetCard" data-widget="next" aria-live="polite"></div>
+      <div class="banner" id="homeBanner" role="region" aria-roledescription="carrusel" aria-label="Novedades" hidden>
         <div class="banner-track" id="bannerTrack">
           <button class="banner-slide" type="button" data-go="customers"><img src="images/banner-1.jpg" alt="Salón de belleza" /><span class="banner-cap"><b>Tus clientes, en un solo lugar</b><small>Historial y contacto al instante</small></span></button>
           <button class="banner-slide" type="button" data-go="income"><img src="images/banner-2.jpg" alt="Atención y cobro en el mostrador" /><span class="banner-cap"><b>Cobra sin complicaciones</b><small>Pagos, saldos y ganancia del mes</small></span></button>
           <button class="banner-slide" type="button" data-go="calendar"><img src="images/banner-3.jpg" alt="Agenda con calendario" /><span class="banner-cap"><b>Tu agenda, siempre al día</b><small>Mes, semana y día</small></span></button>
         </div>
         <div class="banner-dots" id="bannerDots"></div>
+      </div>
+      <button class="widget-change" type="button" id="widgetChange" aria-haspopup="dialog">Mantén pulsado para cambiar</button>
       </div>
       <div class="quick-grid" role="group" aria-label="Acciones rápidas">
         <button class="quick-tile" type="button" data-go="expenses" data-focus="expenseDescription">
@@ -469,7 +473,7 @@
         </details>
         <details class="drop tuto">
           <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Personalizar tu Inicio</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="drop-body"><ol class="tuto-steps"><li>Mantén pulsado un bloque (Pagos pendientes, Resumen, gráficos) por casi medio segundo.</li><li>Arrástralo a su nuevo lugar: el menú de la izquierda te muestra dónde queda.</li><li>Si quieres volver al orden original, usa <b>Restablecer orden</b> al final de Inicio.</li></ol><button class="text-button" type="button" data-go="dashboard">Ir al Inicio<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+          <div class="drop-body"><ol class="tuto-steps"><li>Mantén pulsado el widget de arriba para elegir qué muestra: siguiente cita, por cobrar, agenda de hoy, ganancia del mes o fotos.</li><li>Mantén pulsado un bloque (Pagos pendientes, Resumen, gráficos) por casi medio segundo.</li><li>Arrástralo a su nuevo lugar: el menú de la izquierda te muestra dónde queda.</li><li>Si quieres volver al orden original, usa <b>Restablecer orden</b> al final de Inicio.</li></ol><button class="text-button" type="button" data-go="dashboard">Ir al Inicio<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
         </details>
         <details class="drop tuto">
           <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-bot"/></svg><span>Configurar la IA y WhatsApp</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
@@ -714,6 +718,13 @@
       </div>
     </div>
   </div>
+</div>
+
+<div class="sheet-layer" id="widgetSheet" hidden>
+  <section class="widget-sheet" role="dialog" aria-modal="true" aria-labelledby="widgetSheetTitle">
+    <div class="sheet-head"><h2 id="widgetSheetTitle">Elige tu widget</h2><button class="icon-button" type="button" id="widgetSheetClose" aria-label="Cerrar"><svg class="ig-icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-options" id="widgetOptions"></div>
+  </section>
 </div>
 
 <div class="tour-layer" id="firstStepsTour" hidden>
@@ -1581,6 +1592,7 @@
     await parseApiResponse(response, 'No se pudo registrar el pago.');
     closeModal();
     await refreshDashboard();
+    if (activeView === 'dashboard') await loadFinancialDashboard();
   }
 
 
@@ -1759,6 +1771,196 @@
   })();
 
 
+  /* ---------- Widget de Inicio: se elige manteniéndolo pulsado ---------- */
+  const WIDGET_KEY = 'iguanaWidget';
+  const WIDGETS = [
+    { id: 'next', icon: 'calendar', name: 'Siguiente cita', text: 'Quién viene, a qué hora y si falta cobrar' },
+    { id: 'collect', icon: 'wallet', name: 'Por cobrar', text: 'Total pendiente y a quién cobrar primero' },
+    { id: 'today', icon: 'clock', name: 'Agenda de hoy', text: 'Tus citas del día de un vistazo' },
+    { id: 'month', icon: 'trend', name: 'Ganancia del mes', text: 'Ingresos frente a gastos' },
+    { id: 'photos', icon: 'star', name: 'Fotos', text: 'El carrusel de imágenes' },
+  ];
+  const widgetState = { appointments: null, dashboard: null, id: 'next' };
+  try { const saved = localStorage.getItem(WIDGET_KEY); if (WIDGETS.some((w) => w.id === saved)) widgetState.id = saved; } catch { /* widget por defecto */ }
+  const homeWidget = document.getElementById('homeWidget');
+  const widgetCard = document.getElementById('widgetCard');
+  const widgetSheet = document.getElementById('widgetSheet');
+  const widgetOptions = document.getElementById('widgetOptions');
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function widgetButton(label, className, onClick) {
+    const button = el('button', `wbtn ${className}`, label);
+    button.type = 'button';
+    button.addEventListener('click', onClick);
+    return button;
+  }
+  const widgetZone = () => currentSettings?.businessTimezone || 'America/Guayaquil';
+  const widgetTime = (iso) => new Date(iso).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: widgetZone() });
+  const widgetDay = (date) => new Intl.DateTimeFormat('en-CA', { timeZone: widgetZone() }).format(date);
+  const owed = (appt) => Math.max(0, Number(appt.price_cents || 0) - Number(appt.paid_cents || 0));
+  const activeAppointments = () => (widgetState.appointments || [])
+    .filter((a) => a.status !== 'cancelled' && a.start_at)
+    .sort((a, b) => new Date(a.start_at) - new Date(b.start_at));
+  const endOf = (a) => new Date(a.end_at || new Date(a.start_at).getTime() + 60 * 60000);
+
+  async function openFromWidget(appt, pay) {
+    if (!currentSettings) await refreshDashboard();
+    openModal(appt);
+    if (pay && !showPayment.disabled) showPayment.click();
+  }
+
+  function paymentTag(appt) {
+    if (appt.payment_status === 'paid') return el('span', 'wchip wchip--ok', 'Pagado');
+    const amount = owed(appt) ? ` · ${formatMoney(owed(appt))}` : '';
+    return el('span', 'wchip wchip--due', `${appt.payment_status === 'partial' ? 'Falta cobrar' : 'Sin cobrar'}${amount}`);
+  }
+
+  const widgetPainters = {
+    next(card) {
+      const now = new Date();
+      const upcoming = activeAppointments().filter((a) => endOf(a) > now);
+      const appt = upcoming[0];
+      card.append(el('span', 'wlabel', 'Siguiente cita'));
+      if (!appt) {
+        card.append(el('strong', 'wname', 'No tienes citas próximas'), widgetButton('Ver calendario ↗', 'wbtn--lime', () => switchView('calendar')));
+        return;
+      }
+      const start = new Date(appt.start_at);
+      const minutes = Math.round((start - now) / 60000);
+      const sameDay = widgetDay(start) === widgetDay(now);
+      const tomorrow = widgetDay(start) === widgetDay(new Date(now.getTime() + 86400000));
+      let when = sameDay ? 'Hoy' : tomorrow ? 'Mañana' : start.toLocaleDateString('es-EC', { weekday: 'long', day: 'numeric', month: 'short', timeZone: widgetZone() });
+      if (minutes <= 0) when = 'En curso';
+      else if (minutes < 60) when = `En ${minutes} min`;
+      else if (sameDay) when = `Hoy · en ${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ''}`;
+      const head = el('div', 'whead');
+      head.append(card.querySelector('.wlabel'), el('span', 'wwhen', when));
+      card.append(head);
+      const main = el('div', 'wmain');
+      const who = el('div', 'wwho');
+      who.append(el('strong', 'wname', appt.customer_name || 'Cliente'), el('span', 'wservice', appt.service_name || 'Servicio'), paymentTag(appt));
+      main.append(el('b', 'wbig', widgetTime(appt.start_at)), who);
+      const actions = el('div', 'wactions');
+      actions.append(widgetButton('Ver cita', 'wbtn--white', () => openFromWidget(appt, false)));
+      if (appt.payment_status !== 'paid' && appt.price_cents != null) actions.append(widgetButton('Cobrar ↗', 'wbtn--lime', () => openFromWidget(appt, true)));
+      card.append(main, actions);
+      if (upcoming[1]) {
+        const later = new Date(upcoming[1].start_at);
+        const day = widgetDay(later) === widgetDay(now) ? ''
+          : widgetDay(later) === widgetDay(new Date(now.getTime() + 86400000)) ? 'mañana '
+            : `${later.toLocaleDateString('es-EC', { weekday: 'short', day: 'numeric', timeZone: widgetZone() })} `;
+        card.append(el('span', 'wafter', `Después: ${day}${widgetTime(upcoming[1].start_at)} · ${upcoming[1].customer_name}`));
+      }
+    },
+    collect(card) {
+      const data = widgetState.dashboard;
+      card.append(el('span', 'wlabel', 'Por cobrar'));
+      if (!data) return;
+      const people = data.summary.unpaid_people;
+      const top = [...data.unpaid].sort((a, b) => Number(b.outstanding_cents) - Number(a.outstanding_cents))[0];
+      card.append(el('b', 'wbig', formatMoney(data.summary.outstanding_cents)), el('span', 'wname', `${people} persona${people === 1 ? '' : 's'} con saldo`));
+      if (top) card.append(el('span', 'wservice', `Primero: ${top.customer_name} · ${formatMoney(top.outstanding_cents)}`));
+      const actions = el('div', 'wactions');
+      actions.append(widgetButton('Ver cobros ↗', 'wbtn--ink', () => switchView('income')));
+      card.append(actions);
+    },
+    today(card) {
+      const today = widgetDay(new Date());
+      const list = activeAppointments().filter((a) => widgetDay(new Date(a.start_at)) === today);
+      const next = list.find((a) => endOf(a) > new Date());
+      card.append(el('span', 'wlabel', 'Agenda de hoy'), el('b', 'wbig', `${list.length} cita${list.length === 1 ? '' : 's'}`));
+      const times = el('div', 'wtimes');
+      for (const appt of list.slice(0, 8)) {
+        const state = appt === next ? 'next' : appt.payment_status === 'paid' ? 'ok' : 'due';
+        const chip = widgetButton(widgetTime(appt.start_at), `wtime wtime--${state}`, () => openFromWidget(appt, false));
+        chip.setAttribute('aria-label', `${widgetTime(appt.start_at)}, ${appt.customer_name}`);
+        times.append(chip);
+      }
+      card.append(times, el('span', 'wservice', 'Verde: pagada · Amarillo: falta cobrar · Azul: la siguiente'));
+    },
+    month(card) {
+      const data = widgetState.dashboard;
+      const month = dashboardMonth.value ? new Date(`${dashboardMonth.value}-15T12:00:00Z`).toLocaleDateString('es-EC', { month: 'long', timeZone: 'UTC' }) : 'este mes';
+      card.append(el('span', 'wlabel', `Ganancia de ${month}`));
+      if (!data) return;
+      const { income_cents: income, expenses_cents: expenses, profit_cents: profit } = data.summary;
+      card.append(el('b', 'wbig', formatMoney(profit)));
+      for (const [label, value, kind] of [['Ingresos', income, 'in'], ['Gastos', expenses, 'out']]) {
+        const row = el('div', 'wbar-row');
+        const track = el('span', 'wbar');
+        const fill = el('i', `wbar-fill wbar-fill--${kind}`);
+        fill.style.width = `${Math.round((value / Math.max(income, expenses, 1)) * 100)}%`;
+        track.append(fill);
+        row.append(el('span', '', label), track, el('span', '', formatMoney(value)));
+        card.append(row);
+      }
+    },
+  };
+
+  function paintWidget() {
+    const photos = widgetState.id === 'photos';
+    homeWidget.dataset.widget = widgetState.id;
+    widgetCard.dataset.widget = widgetState.id;
+    widgetCard.hidden = photos;
+    document.getElementById('homeBanner').hidden = !photos;
+    widgetCard.replaceChildren();
+    if (!photos) widgetPainters[widgetState.id](widgetCard);
+  }
+
+  let widgetOpener = null;
+  function openWidgetSheet() {
+    widgetOpener = document.activeElement;
+    widgetOptions.replaceChildren(...WIDGETS.map((widget) => {
+      const option = el('button', 'sheet-option');
+      option.type = 'button';
+      option.dataset.widget = widget.id;
+      option.setAttribute('aria-pressed', String(widget.id === widgetState.id));
+      option.innerHTML = `<span class="sheet-swatch">${ICON(widget.icon)}</span><span class="sheet-copy"><strong></strong><small></small></span><span class="sheet-check">${ICON('check', 'ig-icon--sm')}</span>`;
+      option.querySelector('strong').textContent = widget.name;
+      option.querySelector('small').textContent = widget.text;
+      option.addEventListener('click', () => {
+        widgetState.id = widget.id;
+        try { localStorage.setItem(WIDGET_KEY, widget.id); } catch { /* sin almacenamiento */ }
+        paintWidget();
+        closeWidgetSheet();
+      });
+      return option;
+    }));
+    widgetSheet.hidden = false;
+    widgetOptions.querySelector('[aria-pressed="true"]').focus();
+  }
+  function closeWidgetSheet() { widgetSheet.hidden = true; widgetOpener?.focus?.(); }
+
+  (function setupWidgetPress() {
+    let timer = null; let start = null; let longPressed = false;
+    const cancel = () => { window.clearTimeout(timer); homeWidget.classList.remove('is-pressing'); };
+    homeWidget.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || event.target.closest('#widgetChange')) return;
+      longPressed = false; start = [event.clientX, event.clientY];
+      homeWidget.classList.add('is-pressing');
+      timer = window.setTimeout(() => { longPressed = true; cancel(); navigator.vibrate?.(15); openWidgetSheet(); }, 480);
+    });
+    homeWidget.addEventListener('pointermove', (event) => { if (start && Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 10) cancel(); });
+    for (const type of ['pointerup', 'pointercancel', 'pointerleave']) homeWidget.addEventListener(type, cancel);
+    // El toque que termina una pulsación larga no debe activar lo que hay debajo
+    const swallow = (event) => { if (longPressed) { event.preventDefault(); event.stopPropagation(); longPressed = false; } };
+    homeWidget.addEventListener('click', swallow, true);
+    widgetSheet.addEventListener('click', swallow, true);
+    widgetSheet.addEventListener('pointerdown', () => { longPressed = false; }, true);
+    homeWidget.addEventListener('contextmenu', (event) => { event.preventDefault(); cancel(); if (widgetSheet.hidden) openWidgetSheet(); });
+  })();
+  document.getElementById('widgetChange').addEventListener('click', openWidgetSheet);
+  document.getElementById('widgetSheetClose').addEventListener('click', closeWidgetSheet);
+  widgetSheet.addEventListener('click', (event) => { if (event.target === widgetSheet) closeWidgetSheet(); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !widgetSheet.hidden) closeWidgetSheet(); });
+  window.setInterval(() => { if (!widgetCard.contains(document.activeElement) && document.visibilityState === 'visible') paintWidget(); }, 60000);
+  paintWidget();
+
   /* Buscadores con lupa: Inicio, Ingresos y Gastos (Clientes ya tenía el suyo) */
   document.querySelectorAll('.search-go').forEach((button) => button.addEventListener('click', () => {
     const field = button.parentElement.querySelector('input');
@@ -1841,19 +2043,18 @@
       if (!drag) return;
       drag.y = pointerY;
       const { block } = drag;
-      const natural = blockTop(block);
       const siblings = [...homeBlocks.children].filter((el) => el !== block);
       for (const other of siblings) {
         const rect = other.getBoundingClientRect();
         const mid = rect.top + rect.height / 2;
-        const draggedMid = pointerY - drag.grab + block.offsetHeight / 2;
-        if (other.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_FOLLOWING && draggedMid > mid) { other.after(block); }
-        else if (other.compareDocumentPosition(block) & Node.DOCUMENT_POSITION_PRECEDING && draggedMid < mid) { other.before(block); }
+        const top = pointerY - drag.grab; // se compara el borde que va delante: no hace falta arrastrar tanto
+        const position = block.compareDocumentPosition(other); // dónde está el otro respecto al que se mueve
+        if (position & Node.DOCUMENT_POSITION_FOLLOWING && top + block.offsetHeight > mid) { other.after(block); }
+        else if (position & Node.DOCUMENT_POSITION_PRECEDING && top < mid) { other.before(block); }
       }
       const base = blockTop(block);
       paintRail();
       block.style.transform = `translateY(${pointerY - drag.grab - base}px)`;
-      void natural;
       if (pointerY < 90) window.scrollBy(0, -14); else if (pointerY > window.innerHeight - 90) window.scrollBy(0, 14);
     }
     function end() {
@@ -2428,6 +2629,8 @@
 
     unpaidItems = data.unpaid;
     paintUnpaid();
+    widgetState.dashboard = data;
+    paintWidget();
     dashboardUnpaidBody.replaceChildren();
     if (!data.unpaid.length) {
       const row = document.createElement('tr');
@@ -2454,6 +2657,8 @@
     const period = dashboardPeriod(dashboardMonth.value);
     const response = await apiFetch(`/api/dashboard?from=${period.from}&to=${period.to}`);
     renderDashboard(await parseApiResponse(response, 'No se pudo cargar el dashboard.'));
+    widgetState.appointments = await loadAppointments();
+    paintWidget();
   }
 
   async function saveExpense() {
@@ -2621,6 +2826,8 @@
     const tasks = [loadAppointments(), loadServices()];
     if (includeSettings || !currentSettings) tasks.push(loadSettings());
     const [appointments] = await Promise.all(tasks);
+    widgetState.appointments = appointments;
+    paintWidget();
     if (calendar) {
       calendar.setOption('timeZone', currentSettings.businessTimezone);
       calendar.setOption('businessHours', getCalendarBusinessHours(currentSettings));

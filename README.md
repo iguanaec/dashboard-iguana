@@ -77,6 +77,12 @@ fuera de `*.workers.dev` apunta a `http://127.0.0.1:8787` o a lo que definas en 
 
 Botón del lápiz en el saludo: aparecen asas y flechas en cada bloque para ordenarlos. También se puede **mantener pulsado** un bloque y arrastrarlo; mientras se mueve, el resto se difumina. El orden se guarda en el navegador (`Restablecer` vuelve al original).
 
+## Widget de Inicio
+
+Arriba de los accesos. **Mantén pulsado** (o clic derecho, o el botón "Mantén pulsado para cambiar") para elegir:
+Siguiente cita (por defecto, con lo que falta cobrar y el botón Cobrar), Por cobrar, Agenda de hoy, Ganancia del mes o
+Fotos. La elección se recuerda en el navegador (`iguanaWidget`). Usa las mismas citas y cifras que ya carga el panel.
+
 ## Calendario
 
 Mes y Semana muestran solo **cuántas citas** tiene cada día; al tocar un día se abre la vista Día con el detalle de cada cita.

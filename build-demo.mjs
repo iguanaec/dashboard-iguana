@@ -26,16 +26,10 @@ let html = read('index.html')
 writeFileSync(join(here, 'panel-iguana.html'), html);
 console.log('panel-iguana.html', (html.length / 1024).toFixed(0) + ' KB');
 
-// Variante para publicar como Artifact: sin <html>/<head>/<body>; el body se configura por script.
+// Variante para publicar como Artifact: documento completo, con una descripción para el buscador de artefactos.
 if (process.argv[2]) {
-  const art = html
-    .replace(/<!DOCTYPE html>\s*<html[^>]*>\s*<head>/i, '')
-    .replace(/<meta charset[^>]*>\s*/i, '')
-    .replace(/<meta name="viewport"[^>]*>\s*/i, '')
-    .replace(/<meta name="theme-color"[^>]*>\s*/i, '')
-    .replace('</head>', '')
-    .replace(/<body class="logged-out">/, '<script>document.body.classList.add("logged-out");</script>')
-    .replace(/<\/body>\s*<\/html>\s*$/i, '');
+  const search = '<meta name="claude:search" content="Diseño de un panel de citas para un negocio, con datos de ejemplo: inicio con widget personalizable, calendario, clientes, ingresos, gastos y ajustes. Estilo Iguana: cielo azul, verde lima e iconos.">';
+  const art = html.replace('</title>', () => `</title>\n${search}`);
   writeFileSync(process.argv[2], art);
   console.log('artifact', (art.length / 1024).toFixed(0) + ' KB');
 }

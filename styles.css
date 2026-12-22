@@ -1429,3 +1429,87 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 /* Semana sin horas (una regla móvil anterior las volvía a mostrar) */
 .fc .fc-listWeek-view .fc-list-event td.fc-list-event-time,
 .fc .fc-listWeek-view .fc-list-event td.fc-list-event-graphic { display: none !important; }
+
+
+/* =========================================================
+   v8 · widget de Inicio, en los colores de la web
+   ========================================================= */
+.greeting { margin-bottom: -46px; }
+.widget { position: relative; margin-bottom: 14px; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.widget-card, .widget .banner { transition: transform .2s var(--ease); }
+.widget.is-pressing .widget-card, .widget.is-pressing .banner { transform: scale(.975); transition-duration: .45s; }
+.widget .banner { margin: 0; }
+.widget-card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 196px; padding: 16px 18px 40px; overflow: hidden; border-radius: 24px; box-shadow: 0 16px 30px -16px rgba(20, 50, 100, .55); }
+.widget-card[data-widget="next"] { background: linear-gradient(140deg, #1d478c 0%, #2c63b4 48%, #4b8fdc 100%); color: #fff; }
+.widget-card[data-widget="next"]::after { content: ""; position: absolute; z-index: -1; top: 12px; right: 14px; width: 62px; height: 36px; background: url("images/nube-1.webp") center / contain no-repeat; }
+.widget-card[data-widget="collect"] { background: var(--ig-green-400); color: var(--ink); }
+.widget-card[data-widget="today"] { background: #dcefff; color: var(--ink); }
+.widget-card[data-widget="month"] { background: var(--ink); color: #fff; }
+
+.wlabel { padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--ig-green-400); color: var(--ink); }
+[data-widget="collect"] > .wlabel { background: var(--ink); color: var(--ig-green-400); }
+[data-widget="today"] > .wlabel { background: #2c63b4; color: #fff; }
+.whead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; padding-right: 66px; }
+.wwhen { font-size: 13px; font-weight: 700; opacity: .92; }
+.wwhen::first-letter { text-transform: uppercase; }
+.wmain { display: flex; align-items: center; gap: 14px; width: 100%; min-width: 0; }
+.wwho { display: grid; justify-items: start; gap: 2px; min-width: 0; }
+.wbig { font: 400 50px/1.1 var(--font-title); letter-spacing: .01em; }
+[data-widget="next"] .wbig { color: var(--ig-green-400); }
+[data-widget="today"] .wbig { color: #2c63b4; }
+[data-widget="month"] .wbig { color: var(--ig-green-400); }
+.wname { font-size: 18px; font-weight: 800; line-height: 1.2; }
+.wservice, .wafter { font-size: 13px; opacity: .85; }
+.wafter { opacity: .8; font-size: 12.5px; }
+.wchip { margin-top: 3px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.wchip--due { background: #FFCF4D; color: #3A2A00; }
+.wchip--ok { background: var(--ig-green-400); color: var(--ink); }
+.wactions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.wbtn { min-height: 40px; padding: 0 16px; border: 0; border-radius: 14px; font: 800 13.5px var(--ig-font-sans); cursor: pointer; }
+.wbtn--lime { background: var(--ig-green-400); color: var(--ink); }
+.wbtn--white { background: #fff; color: #1d478c; }
+.wbtn--ink { background: var(--ink); color: #fff; }
+.wtimes { display: flex; flex-wrap: wrap; gap: 6px; }
+.wtime { min-height: 34px; padding: 0 12px; border-radius: 12px; font-size: 13px; }
+.wtime--ok { background: var(--ig-green-400); color: var(--ink); }
+.wtime--due { background: #FFCF4D; color: #3A2A00; }
+.wtime--next { background: #2c63b4; color: #fff; }
+.wbar-row { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 10px; width: 100%; font-size: 12.5px; font-weight: 700; }
+.wbar { height: 10px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, .14); }
+.wbar-fill { display: block; height: 100%; border-radius: 999px; }
+.wbar-fill--in { background: var(--ig-green-400); }
+.wbar-fill--out { background: #4b8fdc; }
+
+/* Aviso discreto (y botón) para cambiar el widget */
+.widget-change { position: absolute; right: 10px; bottom: 8px; z-index: 2; min-height: 26px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .88); color: var(--ink); font: 700 10.5px var(--ig-font-sans); cursor: pointer; }
+.widget[data-widget="photos"] .widget-change { top: 10px; bottom: auto; }
+
+/* Hoja para elegir */
+.sheet-layer { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; background: rgba(12, 26, 52, .5); }
+.sheet-layer[hidden] { display: none; }
+.widget-sheet { width: min(480px, 100%); max-height: 88vh; overflow: auto; padding: 16px 16px calc(18px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; background: #fff; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.sheet-head h2 { font-size: 22px; }
+.sheet-options { display: grid; gap: 8px; }
+.sheet-option { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 2px solid #ECECEC; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.sheet-option[aria-pressed="true"] { border-color: #2c63b4; background: #F1F7FF; }
+.sheet-swatch { display: grid; place-items: center; flex: none; width: 52px; height: 44px; border-radius: 14px; background: linear-gradient(140deg, #1d478c, #4b8fdc); --ic: #fff; --ig-icon-tint: rgba(168, 255, 108, .55); }
+[data-widget="collect"] > .sheet-swatch { background: var(--ig-green-400); --ic: var(--ink); --ig-icon-tint: rgba(23, 51, 11, .2); }
+[data-widget="today"] > .sheet-swatch { background: #dcefff; --ic: #2c63b4; }
+[data-widget="month"] > .sheet-swatch { background: var(--ink); --ic: var(--ig-green-400); }
+[data-widget="photos"] > .sheet-swatch { background: url("images/iguana-roca.webp") center / 118% auto no-repeat, #8cc4ef; }
+[data-widget="photos"] > .sheet-swatch .ig-icon { display: none; }
+.sheet-swatch .ig-icon { width: 22px; height: 22px; }
+.sheet-copy { display: grid; flex: 1; min-width: 0; }
+.sheet-copy strong { font-size: 15px; font-weight: 800; }
+.sheet-copy small { font-size: 12.5px; color: var(--ig-gray-500); }
+.sheet-check { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; --ic: #fff; }
+.sheet-option[aria-pressed="true"] .sheet-check { background: #2c63b4; }
+.sheet-option[aria-pressed="false"] .sheet-check { visibility: hidden; }
+
+@media (min-width: 801px) {
+  .sheet-layer { align-items: center; }
+  .widget-sheet { border-radius: 26px; }
+  .widget-card { padding-left: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .widget-card, .widget .banner { transition: none; } .widget.is-pressing .widget-card { transform: none; } }
