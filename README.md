@@ -26,12 +26,12 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 
 ## Navegación
 
-- **Encabezado**: sin logo ni nombre de pantalla; solo flecha **Volver** y Actualizar. En Inicio no hay encabezado: el saludo trae Personalizar, Ajustes y Actualizar.
+- **Encabezado**: sin logo ni nombre de pantalla; solo flecha **Volver** y Actualizar. En Inicio no hay encabezado: en celular el saludo trae Ajustes y Actualizar; en escritorio el saludo vive en el menú lateral.
 - **Inicio**: 6 atajos en rejilla de 3 (Registrar gasto, Cobros, Calendario, Clientes, Días cerrados, Facturar), resumen del mes compacto, gráficos plegables (dona, evolución diaria con curvas y explicación, servicios) y Pagos pendientes ordenables (prioridad, más antiguos, más recientes, monto).
 - **Listas compactas**: Ingresos, Gastos y Pagos pendientes muestran máximo 5 tarjetas con "Ver más"; al abrir una se ve toda la información. Ingresos se filtra con chips de estado y "Más filtros".
 - **Clientes**: el detalle se abre como popup, con historial de 3 servicios y filtros de hasta 3 servicios.
 - **Calendario**: tarjetas compactas (nombre, servicio y estado de pago grande), días separados en la vista Semana, y máximo 3 citas por día en Mes (2 en celular).
-- **Barra inferior** (en escritorio, menú a la izquierda): Inicio · Calendario · Clientes · Dinero. **Ajustes** se abre desde el saludo de Inicio y ahí está **Cerrar sesión**.
+- **Barra inferior** (en escritorio, menú a la izquierda): Inicio · Calendario · Clientes · Dinero. En celular **Ajustes** se abre desde el saludo y ahí está **Cerrar sesión**; en escritorio ambos están abajo en el menú lateral.
 - **Ajustes** es una lista de botones, cada uno con su página: Datos del negocio, Reservas, Horario de atención, Días cerrados, Servicios, Configuración de IA y Configuración con WhatsApp.
 - Cada pantalla tiene su dirección (`#/ajustes`...) y el botón "atrás" del teléfono funciona.
 
@@ -46,15 +46,15 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 | 5 | Prevención de errores | Límites en los campos, confirmaciones, asterisco en lo obligatorio, campos inválidos en rojo antes de enviar |
 | 6 | Reconocimiento | Etiquetas siempre visibles, icono + texto en el menú, filtros a la vista, vista previa del estilo del asistente |
 | 7 | Flexibilidad y eficiencia | Menú fijo, vistas Mes/Semana/Día, foco visible, objetivos táctiles de 44 px, tablas que se vuelven fichas en el celular |
-| 8 | Diseño minimalista | Fondo blanco, sin degradados ni adornos, una acción principal por pantalla |
+| 8 | Diseño minimalista | Fondo blanco, un solo marco por bloque (sin cajas dentro de cajas), una acción principal por pantalla |
 | 9 | Recuperarse de errores | Mensajes en rojo con icono que dicen qué pasó y qué hacer |
 | 10 | Ayuda y documentación | Textos de ayuda bajo los campos delicados, tooltips en los botones, tour de primeros pasos |
 
 ## Identidad de iguana.ec
 
-Tomado del sitio, con medida (bloque `v7` al final de `styles.css`): cielo con nubes en Inicio y en el acceso, títulos en
-Anton, tinta `#1E1F1D` para lo seleccionado, iconos lima sobre tinta y la iguana (`images/iguana-roca.webp`) en el acceso,
-la bienvenida y Tutoriales. Las nubes (`images/nube-*.webp`) y la iguana vienen de https://iguana.ec.
+Tomado del sitio, con medida (bloque `v7` al final de `styles.css`): cielo azul en el Inicio del celular y en el acceso, azul para títulos y selección en todas las pantallas, títulos en
+Anton, iconos lima sobre tinta y la iguana (`images/iguana-roca.webp`) en el acceso,
+la bienvenida y Tutoriales. La iguana viene de https://iguana.ec.
 
 ## Archivos
 
@@ -75,13 +75,18 @@ fuera de `*.workers.dev` apunta a `http://127.0.0.1:8787` o a lo que definas en 
 
 ## Inicio personalizable
 
-Botón del lápiz en el saludo: aparecen asas y flechas en cada bloque para ordenarlos. También se puede **mantener pulsado** un bloque y arrastrarlo; mientras se mueve, el resto se difumina. El orden se guarda en el navegador (`Restablecer` vuelve al original).
+**Mantén pulsado** un bloque debajo de los accesos y arrástralo; una mini-guía a la izquierda muestra dónde queda. En escritorio amplio los bloques van en dos columnas. El orden se guarda en el navegador (`Restablecer` vuelve al original).
 
 ## Widget de Inicio
 
-Arriba de los accesos. **Mantén pulsado** (o clic derecho, o el botón "Mantén pulsado para cambiar") para elegir:
+Arriba de los accesos. **Mantén pulsado** (o clic derecho; con teclado, el botón "Cambiar widget") para elegir:
 Siguiente cita (por defecto, con lo que falta cobrar y el botón Cobrar), Por cobrar, Agenda de hoy, Ganancia del mes o
 Fotos. La elección se recuerda en el navegador (`iguanaWidget`). Usa las mismas citas y cifras que ya carga el panel.
+
+## Escritorio
+
+Menú lateral con el saludo, las secciones y abajo **Ajustes** y **Cerrar sesión**. En Inicio el widget va a la izquierda
+y los accesos a la derecha; en Dinero la lista va a la izquierda y el registro, la búsqueda y los filtros a la derecha.
 
 ## Calendario
 

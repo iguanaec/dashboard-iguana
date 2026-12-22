@@ -1345,7 +1345,7 @@ body[data-view="dashboard"] { --header-h: 0px; }
 
 
 /* =========================================================
-   v7 · identidad iguana.ec, con medida: cielo y nubes, títulos Anton,
+   v7 · identidad iguana.ec, con medida: cielo, títulos Anton,
    tinta para lo seleccionado, iconos lima y la iguana en la bienvenida
    ========================================================= */
 :root {
@@ -1364,11 +1364,8 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 .dashboard-section-title, .home-title { font-size: 18px; }
 .fc .fc-toolbar-title { font-size: 24px; }
 
-/* Inicio: cielo con nubes detrás del saludo */
+/* Inicio (móvil): cielo detrás del saludo */
 .greeting { position: relative; isolation: isolate; align-items: flex-start; margin: 0 0 -54px; padding: 22px 18px 78px; border-radius: 24px; background: var(--sky); }
-.greeting::before, .greeting::after { content: ""; position: absolute; z-index: -1; background: center / contain no-repeat; pointer-events: none; }
-.greeting::before { width: 58px; height: 34px; top: 16px; right: 126px; background-image: url("images/nube-1.webp"); }
-.greeting::after { width: 40px; height: 26px; left: 46%; top: 66px; background-image: url("images/nube-3.webp"); }
 .greeting .greeting-hello { color: #fff; }
 .greeting .greeting-name { color: var(--ig-green-400); font-size: 32px; line-height: 1.15; letter-spacing: .012em; }
 .greeting .greeting-actions .icon-button { background: rgba(255, 255, 255, .94); border-color: transparent; }
@@ -1402,7 +1399,7 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 
 /* Acceso: el cielo y la iguana en lugar del panel verde oscuro */
 .auth-intro { padding-bottom: 260px; background: url("images/iguana-roca.webp") center bottom 14px / min(430px, 96%) auto no-repeat, var(--sky); }
-.auth-intro::after { width: 58px; height: 34px; top: auto; right: 24px; bottom: 138px; background: url("images/nube-1.webp") center / contain no-repeat; clip-path: none; }
+.auth-intro::after { display: none; }
 .auth-intro h1 { color: var(--ig-green-400); }
 .auth-intro p { opacity: 1; color: #fff; }
 @media (max-width: 800px) {
@@ -1439,9 +1436,8 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 .widget-card, .widget .banner { transition: transform .2s var(--ease); }
 .widget.is-pressing .widget-card, .widget.is-pressing .banner { transform: scale(.975); transition-duration: .45s; }
 .widget .banner { margin: 0; }
-.widget-card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 196px; padding: 16px 18px 40px; overflow: hidden; border-radius: 24px; box-shadow: 0 16px 30px -16px rgba(20, 50, 100, .55); }
+.widget-card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 196px; padding: 16px 18px 18px; overflow: hidden; border-radius: 24px; box-shadow: 0 16px 30px -16px rgba(20, 50, 100, .55); }
 .widget-card[data-widget="next"] { background: linear-gradient(140deg, #1d478c 0%, #2c63b4 48%, #4b8fdc 100%); color: #fff; }
-.widget-card[data-widget="next"]::after { content: ""; position: absolute; z-index: -1; top: 12px; right: 14px; width: 62px; height: 36px; background: url("images/nube-1.webp") center / contain no-repeat; }
 .widget-card[data-widget="collect"] { background: var(--ig-green-400); color: var(--ink); }
 .widget-card[data-widget="today"] { background: #dcefff; color: var(--ink); }
 .widget-card[data-widget="month"] { background: var(--ink); color: #fff; }
@@ -1449,7 +1445,7 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 .wlabel { padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--ig-green-400); color: var(--ink); }
 [data-widget="collect"] > .wlabel { background: var(--ink); color: var(--ig-green-400); }
 [data-widget="today"] > .wlabel { background: #2c63b4; color: #fff; }
-.whead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; padding-right: 66px; }
+.whead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; width: 100%; }
 .wwhen { font-size: 13px; font-weight: 700; opacity: .92; }
 .wwhen::first-letter { text-transform: uppercase; }
 .wmain { display: flex; align-items: center; gap: 14px; width: 100%; min-width: 0; }
@@ -1480,9 +1476,9 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 .wbar-fill--in { background: var(--ig-green-400); }
 .wbar-fill--out { background: #4b8fdc; }
 
-/* Aviso discreto (y botón) para cambiar el widget */
-.widget-change { position: absolute; right: 10px; bottom: 8px; z-index: 2; min-height: 26px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .88); color: var(--ink); font: 700 10.5px var(--ig-font-sans); cursor: pointer; }
-.widget[data-widget="photos"] .widget-change { top: 10px; bottom: auto; }
+/* Sin letrero: se cambia con pulsación larga o clic derecho; el botón solo aparece al usar teclado */
+.widget-change { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; border: 0; clip-path: inset(50%); }
+.widget-change:focus-visible { right: 10px; bottom: 8px; z-index: 2; width: auto; height: 28px; padding: 0 10px; clip-path: none; border-radius: 999px; background: #fff; color: var(--ink); font: 700 11px var(--ig-font-sans); }
 
 /* Hoja para elegir */
 .sheet-layer { position: fixed; inset: 0; z-index: 120; display: flex; align-items: flex-end; justify-content: center; background: rgba(12, 26, 52, .5); }
@@ -1513,3 +1509,149 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
   .widget-card { padding-left: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .widget-card, .widget .banner { transition: none; } .widget.is-pressing .widget-card { transform: none; } }
+
+
+/* =========================================================
+   v9 · azul en todas las pantallas, gráficos con color y escritorio propio
+   ========================================================= */
+:root { --blue: #2c63b4; --blue-soft: #E3F0FF; }
+
+/* Azul: títulos, selección, lupa y detalles */
+.view-header h2, .customers-hero h2, .ai-hero h2, #settingsPageTitle, .dashboard-section-title, .home-title, .fc .fc-toolbar-title, .sheet-head h2 { color: var(--blue); }
+.back-nav .ig-icon { --ic: var(--blue); }
+.nav-item.active { background: var(--blue); color: #fff; }
+@media (max-width: 800px) {
+  .nav-item.active { background: transparent; color: var(--blue); }
+  .nav-item.active svg { background: var(--blue); }
+}
+.chip[aria-pressed="true"], .auth-tab.active,
+.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active,
+.money-tabs .segmented-btn[aria-selected="true"] { background: var(--blue); border-color: var(--blue) !important; color: #fff; }
+.search-go { background: var(--blue); border-color: var(--blue); }
+.search-go .ig-icon, .search-go:hover .ig-icon { --ic: #fff; --ig-icon-tint: rgba(168, 255, 108, .45); }
+.search-go:hover { background: #1d478c; border-color: #1d478c; }
+.customer-avatar { background: var(--blue-soft); color: var(--blue); }
+.quick-tile:nth-child(odd) .ig-icon, .hub-tile:nth-child(odd) .hub-icon { background: var(--blue); --ig-icon-tint: rgba(168, 255, 108, .5); }
+.quick-tile:nth-child(odd) .ig-icon, .hub-tile:nth-child(odd) .hub-icon .ig-icon { --ic: #fff; }
+.dashboard-filters .icon-button { background: var(--blue); border-color: var(--blue); --ic: #fff; --ig-icon-tint: rgba(168, 255, 108, .45); }
+#customerSearch, .wide-input { background: var(--blue-soft); }
+.tuto-steps li::before { background: var(--blue); color: #fff; }
+.tuto-hero { background-color: var(--blue); border-color: var(--blue); }
+.stat > .ig-icon, .ccard-ico { background: var(--blue-soft); --ic: var(--blue); }
+.fc .fc-day-today .fc-daygrid-day-frame { background: var(--blue-soft); box-shadow: inset 0 0 0 2px var(--blue); }
+.day-count b { color: var(--blue); }
+.fc .fc-list-day-text { color: var(--blue); }
+
+/* Resumen del mes: cada cifra con su color */
+.dashboard-grid .dashboard-card { border-color: transparent; }
+.dashboard-grid .dashboard-card:nth-child(1) { background: #E8FFD9; }
+.dashboard-grid .dashboard-card:nth-child(2) { background: var(--blue-soft); }
+.dashboard-grid .dashboard-card:nth-child(3) { background: var(--blue); color: #fff; }
+.dashboard-grid .dashboard-card:nth-child(3) .summary-label { color: rgba(255, 255, 255, .8); }
+.dashboard-grid .dashboard-card:nth-child(3) .dashboard-value { color: var(--ig-green-400); }
+.dashboard-grid .dashboard-card:nth-child(4) { background: #FFF1C7; }
+.dashboard-grid .dashboard-card:nth-child(5) { background: #EFE9FF; }
+.dashboard-grid .dashboard-card:nth-child(6) { background: #FFE6EA; }
+.dashboard-grid .dashboard-card > .ig-icon { --ig-icon-tint: rgba(255, 255, 255, .45); }
+.dashboard-grid .dashboard-card:nth-child(1) > .ig-icon { background: #5CC51F; --ic: #fff; }
+.dashboard-grid .dashboard-card:nth-child(2) > .ig-icon { background: #2F7DF6; --ic: #fff; }
+.dashboard-grid .dashboard-card:nth-child(3) > .ig-icon { background: var(--ig-green-400); --ic: var(--ink); }
+.dashboard-grid .dashboard-card:nth-child(4) > .ig-icon { background: #FFB224; --ic: #fff; }
+.dashboard-grid .dashboard-card:nth-child(5) > .ig-icon { background: #8A63F0; --ic: #fff; }
+.dashboard-grid .dashboard-card:nth-child(6) > .ig-icon { background: #F0617A; --ic: #fff; }
+
+/* Menú lateral: solo en escritorio */
+@media (max-width: 800px) { .side-profile, .side-foot { display: none; } }
+@media (min-width: 801px) {
+  :root { --nav-w: 248px; }
+  body:not(.logged-out) > header { margin-left: calc(var(--nav-w) + 16px); }
+  .app-shell { padding-left: calc(var(--nav-w) + 16px); }
+  .app-shell > main { width: 100%; }
+  body .sidebar { position: fixed; top: 12px; bottom: 12px; left: 12px; z-index: 30; display: flex; flex-direction: column; height: auto; margin: 0; padding: 10px; border: 1px solid #E8EEF7; border-radius: 24px; background: #fff; box-shadow: var(--shadow-soft); }
+  .side-profile { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding: 16px 14px; border-radius: 18px; background: var(--blue); color: #fff; }
+  .side-hello { display: grid; min-width: 0; font-size: 13px; }
+  .side-profile .brand-name { padding: 2px 0 0; white-space: normal; overflow: visible; color: var(--ig-green-400); font: 400 25px/1.15 var(--font-title); letter-spacing: .012em; text-transform: uppercase; }
+  .side-profile .icon-button { flex: none; width: 36px; height: 36px; border: 0; background: #fff; --ic: var(--blue); }
+  .side-foot { display: grid; gap: 4px; margin-top: auto; padding-top: 12px; border-top: 1px solid #EEF1F6; }
+  .side-label { padding: 0 14px 4px; color: var(--ig-gray-500); font: 700 10.5px var(--ig-font-sans); letter-spacing: .08em; text-transform: uppercase; }
+  .side-logout { display: flex; align-items: center; gap: var(--ig-space-3); min-height: 48px; padding: 0 var(--ig-space-4); border: 0; border-radius: 16px; background: transparent; color: var(--ig-color-text-muted); font-weight: var(--ig-weight-semibold); text-align: left; cursor: pointer; }
+  .side-logout:hover { background: #FFE6EA; color: #B4233C; }
+
+  /* El saludo vive en el menú: sin degradado arriba */
+  .greeting { display: none; }
+  .hub-tile--logout, header #refreshAppointments { display: none; }
+  body[data-view="dashboard"] #dashboardView { padding-top: 4px; }
+  .fc .fc-daygrid-day-frame { min-height: 74px; }
+}
+
+/* Escritorio amplio: el espacio se reparte en columnas */
+@media (min-width: 1100px) {
+  #dashboardView:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 16px; align-content: start; }
+  #dashboardView > * { grid-column: 1 / -1; }
+  #dashboardView > #homeWidget { grid-column: 1; grid-row: 1; display: flex; flex-direction: column; margin: 0; }
+  #homeWidget .widget-card { flex: 1; min-height: 250px; justify-content: center; gap: 10px; padding: 22px 26px; }
+  #homeWidget .banner { flex: 1; }
+  #homeWidget .banner-track, #homeWidget .banner-slide { height: 100%; min-height: 250px; }
+  #homeWidget .banner-slide img { position: absolute; inset: 0; }
+  #dashboardView > .quick-grid { grid-column: 2; grid-row: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .quick-grid .quick-tile { min-height: 0; aspect-ratio: auto; justify-content: space-between; }
+  .home-blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .home-block { display: flex; flex-direction: column; }
+  .home-block > .content-card { flex: 1; }
+  .home-block[data-block="bar"] > details { flex: none; }
+  /* El resumen llena su columna con cifras grandes */
+  .home-block[data-block="summary"] .dashboard-grid { flex: 1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+  .home-block[data-block="summary"] .dashboard-card { flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 16px; }
+  .home-block[data-block="summary"] .summary-label { font-size: 12px; }
+  .home-block[data-block="summary"] .dashboard-value { font: 400 34px/1.15 var(--font-title); letter-spacing: .012em; }
+  .home-block[data-block="bar"] { grid-column: 1 / -1; }
+  .home-block svg { max-width: 100%; }
+
+  #incomeView:not([hidden]), #expensesView:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: repeat(5, auto) 1fr; column-gap: 16px; align-content: start; }
+  #incomeView > *, #expensesView > * { grid-column: 1 / -1; min-width: 0; }
+  #incomeView > .search-bar, #incomeView > #incomeChips, #incomeView > details.drop,
+  #expensesView > #expenseFormDrop, #expensesView > .search-bar, #expensesView > .list-bar { grid-column: 2; align-self: start; }
+  #incomeView > #incomeCards, #expensesView > #expenseCards { grid-column: 1; grid-row: 3 / 7; align-self: start; }
+  #incomeView > .search-bar, #expensesView > #expenseFormDrop { grid-row: 3; }
+  #incomeView > #incomeChips, #expensesView > .search-bar { grid-row: 4; }
+  #incomeView > details.drop, #expensesView > .list-bar { grid-row: 5; }
+
+  .tuto-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+}
+
+/* Anchos intermedios: los accesos en tres columnas para que el texto quepa */
+@media (min-width: 801px) and (max-width: 1099px) { #dashboardView .quick-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* =========================================================
+   v10 · un solo marco: nada de cajas dentro de cajas
+   ========================================================= */
+/* Ajustes: el formulario va directo sobre la página; solo las filas (días, servicios) llevan marco */
+#settingsForm.content-card { max-width: 760px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#settingsForm .settings-section { margin: 0 0 16px; padding: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#settingsForm .settings-section-icon, #settingsForm .settings-section-title h3 { display: none; }
+#settingsForm .settings-section-title { margin-bottom: 12px; }
+#settingsForm .hours-row, #settingsForm .service-row { border: 1px solid #E8EEF7; box-shadow: var(--shadow-soft); }
+#settingsForm .wide-input { width: 100%; }
+
+/* Calendario, directorio y pagos pendientes: sin tarjeta que envuelva otras tarjetas */
+#calendar-card, .content-card.customer-directory, .content-card.unpaid-card, .content-card.ai-mode-card { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; }
+.customer-directory-header { padding: 0 0 12px; }
+.customer-list { padding: 0; }
+@media (max-width: 800px) { .customer-search-wrap { flex: 1 1 100%; } .customer-search-wrap input { width: 100%; } }
+
+/* IA y WhatsApp: cada desplegable es el único marco y su texto respira */
+.ai-hero { padding: 0 0 4px; }
+.ai-form-body { padding: 0; }
+.ai-mode-actions { padding-left: 0; padding-right: 0; }
+.drop--section { border: 1px solid #E8EEF7; border-radius: 22px; background: #fff; box-shadow: var(--shadow-soft); overflow: hidden; }
+.drop--section > summary { box-shadow: none; border: 0; }
+.drop--section .drop-body { margin: 0; padding: 14px 16px 16px; border: 0; background: transparent; box-shadow: none; }
+
+/* Desplegables de Dinero: sin borde interior */
+.drop .drop-body { border: 0; box-shadow: none; }
+.drop--action[open] { background: #fff; border: 1px solid var(--ig-green-400); }
+.drop--action[open] > summary { background: var(--ig-green-400); border-radius: 0; }
+
+/* Campos en dos columnas: menos relleno para que la opción se lea completa */
+@media (max-width: 800px) { #expenseFormDrop select, #expenseFormDrop input { padding-left: 10px; padding-right: 4px; font-size: 14px; } }
+@media (min-width: 801px) { .customer-search-wrap { min-width: 300px; } .customer-search-wrap input { width: 100%; } }

@@ -28,7 +28,7 @@ console.log('panel-iguana.html', (html.length / 1024).toFixed(0) + ' KB');
 
 // Variante para publicar como Artifact: documento completo, con una descripción para el buscador de artefactos.
 if (process.argv[2]) {
-  const search = '<meta name="claude:search" content="Diseño de un panel de citas para un negocio, con datos de ejemplo: inicio con widget personalizable, calendario, clientes, ingresos, gastos y ajustes. Estilo Iguana: cielo azul, verde lima e iconos.">';
+  const search = '<meta name="claude:search" content="Diseño de un panel de citas para un negocio, con datos de ejemplo: inicio con widget personalizable, calendario, clientes, ingresos, gastos y ajustes. Estilo Iguana: azul, verde lima e iconos, para celular y escritorio.">';
   const art = html.replace('</title>', () => `</title>\n${search}`);
   writeFileSync(process.argv[2], art);
   console.log('artifact', (art.length / 1024).toFixed(0) + ' KB');

@@ -64,7 +64,6 @@
 
 <header>
   <button class="back-nav" id="navBack" type="button" aria-label="Volver" title="Volver" hidden><svg class="ig-icon" aria-hidden="true"><use href="#i-back"/></svg><span>Volver</span></button>
-  <img class="brand-logo" src="images/logo-iguana.webp" alt="Iguana" width="86" height="30" />
   <h1 id="pageTitle" class="sr-only">Inicio</h1>
   <div class="header-spacer"></div>
   <span class="header-status" id="refreshStatus" aria-live="polite"></span>
@@ -76,7 +75,10 @@
 
 <div class="app-shell">
   <aside class="sidebar" aria-label="Menú principal">
-    <div class="brand-name" id="brandName">Administración</div>
+    <div class="side-profile">
+      <div class="side-hello"><span id="sideHello">Buenas noches,</span><div class="brand-name" id="brandName">Administración</div></div>
+      <button class="icon-button" type="button" id="sideRefresh" title="Volver a cargar" aria-label="Actualizar"><svg class="ig-icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+    </div>
     <nav class="side-nav" aria-label="Secciones">
       <button class="nav-item active" type="button" data-view="dashboard" data-views="dashboard invoices" aria-current="page">
         <svg class="ig-icon" aria-hidden="true"><use href="#i-home"/></svg><span>Inicio</span>
@@ -94,6 +96,13 @@
         <svg class="ig-icon" aria-hidden="true"><use href="#i-building"/></svg><span>Moderador</span>
       </button>
     </nav>
+    <div class="side-foot">
+      <span class="side-label">Configuración y cuenta</span>
+      <button class="nav-item" type="button" data-view="settings" data-views="settings tutorials">
+        <svg class="ig-icon" aria-hidden="true"><use href="#i-cog"/></svg><span>Ajustes</span>
+      </button>
+      <button class="side-logout" type="button" id="sideLogout"><svg class="ig-icon" aria-hidden="true"><use href="#i-logout"/></svg><span>Cerrar sesión</span></button>
+    </div>
   </aside>
 
   <main>
@@ -276,7 +285,7 @@
         </div>
         <div class="banner-dots" id="bannerDots"></div>
       </div>
-      <button class="widget-change" type="button" id="widgetChange" aria-haspopup="dialog">Mantén pulsado para cambiar</button>
+      <button class="widget-change" type="button" id="widgetChange" aria-haspopup="dialog">Cambiar widget</button>
       </div>
       <div class="quick-grid" role="group" aria-label="Acciones rápidas">
         <button class="quick-tile" type="button" data-go="expenses" data-focus="expenseDescription">
@@ -333,7 +342,7 @@
       <div class="home-block" data-block="line" data-label="Evolución diaria"><div class="content-card chart-card plain">
         <h3 class="dashboard-section-title"><svg class="ig-icon" aria-hidden="true"><use href="#i-trend"/></svg>Evolución diaria</h3>
         <div class="chart-canvas" id="dashboardLineChart"></div>
-        <div class="chart-legend"><span><i style="background:#4EA11A"></i>Ingresos</span><span><i style="background:#A8E063"></i>Gastos</span></div>
+        <div class="chart-legend"><span><i style="background:#5CC51F"></i>Ingresos</span><span><i style="background:#2F7DF6"></i>Gastos</span></div>
         <p class="chart-caption" id="dashboardLineCaption"></p></div></div>
       <div class="home-block" data-block="bar" data-label="Servicios más solicitados"><details class="drop chart-card">
           <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-star"/></svg><span>Servicios más solicitados</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
@@ -1008,7 +1017,7 @@
     { icon: 'calendar', title: 'Calendario', text: 'Mira tus citas por mes, semana o día. En Mes y Semana ves cuántas citas hay cada día; toca un día para ver el detalle.', target: () => document.querySelector('.nav-item[data-view="calendar"]'), mobilePosition: 'top', button: 'Siguiente' },
     { icon: 'users', title: 'Gestionar clientes', text: 'Crea, busca, edita o elimina clientes. Toca uno para abrir su ficha completa con sus datos y su historial de servicios.', target: () => document.querySelector('.nav-item[data-view="customers"]'), button: 'Siguiente' },
     { icon: 'wallet', title: 'Dinero', text: 'En Dinero registras gastos y consultas los ingresos y lo que te deben. Usa los filtros y la lupa para encontrar cualquier movimiento.', target: () => document.querySelector('.nav-item[data-view="income"]'), mobilePosition: 'top', button: 'Siguiente' },
-    { icon: 'cog', title: 'Ajustes y ayuda', text: 'Desde Ajustes configuras tu negocio, la IA y WhatsApp. Ahí también encuentras Tutoriales, paso a paso, para cuando los necesites.', target: () => document.querySelector('.greeting-actions [data-go="settings"]'), mobilePosition: 'bottom', button: 'Finalizar' },
+    { icon: 'cog', title: 'Ajustes y ayuda', text: 'Desde Ajustes configuras tu negocio, la IA y WhatsApp. Ahí también encuentras Tutoriales, paso a paso, para cuando los necesites.', target: () => document.querySelector(window.matchMedia('(min-width: 801px)').matches ? '.side-foot [data-view="settings"]' : '.greeting-actions [data-go="settings"]'), mobilePosition: 'bottom', button: 'Finalizar' },
   ];
 
   function clearFirstStepsTarget() {
@@ -1752,9 +1761,12 @@
     document.getElementById('profileName').textContent = name;
     const hour = new Date().getHours();
     document.getElementById('profileHello').textContent = `${hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches'},`;
+    document.getElementById('sideHello').textContent = document.getElementById('profileHello').textContent;
   }
   document.getElementById('homeRefresh').addEventListener('click', () => refreshAppointments.click());
   document.getElementById('settingsLogout').addEventListener('click', () => mobileLogout.click());
+  document.getElementById('sideLogout').addEventListener('click', () => mobileLogout.click());
+  document.getElementById('sideRefresh').addEventListener('click', () => refreshAppointments.click());
   (function setupBanner() {
     const track = document.getElementById('bannerTrack');
     const dots = document.getElementById('bannerDots');
@@ -2030,7 +2042,8 @@
     const blockTop = (el) => { el.style.transform = 'none'; return el.getBoundingClientRect().top; };
     function begin(block, pointerY) {
       const top = block.getBoundingClientRect().top;
-      drag = { block, grab: pointerY - top, y: pointerY };
+      const box = block.getBoundingClientRect();
+      drag = { block, grab: pointerY - top, grabX: (pending?.x ?? box.left) - box.left, y: pointerY, over: null };
       homeBlocks.classList.add('home-dragging');
       document.body.classList.add('home-dragging-body');
       paintRail();
@@ -2039,8 +2052,28 @@
       document.addEventListener('touchmove', stopScroll, { passive: false });
     }
     function stopScroll(event) { if (drag) event.preventDefault(); }
-    function move(pointerY) {
+    const twoColumns = () => window.matchMedia('(min-width: 1100px)').matches;
+    function moveInGrid(x, y) {
+      const { block } = drag;
+      block.style.transform = 'none';
+      const target = [...homeBlocks.children].find((el) => {
+        if (el === block) return false;
+        const r = el.getBoundingClientRect();
+        return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      });
+      if (target && target !== drag.over) {
+        if (block.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING) target.after(block);
+        else target.before(block);
+      }
+      drag.over = target || null;
+      const base = block.getBoundingClientRect();
+      paintRail();
+      block.style.transform = `translate(${x - drag.grabX - base.left}px, ${y - drag.grab - base.top}px)`;
+      if (y < 90) window.scrollBy(0, -14); else if (y > window.innerHeight - 90) window.scrollBy(0, 14);
+    }
+    function move(pointerY, pointerX) {
       if (!drag) return;
+      if (twoColumns()) { moveInGrid(pointerX, pointerY); return; }
       drag.y = pointerY;
       const { block } = drag;
       const siblings = [...homeBlocks.children].filter((el) => el !== block);
@@ -2078,7 +2111,7 @@
       timer = window.setTimeout(() => { timer = null; begin(block, pending.y); }, 480);
     });
     window.addEventListener('pointermove', (event) => {
-      if (drag) { event.preventDefault(); move(event.clientY); return; }
+      if (drag) { event.preventDefault(); move(event.clientY, event.clientX); return; }
       if (pending) { pending.lastX = event.clientX; pending.lastY = event.clientY; if (Math.hypot(event.clientX - pending.x, event.clientY - pending.y) > 8) { window.clearTimeout(timer); timer = null; pending = null; } else { pending.y = event.clientY; } }
     }, { passive: false });
     window.addEventListener('pointerup', end);
@@ -2462,8 +2495,8 @@
     return svg;
   }
 
-  const C_INCOME = '#4EA11A';
-  const C_EXPENSE = '#A8E063';
+  const C_INCOME = '#5CC51F';
+  const C_EXPENSE = '#2F7DF6';
 
   function renderPieChart(summary) {
     dashboardPieChart.replaceChildren();
@@ -2515,7 +2548,8 @@
       const height = (value / max) * chartHeight;
       const x = 35 + (index * slotWidth) + 8;
       const width = Math.max(18, slotWidth - 16);
-      svg.append(svgElement('rect', { x, y: chartBottom - height, width, height, rx: 5, fill: C_INCOME }));
+      const palette = [C_INCOME, C_EXPENSE, '#FFB224', '#14A38B', '#8A63F0', '#F0617A'];
+      svg.append(svgElement('rect', { x, y: chartBottom - height, width, height, rx: 8, fill: palette[index % palette.length] }));
       svg.append(svgElement('text', { x: x + width / 2, y: chartBottom - height - 8, 'text-anchor': 'middle', fill: '#151B12', 'font-size': 12, 'font-weight': 700 }, value));
       const label = String(service.service_name).length > 11 ? `${String(service.service_name).slice(0, 10)}…` : service.service_name;
       svg.append(svgElement('text', { x: x + width / 2, y: 225, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 10 }, label));
@@ -2533,9 +2567,10 @@
       const p2 = points[i + 1];
       const p3 = points[i + 2] || p2;
       const c1x = p1.x + (p2.x - p0.x) / 6;
-      const c1y = p1.y + (p2.y - p0.y) / 6;
+      const clampY = (y) => Math.min(Math.max(y, Math.min(p1.y, p2.y)), Math.max(p1.y, p2.y)); // sin rebotes bajo $0
+      const c1y = clampY(p1.y + (p2.y - p0.y) / 6);
       const c2x = p2.x - (p3.x - p1.x) / 6;
-      const c2y = p2.y - (p3.y - p1.y) / 6;
+      const c2y = clampY(p2.y - (p3.y - p1.y) / 6);
       d += ` C${c1x.toFixed(1)},${c1y.toFixed(1)} ${c2x.toFixed(1)},${c2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
     }
     return d;
