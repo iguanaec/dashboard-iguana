@@ -56,9 +56,9 @@ Tomado del sitio, con medida: títulos en Anton, la iguana (`images/iguana-roca.
 la bienvenida y Tutoriales, y el azul y el lima de la web. Reglas (bloque `v11` al final de `styles.css`):
 
 - **Gris** para textos y estructura (sin negro).
-- **Azul** solo para "dónde estás" (menú, chip o pestaña seleccionada, hoy) y un bloque por pantalla (el widget en Inicio, el panel del acceso). En los gráficos marca los gastos.
+- **Azul** acompaña (el principal es el lima): lo seleccionado, las lupas, los iconos de sección, el widget y los gastos en los gráficos.
 - **Lima** para la acción principal.
-- **Iconos** todos iguales: fondo gris y trazo verde.
+- **Iconos** de accesos y cifras todos iguales: fondo gris carbón y trazo lima.
 
 ## Archivos
 
@@ -91,6 +91,12 @@ Fotos. La elección se recuerda en el navegador (`iguanaWidget`). Usa las mismas
 
 Menú lateral con el saludo, las secciones y abajo **Ajustes** y **Cerrar sesión**. En Inicio el widget va a la izquierda
 y los accesos a la derecha; en Dinero la lista va a la izquierda y el registro, la búsqueda y los filtros a la derecha.
+
+## Días cerrados y servicios
+
+**Días cerrados** tiene un calendario: se toca el primer y el último día (o se usan **Desde** y **Hasta**) y se guardan
+todos los días del rango; los ya cerrados se listan y se pueden volver a abrir. Las fechas se guardan como antes.
+**Servicios** es una lista con un desplegable por servicio.
 
 ## Calendario
 

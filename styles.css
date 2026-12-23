@@ -1624,3 +1624,81 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 #loginForm .primary-button::after, #registerForm .primary-button::after, #firstStepsNext::after { background: var(--ink); }
 .dashboard-grid .dashboard-card { box-shadow: var(--shadow-soft) !important; }
 .dashboard-grid .dashboard-card.profit > .ig-icon { background: var(--ig-gray-50); --ic: #4EA11A; }
+
+/* =========================================================
+   v12 · un poco más de azul (acompaña, el principal es el lima), fondos oscuros en los iconos,
+   calendario de días cerrados y servicios desplegables
+   ========================================================= */
+:root { --dark: #3D434C; }
+
+/* Azul: lo seleccionado, las lupas y los iconos de sección */
+.nav-item.active, .chip[aria-pressed="true"], .auth-tab.active,
+.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active,
+.money-tabs .segmented-btn[aria-selected="true"] { background: var(--blue); color: #fff; --ic: #fff; --ig-icon-tint: rgba(255, 255, 255, .25); }
+.nav-item.active .ig-icon, .money-tabs .segmented-btn[aria-selected="true"] .ig-icon { --ic: #fff; }
+@media (max-width: 800px) {
+  .nav-item.active { background: transparent; color: var(--blue); }
+  .nav-item.active svg { background: var(--blue); --ic: #fff; }
+}
+.search-go, .search-go:hover, .dashboard-filters .icon-button, .dashboard-filters .icon-button:hover { background: var(--blue); border-color: var(--blue); }
+.search-go .ig-icon, .search-go:hover .ig-icon, .dashboard-filters .icon-button { --ic: #fff; --ig-icon-tint: rgba(255, 255, 255, .25); }
+.home-title .ig-icon, .dashboard-section-title .ig-icon { --ic: var(--blue); --ig-icon-tint: rgba(44, 99, 180, .18); }
+.customer-avatar { background: var(--blue-soft); color: var(--blue); }
+
+/* Fondos oscuros (gris carbón) con el icono en lima */
+.quick-tile .ig-icon, .hub-icon, .dashboard-card > .ig-icon, .stat > .ig-icon,
+.dashboard-grid .dashboard-card.profit > .ig-icon { background: var(--dark); --ig-icon-tint: rgba(168, 255, 108, .28); }
+.quick-tile .ig-icon, .hub-icon .ig-icon, .dashboard-card > .ig-icon, .stat > .ig-icon,
+.dashboard-grid .dashboard-card.profit > .ig-icon { --ic: var(--ig-green-400); }
+.dashboard-grid .dashboard-card.profit { border-color: var(--dark); background: var(--dark); color: #fff; }
+.dashboard-grid .dashboard-card.profit .summary-label { color: #C9CED6; }
+.dashboard-grid .dashboard-card.profit .dashboard-value { color: var(--ig-green-400); }
+.dashboard-grid .dashboard-card.profit .dashboard-value.negative { color: #FFB4B4; }
+.dashboard-grid .dashboard-card.profit > .ig-icon { background: rgba(255, 255, 255, .1); }
+.tuto-hero { border-color: var(--dark); background-color: var(--dark); color: #fff; }
+.tuto-hero-copy strong { color: var(--ig-green-400); }
+.tuto-hero-copy small { color: rgba(255, 255, 255, .8); }
+
+/* Días cerrados */
+.closed-cal { padding: 10px; border: 1px solid var(--ig-gray-100); border-radius: 22px; box-shadow: var(--shadow-soft); }
+.closed-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.closed-nav strong { font: 400 20px var(--font-title); letter-spacing: .012em; text-transform: uppercase; }
+.closed-week, .closed-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+.closed-week { margin-bottom: 4px; color: var(--ig-gray-500); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+.closed-day { height: 44px; padding: 0; border: 0; border-radius: 12px; background: var(--ig-gray-50); color: var(--ink); font-weight: 700; cursor: pointer; }
+.closed-day:hover:not(:disabled) { background: var(--blue-soft); }
+.closed-day:disabled { background: transparent; color: var(--ig-gray-300); cursor: default; }
+.closed-day.is-today { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.closed-day.is-closed { background: var(--dark); color: var(--ig-green-400); }
+.closed-day.is-selected, .closed-day.is-selected:hover { background: var(--blue); color: #fff; }
+.closed-range { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 12px; }
+.closed-range label { display: block; min-width: 0; }
+#settingsForm .closed-range .wide-input { padding: 8px 8px 8px 12px; }
+.closed-add { width: 100%; }
+.closed-add:disabled { opacity: .5; cursor: default; }
+.closed-pending { margin-top: 10px; padding: 10px 14px; border-radius: 14px; background: #FFF4CF; color: #6B4E00; font-size: 13px; font-weight: 700; }
+.closed-list-title { margin: 20px 0 8px; font-size: 15px; font-weight: 800; }
+.closed-list { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.closed-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 8px 8px 8px 16px; border: 1px solid var(--ig-gray-100); border-radius: 18px; }
+.closed-list li span { display: grid; min-width: 0; }
+.closed-list li small { color: var(--ig-gray-500); font-size: 12px; }
+.closed-list .icon-button { flex: none; width: 40px; height: 40px; }
+.closed-list .closed-empty { color: var(--ig-gray-500); }
+.closed-manual > summary { padding: 8px 0; color: var(--ig-gray-500); font-size: 13px; font-weight: 700; cursor: pointer; }
+
+/* Servicios: lista con un desplegable por servicio */
+#settingsForm .service-row { display: block; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.services-columns { display: none; }
+.service-drop { margin: 0; border: 1px solid var(--ig-gray-100); border-radius: 18px; background: #fff; box-shadow: var(--shadow-soft); overflow: hidden; }
+.service-drop > summary { min-height: 64px; border-radius: 0; }
+.service-drop > summary .service-sum { display: grid; }
+.service-sum strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.service-sum small { color: var(--ig-gray-500); font-size: 12.5px; font-weight: 500; }
+.service-state { padding: 3px 10px; border-radius: 999px; background: #E8FFD9; color: #2E6B0A; font-size: 11.5px; font-weight: 800; }
+.service-state.is-off { background: var(--ig-gray-100); color: var(--ig-gray-600); }
+.service-drop .drop-body { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 14px 14px; }
+.service-field { display: block; min-width: 0; grid-column: 1 / -1; }
+.service-field:nth-child(3), .service-field:nth-child(4) { grid-column: auto; }
+.service-drop .service-enabled { grid-column: 1 / -1; }
+#addService { margin-top: 10px; }
+.service-drop > summary > .service-state { flex: none; }

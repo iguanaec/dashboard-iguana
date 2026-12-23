@@ -490,7 +490,7 @@
         </details>
         <details class="drop tuto">
           <summary><svg class="ig-icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Cerrar días y fijar horarios</span><svg class="ig-icon ig-icon--sm drop-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-          <div class="drop-body"><ol class="tuto-steps"><li>En Ajustes entra a <b>Horario de atención</b> para definir días y horas.</li><li>En <b>Días cerrados</b> marca las fechas en que no agendas (también desde el atajo de Inicio).</li><li>Guarda los cambios al terminar.</li></ol><button class="text-button" type="button" data-go="settings" data-settings-page="cerrados">Ir a Ajustes<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+          <div class="drop-body"><ol class="tuto-steps"><li>En Ajustes entra a <b>Horario de atención</b> para definir días y horas.</li><li>En <b>Días cerrados</b> toca en el calendario el primer y el último día y elige <b>Cerrar</b> (también desde el atajo de Inicio).</li><li>Guarda los cambios al terminar.</li></ol><button class="text-button" type="button" data-go="settings" data-settings-page="cerrados">Ir a Ajustes<svg class="ig-icon ig-icon--sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
         </details>
       </div>
     </section>
@@ -578,9 +578,29 @@
 
       </div>
         <div class="settings-page" data-settings-page="cerrados" hidden><div class="settings-section">
-        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Días cerrados</h3><p>Agrega fechas excepcionales separadas por coma.</p></div></div>
-        <input class="wide-input" id="closedDates" type="text" placeholder="2026-12-25, 2027-01-01" aria-describedby="closedHelp" />
-        <div class="field-help" id="closedHelp">Año-mes-día, separados por coma. Ese día no se podrá agendar.</div>
+        <div class="settings-section-title"><span class="settings-section-icon"><svg class="ig-icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><h3>Días cerrados</h3><p>Toca el primer día y luego el último. Para un solo día, tócalo una vez.</p></div></div>
+        <div class="closed-cal">
+          <div class="closed-nav">
+            <button type="button" class="icon-button" id="closedPrev" aria-label="Mes anterior" title="Mes anterior"><svg class="ig-icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <strong id="closedMonth" aria-live="polite"></strong>
+            <button type="button" class="icon-button" id="closedNext" aria-label="Mes siguiente" title="Mes siguiente"><svg class="ig-icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          </div>
+          <div class="closed-week" aria-hidden="true"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
+          <div class="closed-grid" id="closedGrid"></div>
+        </div>
+        <div class="closed-range">
+          <label><span class="field-label">Desde</span><input class="wide-input" id="closedFrom" type="date" /></label>
+          <label><span class="field-label">Hasta</span><input class="wide-input" id="closedTo" type="date" /></label>
+        </div>
+        <button type="button" class="primary-button closed-add" id="closedAdd" disabled>Cerrar estos días</button>
+        <div class="closed-pending" id="closedPending" role="status" hidden></div>
+        <h3 class="closed-list-title">Días que no se agendan</h3>
+        <ul class="closed-list" id="closedList"></ul>
+        <details class="closed-manual">
+          <summary>Escribir las fechas a mano</summary>
+          <input class="wide-input" id="closedDates" type="text" placeholder="2026-12-25, 2027-01-01" aria-label="Fechas cerradas" aria-describedby="closedHelp" />
+          <div class="field-help" id="closedHelp">Año-mes-día, separados por coma.</div>
+        </details>
       </div>
 
       </div>
@@ -835,6 +855,129 @@
   const moderatorFirstStepsEnabled = document.getElementById('moderatorFirstStepsEnabled');
   const moderatorAiMessage = document.getElementById('moderatorAiMessage');
   const firstStepsTour = document.getElementById('firstStepsTour');
+
+  /* Días cerrados: calendario para elegir un día o un rango. Escribe en el mismo campo que ya se guardaba. */
+  const closedCalendar = (() => {
+    const $ = (id) => document.getElementById(id);
+    const field = $('closedDates'), from = $('closedFrom'), to = $('closedTo'), add = $('closedAdd'), pending = $('closedPending');
+    const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const parse = (value) => { const [y, m, d] = value.split('-').map(Number); return new Date(y, m - 1, d); };
+    const isDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value);
+    const saved = () => field.value.split(',').map((value) => value.trim()).filter(Boolean);
+    const long = (value) => parse(value).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
+    const next = (value) => { const d = parse(value); d.setDate(d.getDate() + 1); return iso(d); };
+    let month = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+    function selection() {
+      if (!from.value) return [];
+      let [a, b] = [from.value, to.value || from.value];
+      if (b < a) [a, b] = [b, a];
+      const days = [];
+      for (let day = a; day <= b && days.length <= 366; day = next(day)) days.push(day);
+      return days;
+    }
+
+    function paintGrid() {
+      const closed = new Set(saved());
+      const chosen = selection();
+      const today = iso(new Date());
+      $('closedMonth').textContent = month.toLocaleDateString('es', { month: 'long', year: 'numeric' });
+      const cells = [];
+      for (let i = 0; i < month.getDay(); i += 1) cells.push(document.createElement('span'));
+      const total = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+      for (let n = 1; n <= total; n += 1) {
+        const value = iso(new Date(month.getFullYear(), month.getMonth(), n));
+        const day = document.createElement('button');
+        day.type = 'button';
+        day.className = 'closed-day';
+        day.textContent = n;
+        day.dataset.date = value;
+        day.disabled = value < today;
+        day.classList.toggle('is-closed', closed.has(value));
+        day.classList.toggle('is-selected', chosen.includes(value));
+        day.classList.toggle('is-today', value === today);
+        day.setAttribute('aria-pressed', String(chosen.includes(value)));
+        day.setAttribute('aria-label', `${long(value)}${closed.has(value) ? ', cerrado' : ''}`);
+        cells.push(day);
+      }
+      $('closedGrid').replaceChildren(...cells);
+      add.disabled = !chosen.length || chosen.length > 366;
+      add.textContent = chosen.length > 366 ? 'Elige máximo un año' : chosen.length > 1 ? `Cerrar ${chosen.length} días` : chosen.length === 1 ? 'Cerrar este día' : 'Elige en el calendario';
+    }
+
+    function paintList() {
+      const groups = [];
+      for (const value of [...new Set(saved().filter(isDate))].sort()) {
+        const last = groups[groups.length - 1];
+        if (last && next(last[last.length - 1]) === value) last.push(value);
+        else groups.push([value]);
+      }
+      const rows = groups.map((days) => {
+        const li = document.createElement('li');
+        const text = document.createElement('span');
+        const title = document.createElement('strong');
+        title.textContent = days.length > 1 ? `Del ${long(days[0])} al ${long(days[days.length - 1])}` : long(days[0]);
+        const count = document.createElement('small');
+        count.textContent = days.length > 1 ? `${days.length} días` : '1 día';
+        text.append(title, count);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'icon-button';
+        remove.title = 'Volver a abrir';
+        remove.setAttribute('aria-label', `Volver a abrir: ${title.textContent}`);
+        remove.innerHTML = ICON('x', 'ig-icon--sm');
+        remove.addEventListener('click', () => {
+          field.value = saved().filter((value) => !days.includes(value)).join(', ');
+          changed();
+        });
+        li.append(text, remove);
+        return li;
+      });
+      if (!rows.length) {
+        const empty = document.createElement('li');
+        empty.className = 'closed-empty';
+        empty.textContent = 'No hay días cerrados.';
+        rows.push(empty);
+      }
+      $('closedList').replaceChildren(...rows);
+    }
+
+    function paint() { paintGrid(); paintList(); }
+    function changed() {
+      pending.textContent = 'Falta guardar: toca «Guardar cambios».';
+      pending.hidden = false;
+      paint();
+    }
+
+    $('closedGrid').addEventListener('click', (event) => {
+      const day = event.target.closest('.closed-day');
+      if (!day) return;
+      const value = day.dataset.date;
+      if (!from.value || to.value) { from.value = value; to.value = ''; }
+      else if (value < from.value) { to.value = from.value; from.value = value; }
+      else to.value = value;
+      paintGrid();
+      $('closedGrid').querySelector(`[data-date="${value}"]`)?.focus();
+    });
+    for (const input of [from, to]) {
+      input.min = iso(new Date());
+      input.addEventListener('change', () => {
+        if (input.value) { const d = parse(input.value); month = new Date(d.getFullYear(), d.getMonth(), 1); }
+        paintGrid();
+      });
+    }
+    add.addEventListener('click', () => {
+      field.value = [...new Set([...saved(), ...selection()])].sort().join(', ');
+      from.value = '';
+      to.value = '';
+      changed();
+    });
+    field.addEventListener('input', changed);
+    $('closedPrev').addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() - 1, 1); paintGrid(); });
+    $('closedNext').addEventListener('click', () => { month = new Date(month.getFullYear(), month.getMonth() + 1, 1); paintGrid(); });
+
+    return { reset() { from.value = ''; to.value = ''; pending.hidden = true; paint(); } };
+  })();
   const firstStepsCard = document.getElementById('firstStepsCard');
   const firstStepsTitle = document.getElementById('firstStepsTitle');
   const firstStepsText = document.getElementById('firstStepsText');
@@ -1246,6 +1389,7 @@
     businessTimezone.value = settings.businessTimezone || 'America/Guayaquil';
     slotInterval.value = settings.slotIntervalMinutes || 15;
     closedDates.value = (settings.closedDates || []).join(', ');
+    closedCalendar.reset();
     minimumBookingNotice.value = settings.minimumBookingNoticeMinutes ?? 0;
     maximumAdvanceDays.value = settings.maximumAdvanceBookingDays ?? 31;
     businessName.value = profile.businessName || '';
@@ -1303,6 +1447,7 @@
 
   function renderServices() {
     servicesSection.hidden = !servicesApiAvailable;
+    const openRows = new Set([...servicesList.querySelectorAll('.service-drop')].map((el, i) => (el.open ? i : -1)));
     servicesList.replaceChildren();
     if (!servicesApiAvailable) return;
 
@@ -1310,18 +1455,45 @@
       const row = document.createElement('div');
       row.className = 'service-row';
       row.dataset.id = service.id || '';
-      row.append(
-        createInput('text', 'service-name', service.name, { maxlength: '100', placeholder: 'Nombre', required: '' }),
-        createInput('text', 'service-description', service.description, { maxlength: '500', placeholder: 'Descripcion opcional' }),
-        createInput('number', 'service-duration', service.duration_minutes, { min: '5', max: '480', step: '5', 'aria-label': 'Duracion en minutos', required: '' }),
-        createInput('number', 'service-price', service.price, { min: '0', step: '0.01', 'aria-label': 'Precio' }),
-      );
+      const details = document.createElement('details');
+      details.className = 'drop service-drop';
+      details.open = openRows.has(servicesList.children.length) || (!service.id && !service.name);
+      const summary = document.createElement('summary');
+      summary.innerHTML = `<span class="service-sum"><strong></strong><small></small></span><span class="service-state"></span>${ICON('chevron-down', 'ig-icon--sm drop-chev')}`;
+      const body = document.createElement('div');
+      body.className = 'drop-body';
+      const field = (text, input) => {
+        const label = document.createElement('label');
+        label.className = 'service-field';
+        const caption = document.createElement('span');
+        caption.className = 'field-label';
+        caption.textContent = text;
+        label.append(caption, input);
+        return label;
+      };
+      const name = createInput('text', 'service-name', service.name, { maxlength: '100', placeholder: 'Nombre', required: '' });
+      const description = createInput('text', 'service-description', service.description, { maxlength: '500', placeholder: 'Descripcion opcional' });
+      const duration = createInput('number', 'service-duration', service.duration_minutes, { min: '5', max: '480', step: '5', 'aria-label': 'Duracion en minutos', required: '' });
+      const price = createInput('number', 'service-price', service.price, { min: '0', step: '0.01', 'aria-label': 'Precio' });
       const enabledLabel = document.createElement('label');
       enabledLabel.className = 'service-enabled';
       const enabled = createInput('checkbox', 'service-enabled-input', '');
       enabled.checked = service.enabled !== false;
       enabledLabel.append(enabled, document.createTextNode('Activo'));
-      row.append(enabledLabel);
+      body.append(field('Nombre', name), field('Descripción', description), field('Duración (min)', duration), field('Precio ($)', price), enabledLabel);
+      const paintSummary = () => {
+        summary.querySelector('strong').textContent = name.value.trim() || 'Nuevo servicio';
+        const cost = price.value === '' ? 'Sin precio' : `$${Number(price.value).toFixed(2).replace('.', ',')}`;
+        summary.querySelector('small').textContent = `${duration.value || 0} min · ${cost}`;
+        const state = summary.querySelector('.service-state');
+        state.textContent = enabled.checked ? 'Activo' : 'Inactivo';
+        state.classList.toggle('is-off', !enabled.checked);
+      };
+      body.addEventListener('input', paintSummary);
+      body.addEventListener('change', paintSummary);
+      paintSummary();
+      details.append(summary, body);
+      row.append(details);
       servicesList.append(row);
     }
   }
@@ -3029,9 +3201,16 @@
   settingsOpen.addEventListener('click', () => openSettings());
   settingsCancel.addEventListener('click', closeSettings);
   addService.addEventListener('click', () => {
+    if (servicesList.children.length) currentServices = readServicesForm(); // no perder lo ya escrito
     currentServices.push({ name: '', description: '', duration_minutes: 60, price: null, enabled: true });
     renderServices();
+    servicesList.lastElementChild?.querySelector('.service-name').focus();
   });
+  // Un campo obligatorio dentro de un desplegable cerrado se abre para poder corregirlo
+  servicesList.addEventListener('invalid', (event) => {
+    const details = event.target.closest('details');
+    if (details) details.open = true;
+  }, true);
   businessHoursList.addEventListener('change', (e) => {
     if (e.target.classList.contains('day-enabled')) updateDisabledTimeInputs();
   });
