@@ -1349,11 +1349,14 @@ body[data-view="dashboard"] { --header-h: 0px; }
    tinta para lo seleccionado, iconos lima y la iguana en la bienvenida
    ========================================================= */
 :root {
-  --ink: #1E1F1D;
+  --ink: #454B54;
+  --ig-gray-25: #FAFBFC; --ig-gray-50: #F5F6F8; --ig-gray-100: #ECEEF1; --ig-gray-200: #DDE1E6; --ig-gray-300: #C3C9D1;
+  --ig-gray-400: #838B95; --ig-gray-500: #68707A; --ig-gray-600: #59616B; --ig-gray-700: #4F5660; --ig-gray-800: #4A515A; --ig-gray-950: #343940;
+  --ig-green-900: #3A414A;
   --sky: linear-gradient(180deg, #2c63b4 0%, #4b8fdc 42%, #8cc4ef 68%, #dcf6b4 88%, #fff 100%);
   --font-title: "Anton", "Impact", var(--ig-font-sans);
-  --ig-gray-900: #1E1F1D;
-  --ig-color-text: #1E1F1D;
+  --ig-gray-900: #454B54;
+  --ig-color-text: #454B54;
 }
 
 /* Títulos como en el sitio */
@@ -1364,34 +1367,11 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 .dashboard-section-title, .home-title { font-size: 18px; }
 .fc .fc-toolbar-title { font-size: 24px; }
 
-/* Inicio (móvil): cielo detrás del saludo */
-.greeting { position: relative; isolation: isolate; align-items: flex-start; margin: 0 0 -54px; padding: 22px 18px 78px; border-radius: 24px; background: var(--sky); }
-.greeting .greeting-hello { color: #fff; }
-.greeting .greeting-name { color: var(--ig-green-400); font-size: 32px; line-height: 1.15; letter-spacing: .012em; }
-.greeting .greeting-actions .icon-button { background: rgba(255, 255, 255, .94); border-color: transparent; }
 .banner { position: relative; }
 @media (max-width: 800px) {
-  .greeting { margin: -16px calc(-1 * max(16px, env(safe-area-inset-right))) -54px calc(-1 * max(16px, env(safe-area-inset-left))); padding: calc(20px + env(safe-area-inset-top)) 16px 78px; border-radius: 0; }
 }
 
 /* Iconos lima sobre tinta, como las tarjetas del sitio */
-.quick-tile .ig-icon, .hub-icon { background: var(--ink); --ig-icon-tint: rgba(168, 255, 108, .3); }
-.quick-tile .ig-icon, .hub-icon .ig-icon { --ic: var(--ig-green-400); }
-.dashboard-card.profit { background: var(--ink); }
-
-/* Lo seleccionado, en tinta */
-.nav-item.active { background: var(--ink); color: #fff; box-shadow: none; --ic: var(--ig-green-400); --ig-icon-tint: rgba(168, 255, 108, .3); }
-.nav-item.active .ig-icon { --ic: var(--ig-green-400); }
-@media (max-width: 800px) {
-  .nav-item.active { background: transparent; color: var(--ink); }
-  .nav-item.active svg { background: var(--ink); --ic: var(--ig-green-400); }
-}
-.chip[aria-pressed="true"],
-.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active,
-.auth-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; box-shadow: none !important; }
-.money-tabs .segmented-btn[aria-selected="true"] { background: var(--ink); border-color: var(--ink) !important; color: #fff; box-shadow: none; --ic: var(--ig-green-400); }
-.money-tabs .segmented-btn[aria-selected="true"] .ig-icon { --ic: var(--ig-green-400); }
-
 /* Flecha en círculo del sitio, solo en las acciones de entrada */
 #loginForm .primary-button, #registerForm .primary-button, #firstStepsNext { display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
 #loginForm .primary-button::after, #registerForm .primary-button::after, #firstStepsNext::after { content: "↗"; display: grid; place-items: center; width: 28px; height: 28px; margin-right: -8px; border-radius: 50%; background: var(--ink); color: var(--ig-green-400); font: 700 15px/1 var(--ig-font-sans); }
@@ -1431,13 +1411,12 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 /* =========================================================
    v8 · widget de Inicio, en los colores de la web
    ========================================================= */
-.greeting { margin-bottom: -46px; }
 .widget { position: relative; margin-bottom: 14px; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .widget-card, .widget .banner { transition: transform .2s var(--ease); }
 .widget.is-pressing .widget-card, .widget.is-pressing .banner { transform: scale(.975); transition-duration: .45s; }
 .widget .banner { margin: 0; }
 .widget-card { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-height: 196px; padding: 16px 18px 18px; overflow: hidden; border-radius: 24px; box-shadow: 0 16px 30px -16px rgba(20, 50, 100, .55); }
-.widget-card[data-widget="next"] { background: linear-gradient(140deg, #1d478c 0%, #2c63b4 48%, #4b8fdc 100%); color: #fff; }
+.widget-card[data-widget="next"] { background: linear-gradient(140deg, #34629f 0%, #4677bd 100%); color: #fff; }
 .widget-card[data-widget="collect"] { background: var(--ig-green-400); color: var(--ink); }
 .widget-card[data-widget="today"] { background: #dcefff; color: var(--ink); }
 .widget-card[data-widget="month"] { background: var(--ink); color: #fff; }
@@ -1516,50 +1495,6 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
    ========================================================= */
 :root { --blue: #2c63b4; --blue-soft: #E3F0FF; }
 
-/* Azul: títulos, selección, lupa y detalles */
-.view-header h2, .customers-hero h2, .ai-hero h2, #settingsPageTitle, .dashboard-section-title, .home-title, .fc .fc-toolbar-title, .sheet-head h2 { color: var(--blue); }
-.back-nav .ig-icon { --ic: var(--blue); }
-.nav-item.active { background: var(--blue); color: #fff; }
-@media (max-width: 800px) {
-  .nav-item.active { background: transparent; color: var(--blue); }
-  .nav-item.active svg { background: var(--blue); }
-}
-.chip[aria-pressed="true"], .auth-tab.active,
-.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active,
-.money-tabs .segmented-btn[aria-selected="true"] { background: var(--blue); border-color: var(--blue) !important; color: #fff; }
-.search-go { background: var(--blue); border-color: var(--blue); }
-.search-go .ig-icon, .search-go:hover .ig-icon { --ic: #fff; --ig-icon-tint: rgba(168, 255, 108, .45); }
-.search-go:hover { background: #1d478c; border-color: #1d478c; }
-.customer-avatar { background: var(--blue-soft); color: var(--blue); }
-.quick-tile:nth-child(odd) .ig-icon, .hub-tile:nth-child(odd) .hub-icon { background: var(--blue); --ig-icon-tint: rgba(168, 255, 108, .5); }
-.quick-tile:nth-child(odd) .ig-icon, .hub-tile:nth-child(odd) .hub-icon .ig-icon { --ic: #fff; }
-.dashboard-filters .icon-button { background: var(--blue); border-color: var(--blue); --ic: #fff; --ig-icon-tint: rgba(168, 255, 108, .45); }
-#customerSearch, .wide-input { background: var(--blue-soft); }
-.tuto-steps li::before { background: var(--blue); color: #fff; }
-.tuto-hero { background-color: var(--blue); border-color: var(--blue); }
-.stat > .ig-icon, .ccard-ico { background: var(--blue-soft); --ic: var(--blue); }
-.fc .fc-day-today .fc-daygrid-day-frame { background: var(--blue-soft); box-shadow: inset 0 0 0 2px var(--blue); }
-.day-count b { color: var(--blue); }
-.fc .fc-list-day-text { color: var(--blue); }
-
-/* Resumen del mes: cada cifra con su color */
-.dashboard-grid .dashboard-card { border-color: transparent; }
-.dashboard-grid .dashboard-card:nth-child(1) { background: #E8FFD9; }
-.dashboard-grid .dashboard-card:nth-child(2) { background: var(--blue-soft); }
-.dashboard-grid .dashboard-card:nth-child(3) { background: var(--blue); color: #fff; }
-.dashboard-grid .dashboard-card:nth-child(3) .summary-label { color: rgba(255, 255, 255, .8); }
-.dashboard-grid .dashboard-card:nth-child(3) .dashboard-value { color: var(--ig-green-400); }
-.dashboard-grid .dashboard-card:nth-child(4) { background: #FFF1C7; }
-.dashboard-grid .dashboard-card:nth-child(5) { background: #EFE9FF; }
-.dashboard-grid .dashboard-card:nth-child(6) { background: #FFE6EA; }
-.dashboard-grid .dashboard-card > .ig-icon { --ig-icon-tint: rgba(255, 255, 255, .45); }
-.dashboard-grid .dashboard-card:nth-child(1) > .ig-icon { background: #5CC51F; --ic: #fff; }
-.dashboard-grid .dashboard-card:nth-child(2) > .ig-icon { background: #2F7DF6; --ic: #fff; }
-.dashboard-grid .dashboard-card:nth-child(3) > .ig-icon { background: var(--ig-green-400); --ic: var(--ink); }
-.dashboard-grid .dashboard-card:nth-child(4) > .ig-icon { background: #FFB224; --ic: #fff; }
-.dashboard-grid .dashboard-card:nth-child(5) > .ig-icon { background: #8A63F0; --ic: #fff; }
-.dashboard-grid .dashboard-card:nth-child(6) > .ig-icon { background: #F0617A; --ic: #fff; }
-
 /* Menú lateral: solo en escritorio */
 @media (max-width: 800px) { .side-profile, .side-foot { display: none; } }
 @media (min-width: 801px) {
@@ -1568,10 +1503,10 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
   .app-shell { padding-left: calc(var(--nav-w) + 16px); }
   .app-shell > main { width: 100%; }
   body .sidebar { position: fixed; top: 12px; bottom: 12px; left: 12px; z-index: 30; display: flex; flex-direction: column; height: auto; margin: 0; padding: 10px; border: 1px solid #E8EEF7; border-radius: 24px; background: #fff; box-shadow: var(--shadow-soft); }
-  .side-profile { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 14px; padding: 16px 14px; border-radius: 18px; background: var(--blue); color: #fff; }
-  .side-hello { display: grid; min-width: 0; font-size: 13px; }
-  .side-profile .brand-name { padding: 2px 0 0; white-space: normal; overflow: visible; color: var(--ig-green-400); font: 400 25px/1.15 var(--font-title); letter-spacing: .012em; text-transform: uppercase; }
-  .side-profile .icon-button { flex: none; width: 36px; height: 36px; border: 0; background: #fff; --ic: var(--blue); }
+  .side-profile { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 12px 8px 16px 14px; border-bottom: 1px solid var(--ig-gray-100); }
+  .side-hello { display: grid; min-width: 0; color: var(--ig-gray-500); font-size: 13px; }
+  .side-profile .brand-name { padding: 2px 0 0; white-space: normal; overflow: visible; color: var(--ink); font: 400 24px/1.15 var(--font-title); letter-spacing: .012em; text-transform: uppercase; }
+  .side-profile .icon-button { flex: none; width: 36px; height: 36px; }
   .side-foot { display: grid; gap: 4px; margin-top: auto; padding-top: 12px; border-top: 1px solid #EEF1F6; }
   .side-label { padding: 0 14px 4px; color: var(--ig-gray-500); font: 700 10.5px var(--ig-font-sans); letter-spacing: .08em; text-transform: uppercase; }
   .side-logout { display: flex; align-items: center; gap: var(--ig-space-3); min-height: 48px; padding: 0 var(--ig-space-4); border: 0; border-radius: 16px; background: transparent; color: var(--ig-color-text-muted); font-weight: var(--ig-weight-semibold); text-align: left; cursor: pointer; }
@@ -1655,3 +1590,37 @@ h1, h2, .greeting-name, .dashboard-section-title, .home-title, .fc .fc-toolbar-t
 /* Campos en dos columnas: menos relleno para que la opción se lea completa */
 @media (max-width: 800px) { #expenseFormDrop select, #expenseFormDrop input { padding-left: 10px; padding-right: 4px; font-size: 14px; } }
 @media (min-width: 801px) { .customer-search-wrap { min-width: 300px; } .customer-search-wrap input { width: 100%; } }
+
+/* =========================================================
+   v11 · reparto del color
+   Gris para la estructura y los textos, azul solo para "dónde estás" y un bloque por pantalla,
+   lima para la acción principal. Todos los iconos iguales: fondo gris, trazo verde.
+   ========================================================= */
+.quick-tile .ig-icon, .hub-icon, .dashboard-card > .ig-icon, .stat > .ig-icon, .ccard-ico { background: var(--ig-gray-50); --ig-icon-tint: rgba(92, 197, 31, .2); }
+.quick-tile .ig-icon, .hub-icon .ig-icon, .dashboard-card > .ig-icon, .stat > .ig-icon, .ccard-ico { --ic: #4EA11A; }
+
+/* Seleccionado: azul suave, igual en menú, chips, pestañas y calendario */
+.nav-item.active, .chip[aria-pressed="true"], .auth-tab.active,
+.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active,
+.money-tabs .segmented-btn[aria-selected="true"] { background: var(--blue-soft); border-color: transparent !important; color: var(--blue); box-shadow: none !important; --ic: var(--blue); --ig-icon-tint: rgba(44, 99, 180, .16); }
+.nav-item.active .ig-icon, .money-tabs .segmented-btn[aria-selected="true"] .ig-icon { --ic: var(--blue); }
+@media (max-width: 800px) {
+  .nav-item.active { background: transparent; }
+  .nav-item.active svg { background: var(--blue-soft); --ic: var(--blue); }
+}
+.fc .fc-day-today .fc-daygrid-day-frame { background: var(--blue-soft); box-shadow: inset 0 0 0 1.5px var(--blue); }
+
+/* Resumen del mes: tarjetas blancas, todas iguales */
+.dashboard-grid .dashboard-card, .dashboard-grid .dashboard-card.profit { border: 1px solid var(--ig-gray-100); background: #fff; color: var(--ink); }
+.dashboard-grid .dashboard-card .summary-label { color: var(--ig-gray-500); }
+.dashboard-grid .dashboard-card .dashboard-value { color: var(--ink); }
+.dashboard-grid .dashboard-card.profit .dashboard-value.negative { color: var(--ig-red-700); }
+
+.customer-avatar { background: var(--ig-gray-50); color: var(--ink); }
+.tuto-steps li::before { background: var(--ig-gray-100); color: var(--ink); }
+.tuto-hero { border-color: var(--ig-gray-100); background-color: var(--ig-gray-50); color: var(--ink); }
+.tuto-hero-copy strong { color: var(--ink); }
+.tuto-hero-copy small { color: var(--ig-gray-500); }
+#loginForm .primary-button::after, #registerForm .primary-button::after, #firstStepsNext::after { background: var(--ink); }
+.dashboard-grid .dashboard-card { box-shadow: var(--shadow-soft) !important; }
+.dashboard-grid .dashboard-card.profit > .ig-icon { background: var(--ig-gray-50); --ic: #4EA11A; }

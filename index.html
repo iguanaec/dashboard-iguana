@@ -2521,8 +2521,8 @@
         'stroke-dashoffset': -incomeLength, transform: 'rotate(-90 180 112)',
       }));
     }
-    svg.append(svgElement('text', { x: 180, y: 108, 'text-anchor': 'middle', fill: '#6B6B6B', 'font-size': 12 }, 'Movimiento total'));
-    svg.append(svgElement('text', { x: 180, y: 130, 'text-anchor': 'middle', fill: '#171717', 'font-size': 17, 'font-weight': 700 }, formatCurrency(total / 100)));
+    svg.append(svgElement('text', { x: 180, y: 108, 'text-anchor': 'middle', fill: '#68707A', 'font-size': 12 }, 'Movimiento total'));
+    svg.append(svgElement('text', { x: 180, y: 130, 'text-anchor': 'middle', fill: '#454B54', 'font-size': 17, 'font-weight': 700 }, formatCurrency(total / 100)));
     dashboardPieChart.append(svg);
     const pct = (value) => (total > 0 ? Math.round(value / total * 100) : 0);
     document.getElementById('dashboardPieLegend').innerHTML = `
@@ -2535,7 +2535,7 @@
     const data = services.slice(0, 6);
     const svg = chartSvg('Gráfico de barras de servicios más solicitados');
     if (!data.length) {
-      svg.append(svgElement('text', { x: 180, y: 125, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 13 }, 'Sin servicios en este período'));
+      svg.append(svgElement('text', { x: 180, y: 125, 'text-anchor': 'middle', fill: '#68707A', 'font-size': 13 }, 'Sin servicios en este período'));
       dashboardBarChart.append(svg);
       return;
     }
@@ -2548,13 +2548,12 @@
       const height = (value / max) * chartHeight;
       const x = 35 + (index * slotWidth) + 8;
       const width = Math.max(18, slotWidth - 16);
-      const palette = [C_INCOME, C_EXPENSE, '#FFB224', '#14A38B', '#8A63F0', '#F0617A'];
-      svg.append(svgElement('rect', { x, y: chartBottom - height, width, height, rx: 8, fill: palette[index % palette.length] }));
-      svg.append(svgElement('text', { x: x + width / 2, y: chartBottom - height - 8, 'text-anchor': 'middle', fill: '#151B12', 'font-size': 12, 'font-weight': 700 }, value));
+      svg.append(svgElement('rect', { x, y: chartBottom - height, width, height, rx: 8, fill: C_INCOME }));
+      svg.append(svgElement('text', { x: x + width / 2, y: chartBottom - height - 8, 'text-anchor': 'middle', fill: '#454B54', 'font-size': 12, 'font-weight': 700 }, value));
       const label = String(service.service_name).length > 11 ? `${String(service.service_name).slice(0, 10)}…` : service.service_name;
-      svg.append(svgElement('text', { x: x + width / 2, y: 225, 'text-anchor': 'middle', fill: '#5A6651', 'font-size': 10 }, label));
+      svg.append(svgElement('text', { x: x + width / 2, y: 225, 'text-anchor': 'middle', fill: '#68707A', 'font-size': 10 }, label));
     });
-    svg.append(svgElement('line', { x1: 32, y1: chartBottom, x2: 338, y2: chartBottom, stroke: '#D6DFCB' }));
+    svg.append(svgElement('line', { x1: 32, y1: chartBottom, x2: 338, y2: chartBottom, stroke: '#DDE1E6' }));
     dashboardBarChart.append(svg);
   }
 
@@ -2581,7 +2580,7 @@
     const caption = document.getElementById('dashboardLineCaption');
     const svg = chartSvg('Evolución diaria de ingresos y gastos');
     if (!activity.length) {
-      svg.append(svgElement('text', { x: 180, y: 125, 'text-anchor': 'middle', fill: '#6B6B6B', 'font-size': 13 }, 'Sin movimientos en este período'));
+      svg.append(svgElement('text', { x: 180, y: 125, 'text-anchor': 'middle', fill: '#68707A', 'font-size': 13 }, 'Sin movimientos en este período'));
       dashboardLineChart.append(svg);
       caption.textContent = '';
       return;
@@ -2629,7 +2628,7 @@
       const boxW = 8 + label.length * 6.2;
       const boxX = Math.min(Math.max(x - boxW / 2, left), left + width - boxW);
       const boxY = Math.max(y - 30, 2);
-      svg.append(svgElement('rect', { x: boxX, y: boxY, width: boxW, height: 20, rx: 10, fill: '#171717' }));
+      svg.append(svgElement('rect', { x: boxX, y: boxY, width: boxW, height: 20, rx: 10, fill: '#454B54' }));
       svg.append(svgElement('text', { x: boxX + boxW / 2, y: boxY + 13.5, 'text-anchor': 'middle', fill: '#fff', 'font-size': 10.5, 'font-weight': 700 }, label));
     }
     const labelIndexes = [...new Set([0, Math.floor((activity.length - 1) / 3), Math.floor((activity.length - 1) * 2 / 3), activity.length - 1])];

@@ -39,7 +39,7 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 
 | # | Heurística | Cómo se aplica a lo que ya existe |
 | --- | --- | --- |
-| 1 | Visibilidad del estado | Ítem activo en lima, título de la sección en el encabezado, "Cargando…", mensajes de guardado con icono |
+| 1 | Visibilidad del estado | Ítem activo en azul suave, título de la sección en el encabezado, "Cargando…", mensajes de guardado con icono |
 | 2 | Lenguaje del usuario | Etiquetas con unidades, "Zona horaria" en lugar de "IANA", estados en español, iconos reconocibles |
 | 3 | Control y libertad | Cerrar y Cancelar siempre visibles; Esc y clic fuera cierran; el tour se puede omitir |
 | 4 | Consistencia | Un solo sistema de botones, campos, chips e iconos; lima = acción principal, rojo = destructivo |
@@ -50,11 +50,15 @@ Vistas especiales, agregando esto al final de la dirección del archivo:
 | 9 | Recuperarse de errores | Mensajes en rojo con icono que dicen qué pasó y qué hacer |
 | 10 | Ayuda y documentación | Textos de ayuda bajo los campos delicados, tooltips en los botones, tour de primeros pasos |
 
-## Identidad de iguana.ec
+## Identidad de iguana.ec y reparto del color
 
-Tomado del sitio, con medida (bloque `v7` al final de `styles.css`): cielo azul en el Inicio del celular y en el acceso, azul para títulos y selección en todas las pantallas, títulos en
-Anton, iconos lima sobre tinta y la iguana (`images/iguana-roca.webp`) en el acceso,
-la bienvenida y Tutoriales. La iguana viene de https://iguana.ec.
+Tomado del sitio, con medida: títulos en Anton, la iguana (`images/iguana-roca.webp`, de https://iguana.ec) en el acceso,
+la bienvenida y Tutoriales, y el azul y el lima de la web. Reglas (bloque `v11` al final de `styles.css`):
+
+- **Gris** para textos y estructura (sin negro).
+- **Azul** solo para "dónde estás" (menú, chip o pestaña seleccionada, hoy) y un bloque por pantalla (el widget en Inicio, el panel del acceso). En los gráficos marca los gastos.
+- **Lima** para la acción principal.
+- **Iconos** todos iguales: fondo gris y trazo verde.
 
 ## Archivos
 
